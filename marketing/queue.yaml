@@ -698,7 +698,8 @@ items:
     link: https://reportsthatmatter.org/reports/uk-leveson-inquiry?p=4-21-jefferies-victim-very&h=4.21%20|Mr%20Jefferies%20was%20the%20victim%20of%20a%20very%20serious%20injustice%20perpetrated%20by%20a%20significant%20section%20of%20the%20press.%20Without%20such%20reporting%2C%20it%20is%20hard%20to%20accept%20that%20he%20would%20have%20found%20it%20necessary%20to%20change%20his%20appearance%20and%20effectively%20lodge%20with%20friends%20for%20approximately%20three%20months.|&src=bsky
     card: assets/cards/uk-leveson-inquiry/q-c162d632.png
     scheduled: 2026-11-29
-    posted_url: null
+    posted_url: https://bsky.app/profile/did:plc:owtfs5pk265ppfmojghzr56t/post/3n3he6ovvwi2v
+    posted_at: 2026-11-29T13:47:38.231Z
   - id: us-lehman-examiner:contemporaneous-lehman-e-mails-describe:cc75122e
     hook: Lehman Brothers filed for bankruptcy on 15 September 2008, the largest
       filing ever. Its court-appointed examiner found it had moved about $50
