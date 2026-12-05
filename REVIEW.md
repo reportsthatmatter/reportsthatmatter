@@ -39,7 +39,9 @@ Passed on the final code: exit 0, 652 checks, "All checks passed." (run with the
 
 ```
 Typecheck
+  ✓ tsc --noEmit
 Unit tests
+  ✓ Tests  1604 passed
 ...
 All checks passed.
 ```
