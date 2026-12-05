@@ -1,0 +1,23 @@
+# The story for this report's card video (pnpm video; scripts/video.mjs).
+# `item` is a queue item's id in marketing/queue.yaml; `line` is narrated before its quote.
+report: us-lehman-examiner
+pronounce:
+  reportsthatmatter.org: reports that matter dot org
+  Repo 105: Repo one-oh-five
+  105'd: one-oh-fived
+  FID Europe: F.I.D. Europe
+  64k question: sixty-four K question
+  $50 billion: 50 billion dollars
+intro: Lehman Brothers filed for bankruptcy on 15 September 2008. The court's examiner read its emails.
+scenes:
+  - item: us-lehman-examiner:2006-lehman-made-deliberate-decision:e5c2f57b
+    line: "In 2007, as subprime mortgages went from problem to crisis:"
+  - item: us-lehman-examiner:buy-itself-more-time-maintain:290a1bda
+    line: "After Bear Stearns nearly collapsed in March 2008, confidence in Lehman was eroding."
+  - item: us-lehman-examiner:lehman-s-reliance-upon-repo:cacd3982
+    line: "At quarter-end it moved about $50 billion off its balance sheet with a device called Repo 105."
+  - item: us-lehman-examiner:lehman-did-not-publicly-disclose:f32051f5
+    line: "And on its reserves:"
+  - item: us-lehman-examiner:nagioff-also-had-broader-concerns:aa90336b
+    line: "Madelyn Antoncic, its former chief risk officer, in April 2008:"
+outro: Read the report at reportsthatmatter.org.

@@ -40,7 +40,8 @@
     "highlight": "tsx scripts/highlight.mjs",
     "feed": "tsx scripts/feed.mjs",
     "subscribers": "tsx scripts/subscribers.mjs",
-    "grade": "tsx scripts/grade.mjs"
+    "grade": "tsx scripts/grade.mjs",
+    "video": "tsx scripts/video.mjs"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
