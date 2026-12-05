@@ -12,7 +12,7 @@
 import { decodeAnchor, encodeAnchor, foldText, normalise } from "../../assets/anchor.js";
 
 /** FNV-1a, 32-bit, as 8 hex digits. Collisions only cost a wrong-but-real card at this scale; none today. */
-function fnv1a(text: string): string {
+export function fnv1a(text: string): string {
   let hash = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) {
     hash ^= text.charCodeAt(i);
@@ -37,3 +37,12 @@ export function quoteCardId(paragraph: string, exact: string): string {
  * still fits one 630px screen (`assertFits` in cards.mjs fails a card that does not).
  */
 export const CARD_QUOTE_LIMIT = 420;
+
+/** A card has one screenful; trim to a sentence boundary rather than mid-word. */
+export function fitToCard(text: string, limit: number = CARD_QUOTE_LIMIT): string {
+  if (text.length <= limit) return text;
+  const cut = text.slice(0, limit);
+  const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
+  if (sentence > limit * 0.5) return cut.slice(0, sentence + 1);
+  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+}

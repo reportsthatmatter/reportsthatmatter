@@ -25,7 +25,8 @@ export function sectionPreview(
   section: SectionRef,
   quoted: string | null,
   highlighted?: string,
-  anchor?: string
+  anchor?: string,
+  paragraphCard?: string
 ): { title: string; description: string; image?: string; imageAlt: string; url: string; canonical: string; structuredData: string } {
   const reportPath = `/reports/${meta.id ?? ""}`;
   const description = quoted
@@ -35,7 +36,7 @@ export function sectionPreview(
   return {
     title: sectionTitle(meta, section),
     description,
-    image: shareImage(meta, highlighted, anchor),
+    image: shareImage(meta, highlighted, anchor, paragraphCard),
     imageAlt: shareImageAlt(meta, quoted),
     url: sharedUrl(`${reportPath}/${section.slug}`, highlighted, anchor),
     canonical: `${SITE_ORIGIN}${reportPath}/${section.slug}`,
@@ -214,7 +215,7 @@ export function renderSection(
   highlighted?: string,
   /** Quote anchor from `?h=`, naming the words within that paragraph. */
   anchor?: string,
-  options: { processingNotes?: boolean } = {}
+  options: { processingNotes?: boolean; /** The paragraph's own share card, when one has been rendered. */ paragraphCard?: string } = {}
 ): string {
   const section = sections[index];
   const previous = sections[index - 1];
@@ -222,7 +223,7 @@ export function renderSection(
   const reportPath = `/reports/${meta.id ?? ""}`;
 
   const quoted = highlighted ? quotedPassage(html, highlighted, anchor) : null;
-  const preview = sectionPreview(meta, section, quoted, highlighted, anchor);
+  const preview = sectionPreview(meta, section, quoted, highlighted, anchor, options.paragraphCard);
   const { title, description, image, structuredData } = preview;
 
   const body = `

@@ -52,15 +52,16 @@
     "playwright": "^1.49.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
-    "upng-js": "^2.1.0",
     "vitest": "^2.1.8",
     "wrangler": "^4.58.0"
   },
   "dependencies": {
     "@atproto/api": "^0.22.0",
+    "@cloudflare/puppeteer": "^2.0.1",
     "@rtm/ingest": "github:reportsthatmatter/ingest#v0.38.0",
     "hono": "^4.6.10",
     "markdown-it": "^14.1.0",
+    "upng-js": "^2.1.0",
     "yaml": "^2.6.1"
   }
 }

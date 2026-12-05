@@ -56,6 +56,24 @@ describe("shareImage", () => {
   it("gives a whole-paragraph link the paragraph's card", () => {
     expect(shareImage(meta, "whole-para")).toBe("https://reportsthatmatter.org/assets/cards/demo/whole-para.png");
   });
+
+  // reportsthatmatter-2888: a paragraph without a curated card gets the one rendered for it at the edge.
+  const edgeCard = "https://reportsthatmatter.org/assets/cards/demo/p/other-para.0a1b2c3d.png";
+
+  it("gives a whole-paragraph link without a curated card its own rendered card, once there is one", () => {
+    expect(shareImage(meta, "other-para", undefined, edgeCard)).toBe(edgeCard);
+    expect(shareImage(meta, "other-para")).toBe("https://reportsthatmatter.org/assets/cards/demo/default.png");
+  });
+
+  it("keeps the curated card when a paragraph has both", () => {
+    expect(shareImage(meta, "whole-para", undefined, edgeCard)).toBe("https://reportsthatmatter.org/assets/cards/demo/whole-para.png");
+  });
+
+  it("never gives a ?h= link the paragraph's rendered card: it shows the paragraph's opening, not the words named", () => {
+    expect(shareImage(meta, "other-para", anchor("some other words"), edgeCard)).toBe(
+      "https://reportsthatmatter.org/assets/cards/demo/default.png"
+    );
+  });
 });
 
 describe("renderHead for a shared quote", () => {

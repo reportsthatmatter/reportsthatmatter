@@ -135,11 +135,13 @@ export function quoteDescription(quoted: string, title: string): string {
  * otherwise the report's default card: never the paragraph's curated card,
  * which shows whatever words it was made from and would caption the link with
  * a quotation it does not make. A link to a whole paragraph gets that
- * paragraph's curated card if it has one. The report's own default card (its
+ * paragraph's curated card if it has one, and otherwise the card rendered for
+ * it at the edge once that exists (`paragraphCard`, reportsthatmatter-2888;
+ * src/lib/paragraph-card.ts). The report's own default card (its
  * title, not a quote) is the floor (reportsthatmatter-obw); `renderLayout`'s
  * site-wide card is the floor below that, for a report with no id at all.
  */
-export function shareImage(meta: ReportMeta, highlighted?: string, anchor?: string): string | undefined {
+export function shareImage(meta: ReportMeta, highlighted?: string, anchor?: string, paragraphCard?: string): string | undefined {
   if (meta.id && highlighted) {
     const words = decodeAnchor(anchor)?.exact;
     if (words) {
@@ -147,6 +149,8 @@ export function shareImage(meta: ReportMeta, highlighted?: string, anchor?: stri
       if (CARDS.has(`${meta.id}/${id}`)) return cardPath(meta.id, id);
     } else if (CARDS.has(`${meta.id}/${highlighted}`)) {
       return cardPath(meta.id, highlighted);
+    } else if (paragraphCard) {
+      return paragraphCard;
     }
   }
 
@@ -185,7 +189,8 @@ export function reportPreview(
   meta: ReportMeta,
   quoted: string | null,
   highlighted?: string,
-  anchor?: string
+  anchor?: string,
+  paragraphCard?: string
 ): { title: string; description: string; image?: string; imageAlt: string } {
   const byline = [meta.authors, meta.published_at].filter(Boolean).join(" · ");
 
@@ -194,7 +199,7 @@ export function reportPreview(
     description: quoted
       ? quoteDescription(quoted, meta.title)
       : capDescription(`${meta.title}${byline ? ` — ${byline}` : ""}. Read the full text with linkable paragraphs.`),
-    image: shareImage(meta, highlighted, anchor),
+    image: shareImage(meta, highlighted, anchor, paragraphCard),
     imageAlt: shareImageAlt(meta, quoted),
   };
 }
@@ -235,10 +240,12 @@ export function renderReportPreviewOnly(
   summary: string,
   quoted: string | null,
   highlighted?: string,
-  anchor?: string
+  anchor?: string,
+  /** The paragraph's own share card, when one has been rendered (src/lib/paragraph-card.ts). */
+  paragraphCard?: string
 ): string {
   const byline = [meta.authors, meta.published_at].filter(Boolean).join(" · ");
-  const { title, description, image, imageAlt } = reportPreview(meta, quoted, highlighted, anchor);
+  const { title, description, image, imageAlt } = reportPreview(meta, quoted, highlighted, anchor, paragraphCard);
   const id = escapeHtml(meta.id ?? "");
   const body = `
 <main>
@@ -272,11 +279,11 @@ export function renderReport(
   highlighted?: string,
   /** Quote anchor from `?h=`, naming the words within that paragraph. */
   anchor?: string,
-  options: { processingNotes?: boolean } = {}
+  options: { processingNotes?: boolean; /** The paragraph's own share card, when one has been rendered. */ paragraphCard?: string } = {}
 ): string {
   const byline = [meta.authors, meta.published_at].filter(Boolean).join(" · ");
   const quoted = highlighted ? quotedPassage(html, highlighted, anchor) : null;
-  const { title, description, image, imageAlt } = reportPreview(meta, quoted, highlighted, anchor);
+  const { title, description, image, imageAlt } = reportPreview(meta, quoted, highlighted, anchor, options.paragraphCard);
 
   const body = `
 <main>

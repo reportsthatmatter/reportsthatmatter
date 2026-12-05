@@ -43,7 +43,7 @@ import { renderArtifacts } from "@rtm/ingest";
 import { loadReserved } from "../src/lib/reserved-ids";
 import { extractParagraph } from "../src/templates/report.ts";
 import { findText } from "../assets/anchor.js";
-import { quoteCardId, CARD_QUOTE_LIMIT } from "../src/lib/card-key.ts";
+import { quoteCardId, fitToCard } from "../src/lib/card-key.ts";
 import { orphanCards } from "../src/lib/card-plan.ts";
 import { statSync, readdirSync, rmSync } from "node:fs";
 import UPNG from "upng-js";
@@ -148,15 +148,6 @@ function quoteFor(reportId, paragraphId, match) {
   const page = html.match(new RegExp(`<p id="${id}"[^>]*data-page="(\\d+)"`))?.[1];
 
   return { quote, page, report, id };
-}
-
-/** A card has one screenful; trim to a sentence boundary rather than mid-word. */
-function fitToCard(text, limit = CARD_QUOTE_LIMIT) {
-  if (text.length <= limit) return text;
-  const cut = text.slice(0, limit);
-  const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
-  if (sentence > limit * 0.5) return cut.slice(0, sentence + 1);
-  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
 
 const targets = [];

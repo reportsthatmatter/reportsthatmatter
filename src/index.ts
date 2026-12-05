@@ -54,6 +54,7 @@ import { publishMark, readFeed } from "./lib/feed";
 import { isExcludedReport } from "./lib/feed-policy";
 import { cachedMarkCounts, defaultCache, evictMarkCounts } from "./lib/marks-cache";
 import { queryPassages, firstMatchOffsets, type PassageRow } from "./lib/search";
+import { planParagraphCard, paragraphCardImage, paragraphCardKey, isCardFile, type CardBucket } from "./lib/paragraph-card";
 
 /** The write half of the content bucket, which only publishing touches. */
 type PublishBucket = ContentBucket & {
@@ -98,6 +99,11 @@ export type Bindings = {
    * under a key that never changes (reportsthatmatter-h3iu).
    */
   CF_VERSION_METADATA?: { id?: string; tag?: string };
+  /**
+   * Cloudflare Browser Rendering (`[browser]` in wrangler.toml): rasterises a paragraph's share card on first
+   * request (reportsthatmatter-2888, src/lib/paragraph-card.ts). Absent means `?p=` links keep the default card.
+   */
+  BROWSER?: unknown;
   /** The public highlights feed (decision 0023): "false" turns it off. See src/lib/feed-policy.ts. */
   FEED_ENABLED?: string;
   /** Comma-separated report ids left out of the public feed, on top of the affected-community list. */
@@ -198,6 +204,25 @@ app.use("*", async (c, next) => {
   }
 
   await next();
+});
+
+/**
+ * A paragraph's own share card, rendered at the edge on first request and kept in the content bucket
+ * (reportsthatmatter-2888). Registered before `/assets/*`, which would look for it among the deploy's files.
+ * The name carries a hash of the card's contents, so a card never changes under its URL.
+ */
+app.get("/assets/cards/:report/p/:file", async (c) => {
+  const reportId = c.req.param("report");
+  const file = c.req.param("file");
+  const bucket = c.env?.CONTENT as unknown as CardBucket | undefined;
+  if (!isReportId(reportId) || !isCardFile(file) || typeof bucket?.get !== "function") return c.notFound();
+
+  const object = await bucket.get(paragraphCardKey(reportId, file));
+  if (!object?.body) return c.notFound();
+  return c.body(object.body, 200, {
+    "content-type": "image/png",
+    "cache-control": "public, max-age=31536000, immutable",
+  });
 });
 
 app.get("/assets/*", async (c) => {
@@ -660,7 +685,8 @@ async function cached(
   if (hit) return hit;
 
   const response = await build();
-  if (response.status === 200) {
+  // A page still waiting for its paragraph card says no-store: cached, it would advertise the default card for a day.
+  if (response.status === 200 && !response.headers.get("cache-control")?.includes("no-store")) {
     const store = new Response(response.body, response);
     store.headers.set("cache-control", `public, max-age=${maxAge}`);
     c.executionCtx?.waitUntil?.(cache.put(key, store.clone()));
@@ -920,6 +946,20 @@ function maybeCached(
   return shared ? cached(c, render) : render();
 }
 
+/**
+ * The share card for a whole-paragraph link (`?p=` without `?h=`): its URL once rendered. Until then the page
+ * keeps the default card, the render starts behind the response, and the page is marked no-store so the next
+ * request (a crawler's second fetch, the next reader's share) finds the card (reportsthatmatter-2888).
+ */
+async function paragraphCard(c: any, report: ReportMeta, html: string, p?: string, h?: string): Promise<string | undefined> {
+  if (!p || h || !report.id) return undefined;
+  const card = planParagraphCard(report, html, p);
+  if (!card) return undefined;
+  const { url, pending } = await paragraphCardImage(c.env ?? {}, report.id, card, (work) => waitUntil(c, work));
+  if (pending) c.header("cache-control", "no-store");
+  return url;
+}
+
 app.get("/reports/:id/full", async (c) => {
   const reportId = c.req.param("id");
   const p = c.req.query("p");
@@ -952,12 +992,12 @@ app.get("/reports/:id/full", async (c) => {
       const editorial = EDITORIAL[reportId];
       const summary = editorial?.status === "approved" ? editorial.whyItMatters : `${loaded.report.title}. Read the full text with linkable paragraphs.`;
       c.header("x-rtm-content-version", loaded.content.version);
-      return c.html(renderReportPreviewOnly(loaded.report, summary, quoted, p, h));
+      return c.html(renderReportPreviewOnly(loaded.report, summary, quoted, p, h, fragment ? await paragraphCard(c, loaded.report, fragment, p, h) : undefined));
     }
 
     const processingNotes = (await loadProcessingNotes(c.env?.ASSETS, reportId)) !== null;
     c.header("x-rtm-content-version", loaded.content.version);
-    return c.html(renderReport(loaded.report, body, p, h, { processingNotes }));
+    return c.html(renderReport(loaded.report, body, p, h, { processingNotes, paragraphCard: await paragraphCard(c, loaded.report, body, p, h) }));
   });
 });
 
@@ -1008,7 +1048,7 @@ app.get("/reports/:id/:section", async (c) => {
 
     const processingNotes = (await loadProcessingNotes(c.env?.ASSETS, reportId)) !== null;
     c.header("x-rtm-content-version", loaded.content.version);
-    return c.html(renderSection(loaded.report, loaded.meta.sections, index, fragment, p, h, { processingNotes }));
+    return c.html(renderSection(loaded.report, loaded.meta.sections, index, fragment, p, h, { processingNotes, paragraphCard: await paragraphCard(c, loaded.report, fragment, p, h) }));
   });
 });
 
