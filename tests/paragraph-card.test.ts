@@ -25,7 +25,7 @@ vi.mock("@cloudflare/puppeteer", () => ({
         newPage: async () => ({
           setViewport: async () => {},
           setContent: async (html: string) => void browser.html.push(html),
-          evaluate: async (script: string) => (script.includes("scrollHeight") ? browser.height : true),
+          evaluate: async (script: string) => (script.includes("body.scrollHeight") ? browser.height : true),
           screenshot: async () => SCREENSHOT,
         }),
         close: async () => {},
@@ -35,7 +35,7 @@ vi.mock("@cloudflare/puppeteer", () => ({
 }));
 
 const { app } = await import("../src/index");
-const { planParagraphCard, paragraphCardImage, paragraphCardKey, paragraphCardUrl, isCardFile, quantise } = await import(
+const { planParagraphCard, paragraphCardImage, paragraphCardKey, paragraphCardUrl, isCardFile, quantise, resetRenderClaims } = await import(
   "../src/lib/paragraph-card"
 );
 
@@ -75,6 +75,8 @@ const ogImage = (html: string) => html.match(/<meta property="og:image" content=
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  resetRenderClaims();
   Object.assign(browser, { html: [], height: 630, launches: 0, fail: false });
 });
 
@@ -111,6 +113,8 @@ describe("planParagraphCard", () => {
     expect(card.html()).toContain("“The first words of it.”");
     expect(card.html()).toContain("p. 12 · Demo Report");
     expect(planParagraphCard(report, html, "first-words")!.file).toBe(card.file);
+    // A report whose cards carry no plate (card-plates.ts) names its cards apart from the same words with one.
+    expect(planParagraphCard({ ...report, id: "uk-hillsborough-panel" }, html, "first-words")!.file).not.toBe(card.file);
     // A re-ingest that changes the words names a new card; the old one is never asked for again.
     expect(planParagraphCard(report, html.replace("words</em>", "lines</em>"), "first-words")!.file).not.toBe(card.file);
   });
@@ -159,6 +163,13 @@ describe("paragraphCardImage", () => {
     expect(waits).toHaveLength(1);
   });
 
+  it("does not let the page be cached when the bucket does not answer", async () => {
+    const env = { CONTENT: { ...fakeBucket(), head: async () => Promise.reject(new Error("R2 is down")) }, BROWSER: {} };
+    const waits: Promise<unknown>[] = [];
+    expect(await paragraphCardImage(env, "demo", card("a-six"), (w) => void waits.push(w), png)).toEqual({ pending: true });
+    expect(waits).toHaveLength(0);
+  });
+
   it("starts one render for a burst of requests", async () => {
     const env = { CONTENT: fakeBucket(), BROWSER: {} };
     const waits: Promise<unknown>[] = [];
@@ -170,7 +181,7 @@ describe("paragraphCardImage", () => {
     expect(renders).toBe(1);
   });
 
-  it("stores nothing when the browser fails or the words overflow, and can try again", async () => {
+  it("stores nothing when the browser fails or the words overflow, and tries again only after a minute", async () => {
     const env = { CONTENT: fakeBucket(), BROWSER: {} };
     const waits: Promise<unknown>[] = [];
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -183,10 +194,15 @@ describe("paragraphCardImage", () => {
     expect(env.CONTENT.objects.size).toBe(0);
     expect(warn).toHaveBeenCalledTimes(2);
 
+    // Straight away: still pending, but no second browser.
+    expect(await paragraphCardImage(env, "demo", card("a-four"), (w) => void waits.push(w), png)).toEqual({ pending: true });
+    expect(waits).toHaveLength(2);
+
+    const later = Date.now() + 61_000;
+    vi.spyOn(Date, "now").mockReturnValue(later);
     await paragraphCardImage(env, "demo", card("a-four"), (w) => void waits.push(w), png);
     await Promise.all(waits);
     expect(env.CONTENT.objects.size).toBe(1);
-    warn.mockRestore();
   });
 });
 

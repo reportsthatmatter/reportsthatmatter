@@ -25,6 +25,11 @@ import { PLATELESS_CARD_REPORTS } from "./card-plates";
 import type { AssetsBinding } from "./prerendered";
 import { CARDS } from "../generated/cards";
 
+/** For tests: forget the renders this isolate has claimed. */
+export function resetRenderClaims(): void {
+  rendering.clear();
+}
+
 /** The R2 surface a card needs, so it can be faked in tests. */
 export type CardBucket = {
   head(key: string): Promise<unknown | null>;
@@ -83,7 +88,9 @@ export function planParagraphCard(report: CardReport, html: string, paragraphId:
   const render = (markDataUri?: string) =>
     renderCard({ quote, reportTitle: report.title, sourceName: report.common_name, page, markDataUri });
 
-  return { file: `${paragraphId}.${fnv1a(render())}.png`, quote, html: render };
+  // The plate's bytes are not in the name (they are read only to render); whether the card carries one is.
+  const plate = PLATELESS_CARD_REPORTS.includes(report.id) ? "bare" : "plate";
+  return { file: `${paragraphId}.${fnv1a(`${plate}\n${render()}`)}.png`, quote, html: render };
 }
 
 /** A report's plate as a data URI: the renderer's page has no origin to fetch it from. */
@@ -113,8 +120,9 @@ export const browserRasterise: Rasterise = async (html, env) => {
     await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
     await page.setContent(html, { waitUntil: "load" });
     await page.evaluate("document.fonts.ready.then(() => true)");
-    // A card whose words run past the bottom edge would be clipped with nothing to say so (assertFits in cards.mjs).
-    const height = (await page.evaluate("document.documentElement.scrollHeight")) as number;
+    // A card whose words run past the bottom edge would be clipped with nothing to say so. Measured on the body:
+    // the card clips its own overflow, so the document's height is 630 whatever the words do.
+    const height = (await page.evaluate("document.body.scrollHeight")) as number;
     if (height > 630) return null;
     return quantise((await page.screenshot({ type: "png" })) as Uint8Array);
   } finally {
@@ -134,13 +142,14 @@ async function renderAndStore(env: CardEnv, bucket: CardBucket, reportId: string
   const key = paragraphCardKey(reportId, card.file);
   try {
     const png = await rasterise(card.html(await plateFor(env, reportId)), env);
-    if (png) await bucket.put(key, png, { httpMetadata: { contentType: "image/png" } });
-    else console.warn(`paragraph card ${key}: content does not fit the card; the default card stays`);
+    if (png) {
+      await bucket.put(key, png, { httpMetadata: { contentType: "image/png" } });
+      rendering.delete(key);
+    } else console.warn(`paragraph card ${key}: content does not fit the card; the default card stays`);
   } catch (error) {
     // A browser that would not start (rate limit, quota) costs this link nothing but its default card for now.
+    // The claim stays until it expires, so a failing card is tried once a minute here, not on every request.
     console.warn(`paragraph card ${key}: ${error instanceof Error ? error.message : error}`);
-  } finally {
-    rendering.delete(key);
   }
 }
 
@@ -162,7 +171,8 @@ export async function paragraphCardImage(
   try {
     if (await bucket.head(key)) return { url: paragraphCardUrl(reportId, card.file), pending: false };
   } catch {
-    return { pending: false };
+    // The bucket did not answer: the card may well exist, so do not let the page be cached with the default one.
+    return { pending: true };
   }
 
   const now = Date.now();
