@@ -31,6 +31,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parse } from "yaml";
 import { checkEditorial, checkLink, checkMark, regressions } from "../src/lib/marks-check.ts";
+import { queuePosts } from "../src/lib/posts.ts";
 import { exitOnUnknownFlags } from "./lib/args.ts";
 import { RemoteNotConfirmed, wranglerRunner } from "./lib/d1.ts";
 import { loadMarks, readCache } from "./lib/marks-export.ts";
@@ -126,7 +127,8 @@ if (!flag("--no-marks")) {
 }
 
 const queuePath = resolve(value("--queue") ?? join(root, "marketing/queue.yaml"));
-const queue = existsSync(queuePath) ? (parse(readFileSync(queuePath, "utf8"))?.items ?? []) : [];
+// One row per post: a thread's posts each carry a link (docs/poster-threads.md).
+const queue = queuePosts(existsSync(queuePath) ? (parse(readFileSync(queuePath, "utf8"))?.items ?? []) : []);
 
 const editorialDir = resolve(value("--editorial-dir") ?? join(root, "editorial"));
 const editorial = new Map();

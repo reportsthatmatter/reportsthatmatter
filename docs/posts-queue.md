@@ -10,6 +10,8 @@ open build/posts-preview.html   # a static local preview, not committed
 
 Flags, all explicit (a plain run does none of this): `--check` writes nothing and exits 1 if a not-yet-posted item no longer resolves (the poster's workflow runs it before every post); `--drop-stale` removes such items; `--report <id>` (repeatable) makes only the named reports' skipped candidates and stale items fail the run, so a report's PR is not blocked by other reports' items on main (the queue is still built from every report; 5qmm); `--start YYYY-MM-DD` re-dates every not-yet-posted item one per day from that date, in its current order, under the scheduling rules below (posted items never move). The poster that consumes the queue is described in [poster.md](poster.md).
 
+A hand-built thread can sit in the queue as one item with a `thread:` list ([poster-threads.md](poster-threads.md)). `pnpm posts` never dates, rewrites or drops one; it keeps it at the end of the list and `--check` checks it.
+
 ## Sources
 
 Two, both read directly, never re-verified a second way:

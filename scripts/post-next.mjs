@@ -15,12 +15,15 @@
  * Exit 1: anything wrong. Nothing is swallowed. The decisions are in
  * src/lib/poster.ts; the Bluesky adapter is src/lib/bluesky-client.ts
  * (shared with the Worker poster, workers/poster/); this file is only the file I/O.
+ *
+ * A queue item with a `thread:` list is posted as a thread, all in this one run (docs/poster-threads.md). If it stops
+ * part-way the run exits 1 after writing the posts that did go out, and the next run continues from the first missing.
  */
 import "./lib/help.mjs";
 import { readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { parse, stringify } from "yaml";
-import { QUEUE_HEADER, isoDate } from "../src/lib/posts.ts";
+import { QUEUE_HEADER, isoDate, isThread, reportPolicies, threadRefusal } from "../src/lib/posts.ts";
 import { DEFAULT_NOT_BEFORE, SWITCH_PATH, decideMode, readSwitch, runPoster } from "../src/lib/poster.ts";
 import { connectBluesky } from "../src/lib/bluesky-client.ts";
 import { SITE_ORIGIN } from "../src/templates/site.ts";
@@ -66,7 +69,9 @@ try {
   say(`Poster mode: ${mode.live ? "LIVE" : "DRY RUN"} — ${mode.why}. Date: ${today}.`);
   const notBefore = (env.POSTER_NOT_BEFORE || DEFAULT_NOT_BEFORE).trim();
   const clock = env.POSTER_NOW ? () => new Date(env.POSTER_NOW) : undefined;
-  const result = await runPoster({ queue: doc.items ?? [], today, mode, client, siteOrigin: SITE_ORIGIN, notBefore, now: clock });
+  // Read only when a thread is about to go out: the registry says whose threads the poster may post.
+  const refuseThread = (report) => threadRefusal(report, reportPolicies(parse(readFileSync(join(root, "reports/registry.yaml"), "utf8"))));
+  const result = await runPoster({ queue: doc.items ?? [], today, mode, client, siteOrigin: SITE_ORIGIN, notBefore, now: clock, refuseThread });
 
   switch (result.outcome) {
     case "too-early":
@@ -84,7 +89,14 @@ try {
           ? `DRY RUN: ${result.item.id} is already on the account (${result.wouldReconcile.url}); a live run would only record that URL.`
           : `DRY RUN: would post ${result.item.id} (scheduled ${result.item.scheduled}), nothing was sent:`
       );
-      if (!result.wouldReconcile) {
+      if (!result.wouldReconcile && isThread(result.item)) {
+        const posts = result.item.thread;
+        say(`A thread of ${posts.length}, each post a reply to the one before, all in one run.`);
+        posts.forEach((p, n) => {
+          say(`\n--- ${n + 1}/${posts.length}${p.posted_url ? ` (already on the account, not posted again: ${p.posted_url})` : ""} ---`);
+          say(`${p.text}\n\nlink card: ${p.link}\ncard image: ${p.card}`);
+        });
+      } else if (!result.wouldReconcile) {
         say(`\n${result.item.text}\n\nlink card: ${result.item.link}\ncard image: ${result.item.card}`);
       }
       break;
@@ -93,6 +105,11 @@ try {
       break;
     case "posted":
       say(`Posted ${result.item.id}: ${result.post.url}`);
+      if (isThread(result.item)) {
+        const posts = result.item.thread;
+        if (result.resumedAfter) say(`Continued a thread that had stopped after post ${result.resumedAfter}: posts 1 to ${result.resumedAfter} were on the account and were not posted again.`);
+        posts.forEach((p, n) => say(`  ${n + 1}/${posts.length} ${n < result.resumedAfter ? "already out" : "posted     "} ${p.posted_url}`));
+      }
       break;
   }
 
@@ -101,6 +118,11 @@ try {
     say("Wrote posted_url back to marketing/queue.yaml (the workflow commits it).");
   }
 } catch (err) {
+  // A thread that stopped part-way: record the posts that went out (the workflow commits the file even when this fails).
+  if (err?.partial?.changed) {
+    writeFileSync(queuePath, `${QUEUE_HEADER}${stringify({ items: err.partial.queue })}`);
+    say("Wrote what was posted back to marketing/queue.yaml before failing (the workflow commits it).");
+  }
   console.error(`\nPOSTER FAILED: ${err instanceof Error ? err.message : err}`);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n**POSTER FAILED:** ${err instanceof Error ? err.message : err}\n`);
   process.exit(1);

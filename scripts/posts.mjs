@@ -50,7 +50,7 @@ import "./lib/help.mjs";
 import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { parse, stringify } from "yaml";
-import { resolveCandidate, buildQueue, isoDate, BLUESKY_GRAPHEME_LIMIT, queueViolations, needsHookViolations, reportPolicies, posterEligibility, QUEUE_HEADER } from "../src/lib/posts.ts";
+import { resolveCandidate, buildQueue, isoDate, BLUESKY_GRAPHEME_LIMIT, queueViolations, threadViolations, queuePosts, needsHookViolations, reportPolicies, posterEligibility, QUEUE_HEADER } from "../src/lib/posts.ts";
 import { CARDS } from "../src/generated/cards.ts";
 import { SITE_ORIGIN } from "../src/templates/site.ts";
 import { inScope, reportScope } from "./lib/posts-scope.ts";
@@ -286,6 +286,20 @@ if (violations.length) {
   for (const v of violations) console.error(`  - ${v}`);
 }
 
+// Hand-built threads (docs/poster-threads.md): `pnpm posts` never rewrites one, so everything about it is checked here.
+const bodyPath = (id) => join(root, `assets/generated/reports/${id}/full-body.html`);
+const threadBreaks = threadViolations(queue, {
+  siteOrigin: SITE_ORIGIN,
+  policies,
+  cardExists: (path) => existsSync(join(root, path)),
+  hasParagraph: (id, paragraph) => existsSync(bodyPath(id)) && htmlFor(id).includes(`id="${paragraph}"`),
+});
+if (threadBreaks.length) {
+  console.error(`${threadBreaks.length} problem(s) in the queue's threads (fix the thread by hand in marketing/queue.yaml):`);
+  for (const v of threadBreaks) console.error(`  - ${v}`);
+  process.exitCode = 1;
+}
+
 // A hook (post-writing skill) whose post is over Bluesky's limit, or whose `text` was not rebuilt after the hook was
 // edited: the poster posts `text`, so either would post the wrong words.
 if (overLength.length) {
@@ -314,7 +328,7 @@ if (flagCheck && hookDrift.length) {
 if (flagCheck) {
   // Read-only gate for the scheduled poster: a stale not-yet-posted item, a scheduling rule break, or a hooked item
   // that is too long or whose text is out of date fails it. Skipped candidates and new additions are not its business.
-  const failed = staleUnposted.length || violations.length || overLength.length || hookDrift.length;
+  const failed = staleUnposted.length || violations.length || threadBreaks.length || overLength.length || hookDrift.length;
   console.log(failed ? "Queue check failed." : "Queue check passed: every not-yet-posted item still resolves.");
   process.exit(failed ? 1 : 0);
 }
@@ -344,7 +358,8 @@ console.log(
 const escapeHtml = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const rows = queue
+// One row per post: a thread shows as its posts, in order (id `<thread>#<n>`).
+const rows = queuePosts(queue)
   .map((item) => {
     const posted = item.posted_url
       ? `<span class="posted">posted → <a href="${escapeHtml(item.posted_url)}">${escapeHtml(item.posted_url)}</a></span>`

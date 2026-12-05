@@ -310,6 +310,148 @@ export type QueueItem = {
   needs_hook?: true;
 };
 
+/** One post of a thread: what an ordinary item carries for its one post (docs/poster-threads.md). */
+export type ThreadPost = {
+  paragraph: string;
+  /** The words on the card, for whoever reads the queue. Never posted: the card image carries them. */
+  quote?: string;
+  /** Exactly what is posted. Written by hand; nothing rebuilds it. */
+  text: string;
+  link: string;
+  card: string;
+  /** Written by the poster, like the three below. `uri` and `cid` are the post's record, kept so a later run can reply to it. */
+  posted_url: string | null;
+  posted_at?: string | null;
+  uri?: string | null;
+  cid?: string | null;
+};
+
+/**
+ * A thread: one queue item, posted as one unit on its `scheduled` day, each post a reply to the one before. Hand-built;
+ * `pnpm posts` never dates, rewrites or drops it. Its own `posted_url` (the first post's) and `posted_at` (the last
+ * post's) are set only when every post is out, so "an item with a posted_url is done" holds for a thread too.
+ */
+export type QueueThread = {
+  id: string;
+  report: string;
+  scheduled: string;
+  posted_url: string | null;
+  posted_at?: string | null;
+  thread: ThreadPost[];
+};
+
+export type QueueEntry = QueueItem | QueueThread;
+
+export function isThread(entry: object): entry is QueueThread {
+  return Array.isArray((entry as { thread?: unknown }).thread);
+}
+
+/** The id a thread's nth post (from 1) goes by in logs, checks and `queuePosts`. */
+export const threadPostId = (thread: Pick<QueueThread, "id">, n: number) => `${thread.id}#${n}`;
+
+/**
+ * The queue as one row per post: an ordinary item is itself, a thread is a row for each of its posts (id `<thread>#<n>`).
+ * For anything that reads the queue post by post: the link and card checks, an export.
+ */
+export function queuePosts(queue: readonly QueueEntry[]): QueueItem[] {
+  return queue.flatMap((entry) =>
+    isThread(entry)
+      ? entry.thread.map((p, n) => ({
+          id: threadPostId(entry, n + 1),
+          report: entry.report,
+          paragraph: p.paragraph,
+          quote: p.quote ?? "",
+          text: p.text,
+          link: p.link,
+          card: p.card,
+          scheduled: entry.scheduled,
+          posted_url: p.posted_url ?? null,
+        }))
+      : [entry]
+  );
+}
+
+/** Everything about one post that would make Bluesky reject it or the post wrong (the poster's `validateItem`, as lines). */
+export function postProblems(post: Pick<QueueItem, "text" | "link" | "card">, siteOrigin: string): string[] {
+  const problems: string[] = [];
+  if (typeof post.text !== "string" || !post.text.trim()) return ["no text"];
+  if (typeof post.link !== "string") return ["no link"];
+  const length = graphemeLength(post.text);
+  if (length > BLUESKY_GRAPHEME_LIMIT) problems.push(`text is ${length} graphemes, over Bluesky's ${BLUESKY_GRAPHEME_LIMIT}`);
+  if (!post.link.startsWith(`${siteOrigin}/`)) problems.push(`link is not on ${siteOrigin}: ${post.link}`);
+  if (!/[?&]src=bsky(&|$)/.test(post.link)) problems.push("link has no src=bsky");
+  if (!post.card) problems.push("no card image");
+  return problems;
+}
+
+/**
+ * What is wrong with a thread, as lines (empty when it can post). A post already out is not re-checked: it happened.
+ * The links must be the thread's own, because the poster recognises a post on the account by its link: a link shared
+ * with another queue item (the same passage queued as a single post, say) would let one be taken for the other.
+ */
+export function threadProblems(thread: QueueThread, siteOrigin: string, queue: readonly QueueEntry[] = []): string[] {
+  const problems: string[] = [];
+  const posts = thread.thread;
+  if (posts.length < 2) problems.push(`a thread needs at least 2 posts, this has ${posts.length}`);
+  const others = queuePosts(queue.filter((e) => e.id !== thread.id).map((e) => (isThread(e) ? { ...e, thread: e.thread.filter(Boolean) } : e)));
+  const elsewhere = new Set(others.map((p) => p.link));
+  const textElsewhere = new Set(others.map((p) => p.text?.trim()));
+  posts.forEach((p, n) => {
+    const at = `post ${n + 1}`;
+    if (!p || typeof p !== "object") return void problems.push(`${at}: not a post`);
+    if (!p.posted_url) for (const problem of postProblems(p, siteOrigin)) problems.push(`${at}: ${problem}`);
+    if (!p.paragraph) problems.push(`${at}: no paragraph id`);
+    if (posts.findIndex((q) => q?.link === p.link) < n) problems.push(`${at}: same link as an earlier post in the thread`);
+    if (posts.findIndex((q) => q?.text?.trim() === p.text?.trim()) < n) problems.push(`${at}: same text as an earlier post in the thread`);
+    if (elsewhere.has(p.link)) problems.push(`${at}: its link is also another queue item's (make it the thread's own, e.g. add &thread=<name> after src=bsky)`);
+    if (typeof p.text === "string" && textElsewhere.has(p.text.trim())) problems.push(`${at}: its text is also another queue item's, word for word (the poster also recognises a post by its text)`);
+    if (p.posted_url && n > 0 && !posts[n - 1]?.posted_url) problems.push(`${at}: recorded as posted but post ${n} is not; a thread posts in order`);
+  });
+  return problems;
+}
+
+/**
+ * The rule breaks among the queue's not-yet-finished threads, as readable lines: `pnpm posts --check` fails on any.
+ * `threadProblems` for each, plus what only the repo can say: the report may be posted by the scheduled poster at all
+ * (never an affected-community or news-day-only report: those threads are posted by a person), the card file exists,
+ * the paragraph is still in the report, and the thread has its day to itself.
+ */
+export function threadViolations(
+  queue: readonly QueueEntry[],
+  ctx: {
+    siteOrigin: string;
+    policies: ReadonlyMap<string, ReportPolicy>;
+    cardExists?: (path: string) => boolean;
+    hasParagraph?: (report: string, paragraph: string) => boolean;
+  }
+): string[] {
+  const out: string[] = [];
+  for (const t of queue.filter(isThread).filter((t) => !t.posted_url)) {
+    const say = (line: string) => out.push(`${t.id}: ${line}`);
+    const refused = threadRefusal(t.report, ctx.policies);
+    if (refused) say(refused);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(t.scheduled))) say(`scheduled is not a date: ${t.scheduled}`);
+    for (const problem of threadProblems(t, ctx.siteOrigin, queue)) say(problem);
+    t.thread.forEach((p, n) => {
+      if (!p || p.posted_url) return;
+      if (p.card && ctx.cardExists && !ctx.cardExists(p.card)) say(`post ${n + 1}: card image missing: ${p.card}`);
+      if (p.paragraph && ctx.hasParagraph && !ctx.hasParagraph(t.report, p.paragraph)) say(`post ${n + 1}: paragraph ${p.paragraph} is not in ${t.report} (moved by a re-ingest?)`);
+    });
+    const sameDay = queue.filter((e) => e.id !== t.id && !e.posted_url && e.scheduled === t.scheduled).map((e) => e.id);
+    if (sameDay.length) say(`shares ${t.scheduled} with ${sameDay.join(", ")}; one unit posts a day, so everything after would run a day late (move the thread's date)`);
+  }
+  return out;
+}
+
+/** Why the scheduled poster must not post a thread from this report, or null. Both posters ask (strategy section 8). */
+export function threadRefusal(report: string, policies: ReadonlyMap<string, ReportPolicy>): string | null {
+  const policy = policies.get(report);
+  if (!policy) return `${report} is not in reports/registry.yaml`;
+  if (policy.affected) return `${report} is an affected-community report: its threads are posted by a person, never by the scheduled poster`;
+  if (policy.newsDayOnly) return `${report} is quoted only on its own news days: its threads are posted by a person`;
+  return null;
+}
+
 /**
  * Items that cannot post until a person writes a hook, with their dates (a notice). The ones due by `today` are
  * skipped by the poster (`selectNext`, irro) and reported loudly by `--check`, but do not fail it: failing it would put
@@ -440,7 +582,9 @@ export function scheduleItems<T extends { report: string }>(
   items: readonly T[],
   start: string,
   fixed: readonly { report: string; scheduled: string }[] = [],
-  opening = false
+  opening = false,
+  /** Days already held by something that posts alone (a thread): nothing is dated onto them. */
+  taken: ReadonlySet<string> = new Set()
 ): (T & { scheduled: string })[] {
   const remaining = [...items];
   if (opening && remaining.length) {
@@ -453,7 +597,7 @@ export function scheduleItems<T extends { report: string }>(
   const out: (T & { scheduled: string })[] = [];
   let day = start;
   while (remaining.length) {
-    if (isBlackout(day)) {
+    if (isBlackout(day) || taken.has(day)) {
       day = addDays(day, 1);
       continue;
     }
@@ -483,7 +627,7 @@ export function queueViolations(queue: readonly QueueItem[], newsDayOnly: readon
   for (const i of queue.filter((i) => !i.posted_url && newsDayOnly.includes(i.report))) {
     problems.push(`${i.id}: ${i.report} is quoted only on its own news days, never scheduled (${i.scheduled})`);
   }
-  for (const i of queue.filter((i) => !i.posted_url)) {
+  for (const i of queue.filter((i) => !i.posted_url && typeof i.scheduled === "string")) {
     if (isBlackout(i.scheduled)) problems.push(`${i.id}: scheduled ${i.scheduled}, on a kept-clear date (${BLACKOUT.from} to ${BLACKOUT.to}, or ${KEPT_CLEAR_DAYS.join(", ")})`);
   }
   for (const report of SPACED_REPORTS) {
@@ -549,9 +693,9 @@ export function roundRobin<T extends { report: string }>(items: T[], reportOrder
  * this project. One already posted is `stalePosted`: it already happened,
  * so it is a warning, not a build failure.
  */
-export function buildQueue(params: {
+type BuildQueueParams<T> = {
   resolved: ResolvedPost[];
-  existing: QueueItem[];
+  existing: T[];
   today: string;
   reportOrder: readonly string[];
   /** Remove not-yet-posted items that no longer resolve (explicit `--drop-stale`; they are reported either way). */
@@ -565,9 +709,18 @@ export function buildQueue(params: {
   restartFrom?: string;
   /** Reports whose items are never scheduled (registry `news_day_only`). Not-yet-posted items of theirs leave the queue; posted ones stay. */
   newsDayOnly?: readonly string[];
-}): { queue: QueueItem[]; added: number; staleUnposted: string[]; stalePosted: string[]; heldBack: QueueItem[]; overLength: string[] } {
+};
+type BuiltQueue<T> = { queue: T[]; added: number; staleUnposted: string[]; stalePosted: string[]; heldBack: QueueItem[]; overLength: string[] };
+
+export function buildQueue(params: BuildQueueParams<QueueItem>): BuiltQueue<QueueItem>;
+export function buildQueue(params: BuildQueueParams<QueueEntry>): BuiltQueue<QueueEntry>;
+export function buildQueue(params: BuildQueueParams<QueueEntry>): BuiltQueue<QueueEntry> {
   const { resolved, reportOrder } = params;
-  let existing = params.existing;
+  // A thread is hand-built: never stale, dropped, re-dated or rewritten here (`threadViolations` checks it instead).
+  // It only holds its day, so nothing is dated onto it (`--start` and new excerpts go round it), and is written last.
+  const threads = params.existing.filter(isThread);
+  const threadDays = new Set(threads.filter((t) => !t.posted_url).map((t) => t.scheduled));
+  let existing = params.existing.filter((i): i is QueueItem => !isThread(i));
   const today = params.today;
   const resolvedById = new Map(resolved.map((r) => [r.id, r]));
 
@@ -583,8 +736,9 @@ export function buildQueue(params: {
     const dated = scheduleItems(
       existing.filter((i) => !i.posted_url),
       params.restartFrom,
-      posted,
-      posted.length === 0
+      [...posted, ...threads],
+      posted.length === 0,
+      threadDays
     );
     const byId = new Map(existing.map((i) => [i.id, i]));
     // In dated order, so the file reads in the order it will post.
@@ -624,7 +778,7 @@ export function buildQueue(params: {
   const lastScheduled = existing.reduce((max, item) => (item.scheduled > max ? item.scheduled : max), "");
   const start = lastScheduled ? addDays(lastScheduled, 1) : params.restartFrom ?? addDays(today, 1);
 
-  const added: QueueItem[] = scheduleItems(ordered, start, existing, existing.length === 0).map((item) => ({
+  const added: QueueItem[] = scheduleItems(ordered, start, [...existing, ...threads], existing.length === 0, threadDays).map((item) => ({
     id: item.id,
     report: item.report,
     paragraph: item.paragraph,
@@ -637,5 +791,5 @@ export function buildQueue(params: {
     ...(item.needsHook ? { needs_hook: true as const } : {}),
   }));
 
-  return { queue: [...existing, ...added], added: added.length, staleUnposted, stalePosted, heldBack, overLength };
+  return { queue: [...existing, ...added, ...threads], added: added.length, staleUnposted, stalePosted, heldBack, overLength };
 }
