@@ -48,6 +48,7 @@ export function parseArgs(argv: string[]): Options {
   const bad = checks.filter((c) => !CHECKS.includes(c));
   if (bad.length) throw new Error(`--only takes ${CHECKS.join(",")}; got ${bad.join(",")}`);
   const network = !argv.includes("--no-network");
+  if (!checks.some((c) => network || c !== "network")) throw new Error("no check left to run (--only network with --no-network)");
   const port = value("--port");
   if (port && !/^\d+$/.test(port)) throw new Error(`--port needs a number, got ${port}`);
   return {
@@ -62,7 +63,7 @@ export function parseArgs(argv: string[]): Options {
 
 /* ---------- pages ---------- */
 
-export type AuditPage = { name: string; path: string; core?: boolean };
+export type AuditPage = { name: string; path: string; core?: boolean; /** The status the page should answer with, when not 200. */ status?: number };
 
 /**
  * The representative pages, one per route type, that the phone and axe checks open. `core` marks the nine that
@@ -87,7 +88,7 @@ export function auditPages(queueLink: string | null): AuditPage[] {
     { name: "newsletter", path: "/newsletter" },
     { name: "data", path: "/data" },
     { name: "processing notes", path: "/reports/uk-saville-inquiry/processing" },
-    { name: "not found", path: "/reports/no-such-report" },
+    { name: "not found", path: "/reports/no-such-report", status: 404 },
   ];
 }
 
@@ -319,7 +320,8 @@ export function renderReport(a: Audit): string {
   const L: string[] = [];
   L.push(`# Launch audit, ${a.date}`, "");
   L.push(`\`pnpm audit:launch\` against ${a.base}${a.local ? " (a local worker)" : ""} at commit ${a.commit}, in ${a.seconds} s. Checks run: ${a.checks.join(", ")}${a.quick ? " (quick: nine pages, desktop only)" : ""}. Read-only: GET requests, nothing posted.`, "");
-  L.push(fails.length ? `**Fails:** ${fails.join("; ")}.` : "**Passes:** no broken internal link, no queue item with a dead link or wrong card, no serious or critical accessibility rule outside the allowlist.", "");
+  const held = [a.crawl && "no broken internal link", a.queue && "no queue item with a dead link or the wrong card", a.axe && "no serious or critical accessibility rule outside the allowlist"].filter(Boolean);
+  L.push(fails.length ? `**Fails:** ${fails.join("; ")}.` : `**Passes:** ${held.length ? held.join(", ") : "the checks run only report; none of them can fail the audit"}.`, "");
 
   if (a.crawl) {
     const c = a.crawl;
@@ -337,7 +339,7 @@ export function renderReport(a: Audit): string {
     const q = a.queue;
     const bad = q.results.filter((r) => !r.ok);
     L.push("## Posting queue", "");
-    L.push(`${q.items} items in \`marketing/queue.yaml\`, ${q.withCard} with a card. **${bad.length} wrong**: a link that is not 200, or an \`og:image\` that is not the item's card.`, "");
+    L.push(`${q.items} items in \`marketing/queue.yaml\`, ${q.withCard} with a card. **${bad.length} wrong**: a link that is not 200, or an \`og:image\` that is not the item's card, or a card that is not served as an image.`, "");
     if (bad.length) {
       L.push("| Item | Problem |", "|---|---|");
       for (const r of bad) L.push(`| ${code(r.id)} | ${cell(r.problem ?? "")} |`);

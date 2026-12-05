@@ -2,8 +2,8 @@
   "date": "2026-12-05",
   "base": "http://localhost:3126",
   "local": true,
-  "commit": "883e875f",
-  "seconds": 328,
+  "commit": "c8c2f953",
+  "seconds": 285,
   "checks": [
     "crawl",
     "queue",
@@ -14,17 +14,11 @@
   ],
   "quick": false,
   "crawl": {
-    "sources": 1415,
-    "requests": 2185,
-    "unique": 2185,
+    "sources": 1414,
+    "requests": 2184,
+    "unique": 2184,
     "redirected": 674,
-    "broken": [
-      {
-        "url": "http://localhost:3126/reports/us-duelfer-report/about",
-        "status": 404,
-        "from": "http://localhost:3126/changelog"
-      }
-    ],
+    "broken": [],
     "reports": 24
   },
   "queue": {
@@ -613,26 +607,20 @@
     "limit": 307200,
     "results": [
       {
-        "path": "/assets/cards/jack-smith-vol1/default.png",
-        "bytes": 86048,
-        "status": 200,
-        "usedBy": 1
-      },
-      {
         "path": "/assets/cards/challenger-accident/default.png",
         "bytes": 110000,
         "status": 200,
         "usedBy": 1
       },
       {
-        "path": "/assets/cards/columbia-accident/default.png",
-        "bytes": 102159,
+        "path": "/assets/cards/jack-smith-vol1/default.png",
+        "bytes": 86048,
         "status": 200,
         "usedBy": 1
       },
       {
-        "path": "/assets/cards/litvinenko-inquiry/default.png",
-        "bytes": 162030,
+        "path": "/assets/cards/columbia-accident/default.png",
+        "bytes": 102159,
         "status": 200,
         "usedBy": 1
       },
@@ -645,6 +633,12 @@
       {
         "path": "/assets/cards/us-psi-financial-crisis/default.png",
         "bytes": 57941,
+        "status": 200,
+        "usedBy": 1
+      },
+      {
+        "path": "/assets/cards/litvinenko-inquiry/default.png",
+        "bytes": 162030,
         "status": 200,
         "usedBy": 1
       },
@@ -679,12 +673,6 @@
         "usedBy": 1
       },
       {
-        "path": "/assets/cards/uk-post-office-horizon-inquiry/default.png",
-        "bytes": 21895,
-        "status": 200,
-        "usedBy": 1
-      },
-      {
         "path": "/assets/cards/us-lehman-examiner/default.png",
         "bytes": 123666,
         "status": 200,
@@ -697,14 +685,8 @@
         "usedBy": 1
       },
       {
-        "path": "/assets/cards/uk-grenfell-tower-inquiry/default.png",
-        "bytes": 136902,
-        "status": 200,
-        "usedBy": 1
-      },
-      {
-        "path": "/assets/cards/us-jan6-committee/default.png",
-        "bytes": 98589,
+        "path": "/assets/cards/uk-post-office-horizon-inquiry/default.png",
+        "bytes": 21895,
         "status": 200,
         "usedBy": 1
       },
@@ -715,26 +697,20 @@
         "usedBy": 1
       },
       {
+        "path": "/assets/cards/us-jan6-committee/default.png",
+        "bytes": 98589,
+        "status": 200,
+        "usedBy": 1
+      },
+      {
+        "path": "/assets/cards/uk-grenfell-tower-inquiry/default.png",
+        "bytes": 136902,
+        "status": 200,
+        "usedBy": 1
+      },
+      {
         "path": "/assets/cards/us-mueller-report/default.png",
         "bytes": 39374,
-        "status": 200,
-        "usedBy": 1
-      },
-      {
-        "path": "/assets/cards/uk-covid-inquiry-module-2/default.png",
-        "bytes": 81119,
-        "status": 200,
-        "usedBy": 1
-      },
-      {
-        "path": "/assets/cards/uk-thirlwall-inquiry/default.png",
-        "bytes": 28013,
-        "status": 200,
-        "usedBy": 1
-      },
-      {
-        "path": "/assets/cards/us-ica-2017-russia-elections/default.png",
-        "bytes": 39625,
         "status": 200,
         "usedBy": 1
       },
@@ -745,14 +721,32 @@
         "usedBy": 1
       },
       {
-        "path": "/assets/cards/us-duelfer-report/default.png",
-        "bytes": 46026,
+        "path": "/assets/cards/uk-covid-inquiry-module-2/default.png",
+        "bytes": 81119,
+        "status": 200,
+        "usedBy": 1
+      },
+      {
+        "path": "/assets/cards/us-ica-2017-russia-elections/default.png",
+        "bytes": 39625,
         "status": 200,
         "usedBy": 1
       },
       {
         "path": "/assets/cards/uk-stern-review/default.png",
         "bytes": 48934,
+        "status": 200,
+        "usedBy": 1
+      },
+      {
+        "path": "/assets/cards/uk-thirlwall-inquiry/default.png",
+        "bytes": 28013,
+        "status": 200,
+        "usedBy": 1
+      },
+      {
+        "path": "/assets/cards/us-duelfer-report/default.png",
+        "bytes": 46026,
         "status": 200,
         "usedBy": 1
       }
@@ -2106,7 +2100,7 @@
         {
           "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/conditionsanddiseases/datasets/",
           "status": 404,
-          "from": "http://localhost:3126/reports/uk-covid-inquiry-module-2/august-to-october-2021"
+          "from": "http://localhost:3126/reports/uk-covid-inquiry-module-2/chapter-8-learning-to-live-with-covid-19-may-2021-to-may-2022"
         }
       ]
     }

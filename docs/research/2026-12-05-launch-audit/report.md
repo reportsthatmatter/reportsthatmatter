@@ -1,20 +1,16 @@
 # Launch audit, 2026-12-05
 
-`pnpm audit:launch` against http://localhost:3126 (a local worker) at commit 883e875f, in 328 s. Checks run: crawl, queue, cards, phones, axe, network. Read-only: GET requests, nothing posted.
+`pnpm audit:launch` against http://localhost:3126 (a local worker) at commit c8c2f953, in 285 s. Checks run: crawl, queue, cards, phones, axe, network. Read-only: GET requests, nothing posted.
 
-**Fails:** 1 broken internal link(s).
+**Passes:** no broken internal link, no queue item with a dead link or the wrong card, no serious or critical accessibility rule outside the allowlist.
 
 ## Links
 
-2185 internal links requested, each once: 1415 of them pages read for more links (home, the archive, the fixed pages, the sitemap, 24 landings, every `/full`, every section), the rest `?p=`/`?h=` links, assets and downloads. 674 redirect and end at 200 (a landing's `?p=` link goes to its section, by design). **1 broken.**
-
-| Link | Status | Linked from |
-|---|---|---|
-| `/reports/us-duelfer-report/about` | 404 | `/changelog` |
+2184 internal links requested, each once: 1414 of them pages read for more links (home, the archive, the fixed pages, the sitemap, 24 landings, every `/full`, every section), the rest `?p=`/`?h=` links, assets and downloads. 674 redirect and end at 200 (a landing's `?p=` link goes to its section, by design). **0 broken.**
 
 ## Posting queue
 
-72 items in `marketing/queue.yaml`, 72 with a card. **0 wrong**: a link that is not 200, or an `og:image` that is not the item's card.
+72 items in `marketing/queue.yaml`, 72 with a card. **0 wrong**: a link that is not 200, or an `og:image` that is not the item's card, or a card that is not served as an image.
 
 ## Default share cards
 
@@ -106,4 +102,4 @@ External links: 431 unique on the pages read, 80 sampled 400 ms apart, **32 did 
 | http://www.who.int/heli/risks/climate/climatechange | 404 | `/reports/uk-stern-review/3-how-climate-change-wil…` |
 | https://webarchive.nationalarchives.gov.uk/20140122145147/http://www.official-documents.g… | 405 | `/data` |
 | https://www.dni.gov/files/documents/ICA_2017_01.pdf | 404 | `/data` |
-| https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/conditionsanddise… | 404 | `/reports/uk-covid-inquiry-module-2/august-to-octo…` |
+| https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/conditionsanddise… | 404 | `/reports/uk-covid-inquiry-module-2/chapter-8-lear…` |

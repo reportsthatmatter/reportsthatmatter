@@ -66,7 +66,15 @@ const freePort = () =>
     });
   });
 
+const portIsFree = (port) =>
+  new Promise((done) => {
+    const srv = createServer();
+    srv.on("error", () => done(false));
+    srv.listen(port, "127.0.0.1", () => srv.close(() => done(true)));
+  });
+
 let worker = null;
+let workerDied = false;
 const stopWorker = () => {
   if (!worker) return;
   // Its own process group (wrangler starts workerd under it), and nothing else.
@@ -76,7 +84,7 @@ const stopWorker = () => {
   worker = null;
 };
 process.on("exit", stopWorker);
-for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exit(130));
+for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, () => process.exit(130));
 
 async function bootLocal() {
   const logDir = join(root, "build/audit-launch");
@@ -100,10 +108,18 @@ async function bootLocal() {
   run("local D1: editor's highlights", "pnpm", ["seed-highlights"]);
 
   const port = options.port ?? (await freePort());
+  // A port someone else holds would have the audit read their site, not this build.
+  if (options.port && !(await portIsFree(port))) {
+    console.error(`port ${port} is in use; nothing was audited (pick another --port, or pass that server's URL as <base>)`);
+    process.exit(2);
+  }
   const inspector = await freePort();
   const log = join(logDir, "wrangler.log");
   const fd = openSync(log, "w");
   worker = spawn("pnpm", ["wrangler", "dev", "--local", "--port", String(port), "--inspector-port", String(inspector)], { cwd: root, detached: true, stdio: ["ignore", fd, fd] });
+  worker.on("exit", () => {
+    if (worker) workerDied = true; // stopWorker clears `worker` first, so this is only an exit nobody asked for
+  });
   const base = `http://localhost:${port}`;
   // /health answers before the bundle has built: wait for a real report page (AGENTS.md, Gotchas).
   for (let i = 0; i < 90; i++) {
@@ -132,9 +148,15 @@ async function get(url, { body = false, timeout = 60000, headers = {} } = {}) {
   for (let attempt = 0; ; attempt++) {
     try {
       const res = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(timeout), headers });
+      // A busy edge is not a broken link: wait and ask once more.
+      if ([429, 502, 503].includes(res.status) && attempt < 1) {
+        await res.body?.cancel();
+        await sleep(Math.min(10, Number(res.headers.get("retry-after")) || 2) * 1000);
+        continue;
+      }
       const type = res.headers.get("content-type") ?? "";
       const text = /html|xml/.test(type);
-      const out = { status: res.status, redirected: res.redirected, type, html: null, bytes: Number(res.headers.get("content-length") ?? 0) };
+      const out = { status: res.status, url: res.url, redirected: res.redirected, type, html: null, bytes: Number(res.headers.get("content-length") ?? 0) };
       if (body === "bytes") out.bytes = (await res.arrayBuffer()).byteLength;
       else if (body && text) out.html = await res.text();
       else await res.body?.cancel();
@@ -199,14 +221,14 @@ async function crawl() {
       const read = !u.search;
       const res = await get(url, { body: read });
       Object.assign(seen.get(url), { status: res.status, redirected: res.redirected, error: res.error });
-      if (!res.html) return;
+      if (!res.html || res.status !== 200) return;
       sources++;
       if (/^\/reports\/[a-z0-9-]+$/.test(u.pathname)) {
         reports++;
         const card = ogImage(res.html);
         if (card) defaultCards.set(new URL(card, PRODUCTION).pathname, (defaultCards.get(new URL(card, PRODUCTION).pathname) ?? 0) + 1);
       }
-      const links = extractLinks(res.html, url, base);
+      const links = extractLinks(res.html, res.url || url, base);
       for (const link of links.internal) found.push({ url: link, from: url });
       for (const link of links.external) if (!external.has(link)) external.set(link, url);
     });
@@ -244,6 +266,13 @@ async function checkQueue() {
     const res = await get(onBase(item.link, base), { body: true });
     results.push(judgeQueueItem(item, res.status, res.html ?? ""));
   });
+  // The card itself must be there: an og:image naming a file that was never deployed previews as nothing.
+  const cards = new Map();
+  await pool([...new Set(results.filter((r) => r.ok && r.card).map((r) => r.card))], local ? 8 : 4, async (card) => {
+    const res = await get(`${base}/${card.replace(/^\//, "")}`);
+    cards.set(card, res.status === 200 && res.type.startsWith("image/") ? null : `its card /${card} answered ${res.status}${res.status === 200 ? ` as ${res.type || "no type"}` : ""}`);
+  });
+  for (const r of results) if (r.ok && r.card && cards.get(r.card)) Object.assign(r, { ok: false, problem: cards.get(r.card) });
   const order = new Map(queue.map((item, i) => [item.id, i]));
   results.sort((a, b) => order.get(a.id) - order.get(b.id));
   audit.queue = { items: queue.length, withCard: queue.filter((i) => i.card).length, results };
@@ -299,7 +328,10 @@ async function browsers() {
     for (const p of pages) {
       const page = await context.newPage();
       try {
-        await page.goto(base + p.path, { waitUntil: "load", timeout: 60000 });
+        const response = await page.goto(base + p.path, { waitUntil: "load", timeout: 60000 });
+        // An error page is small and clean: auditing it would pass a page that is not there.
+        const expected = p.status ?? 200;
+        if (response?.status() !== expected) throw new Error(`answered ${response?.status() ?? "nothing"}, expected ${expected}`);
         await page.waitForTimeout(250);
         if (profile.phone) {
           const m = await page.evaluate(() => ({
@@ -328,6 +360,7 @@ async function browsers() {
 
   if (has("phones") && !options.quick) audit.phones = { results: phoneResults, missing };
   if (has("axe")) {
+    if (!firstQueueLink) axeRuns.push({ page: "shared quote (?h=)", path: "/", profile: "desktop", violations: [], error: "marketing/queue.yaml has no item to open" });
     const verdict = judgeAxe(axeRuns, allow);
     audit.axe = { pages: pages.length, profiles: profiles.filter((p) => p.axe).map((p) => p.name), verdict };
     for (const p of pages) {
@@ -337,6 +370,7 @@ async function browsers() {
       for (const f of failing) say(`FAIL axe ${p.name} [${f.profile}]: ${f.rule} (${f.impact}) ${f.selectors.join(" | ")}`);
       for (const e of errors) say(`FAIL axe ${p.name} [${e.profile}]: ${e.error}`);
     }
+    for (const e of verdict.errors.filter((e) => !pages.some((p) => p.name === e.page))) say(`FAIL axe ${e.page}: ${e.error}`);
   }
 }
 
@@ -381,6 +415,11 @@ if (has("queue")) await checkQueue();
 if (has("cards")) await checkCards();
 if (has("phones") || has("axe")) await browsers();
 if (has("network")) await network();
+if (workerDied) {
+  // Every request after that was refused: a report of it would be a list of links that are not broken.
+  console.error("the local worker stopped during the audit, so its results are not valid and no report was written; run it again (log: build/audit-launch/wrangler.log)");
+  process.exit(1);
+}
 stopWorker();
 
 audit.seconds = Math.round((Date.now() - started) / 1000);

@@ -30,6 +30,7 @@ describe("audit:launch arguments", () => {
     expect(() => parseArgs(["--only", "axe,lighthouse"])).toThrow(/lighthouse/);
     expect(() => parseArgs(["--out"])).toThrow(/needs a value/);
     expect(() => parseArgs(["--port", "abc"])).toThrow(/number/);
+    expect(() => parseArgs(["--only", "network", "--no-network"])).toThrow(/no check left/);
   });
 });
 
@@ -137,7 +138,9 @@ describe("audit:launch report", () => {
   it("passes a clean audit and names each reason a dirty one fails", () => {
     const clean: Audit = { ...base, crawl: { sources: 3, requests: 9, unique: 9, redirected: 1, broken: [], reports: 1 }, queue: { items: 1, withCard: 1, results: [{ id: "a", path: "/reports/a", status: 200, card: null, ogImage: null, ok: true }] } };
     expect(failures(clean)).toEqual([]);
-    expect(renderReport(clean)).toContain("**Passes:**");
+    expect(renderReport(clean)).toContain("**Passes:** no broken internal link, no queue item with a dead link or the wrong card.");
+    // A partial run claims only what it ran.
+    expect(renderReport({ ...base, checks: ["phones"], phones: { results: [], missing: [] } })).not.toContain("no broken internal link");
 
     const dirty: Audit = {
       ...clean,
