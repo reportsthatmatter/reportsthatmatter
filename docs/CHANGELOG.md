@@ -49,7 +49,7 @@ The Duelfer Report's plate was an Iraqi Intelligence Service emblem, which break
 
 ## 2026-11-13 — The Duelfer Report, Volume I
 
-[The Duelfer Report](/reports/us-duelfer-report), the Iraq Survey Group's 2004 account of Iraq's weapons of mass destruction, is now on the site: Volume I, about 163,000 words, every paragraph citable. It is built from the CIA's web edition, with page numbers from the 2005 printed edition; where the print corrected the text, the print's words are shown (753 places; [about this edition](/reports/us-duelfer-report/about)). Volumes II and III follow.
+[The Duelfer Report](/reports/us-duelfer-report), the Iraq Survey Group's 2004 account of Iraq's weapons of mass destruction, is now on the site: Volume I, about 163,000 words, every paragraph citable. It is built from the CIA's web edition, with page numbers from the 2005 printed edition; where the print corrected the text, the print's words are shown (753 places; [about this edition](/reports/us-duelfer-report/processing)). Volumes II and III follow.
 
 ![The Duelfer Report landing page](https://raw.githubusercontent.com/reportsthatmatter/visual-changelog/main/2026-11-13-four-report-volumes/4-us-duelfer-report-landing.png)
 
