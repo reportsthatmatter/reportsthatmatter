@@ -112,6 +112,8 @@ Run it against production after deploying. Some failures exist only there:
 `/health` once flapped 200/404 because the asset router answered before the
 Worker on some edges, which no local run reproduces.
 
+A pull request gets the fast half automatically: `.github/workflows/checks.yml` runs `pnpm prerender`, `pnpm typecheck` and `pnpm test` (no secrets, no report repos, no browser). It does not replace `verify.sh`.
+
 `scripts/stop-hook.sh` is the hard gate for unattended runs — it blocks a turn
 from ending while `verify.sh` fails. Opt-in via `RTM_LOOP=1`, because the full
 check takes the better part of a minute and would be miserable on every turn of
