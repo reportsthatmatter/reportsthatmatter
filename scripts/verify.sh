@@ -530,6 +530,18 @@ else
   tail -40 "${RUN_DIR}/e2e-mobile.log"
 fi
 
+step "Accessibility (axe-core, nine page types)"
+# An accessibility regression (contrast, landmarks, list structure) fails here the way a layout regression does
+# (reportsthatmatter-9fn5). This is the launch audit's axe check on nine pages, desktop only, about 5 s: a serious
+# or critical WCAG A/AA rule fails unless tests/fixtures/axe-allow.yaml lists it with the bead that owns the fix.
+# `pnpm audit:launch` runs the full set (more pages, a phone profile, links, cards). GET requests only.
+if pnpm exec tsx scripts/audit-launch.mjs "$BASE" --only axe --quick --no-network --out "${RUN_DIR}/axe" >"${RUN_DIR}/axe.log" 2>&1; then
+  while IFS= read -r line; do pass "$line"; done < <(grep '^ok ' "${RUN_DIR}/axe.log" | sed 's/^ok //')
+else
+  fail "accessibility: a rule not in tests/fixtures/axe-allow.yaml (rule, impact, first selectors below)"
+  grep '^FAIL ' "${RUN_DIR}/axe.log" || tail -20 "${RUN_DIR}/axe.log"
+fi
+
 # ---------- verdict ----------
 
 if [ "$FAILED" -eq 0 ]; then
