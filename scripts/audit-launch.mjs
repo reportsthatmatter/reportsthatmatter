@@ -335,7 +335,7 @@ async function browsers() {
         await page.waitForTimeout(250);
         if (profile.phone) {
           // The screen's width, not innerWidth: Chromium's phone emulation widens the layout viewport to fit
-          // wide content, so innerWidth hid a 130 px overflow on Pixel 7 (scripts/e2e-mobile.mjs measures it this way).
+          // wide content, so innerWidth hid a 130 px overflow on Pixel 7 (the no-sideways-scroll loop in scripts/e2e-mobile.mjs measures it this way).
           const m = await page.evaluate((vw) => ({
             overflow: Math.max(0, Math.round(document.documentElement.scrollWidth - vw)),
             nav: [...document.querySelectorAll(".site-header .wordmark, .site-nav a")].map((a) => Math.round(a.getBoundingClientRect().height)).filter((h) => h > 0),
