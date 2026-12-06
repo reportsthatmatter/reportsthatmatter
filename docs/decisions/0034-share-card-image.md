@@ -29,7 +29,7 @@ Proposed, shipped as the reversible default: 1(a) and 2(a). Plates are rights-cl
 ## Consequences
 
 - Cards are 1200x630 at 1x (the canonical og:image size): a plate's grain made 2x cards 300-580 KB even at 64 colours; at 1x they are 65-200 KB, under WhatsApp's limit and well under Bluesky's 1,000,000-byte thumb limit. `tests/card-design.test.ts` holds both.
-- Default (title) cards share the frame, so every `?p=` link now previews with a plate and the words, not a text-only card. Per-paragraph cards for links without a highlight are reportsthatmatter-2888 (edge rendering, recommended via Browser Rendering cached in R2).
+- Default (title) cards share the frame, so every `?p=` link now previews with a plate and the words, not a text-only card. Since 2026-12-06 a `?p=` link without a highlight gets its own card (reportsthatmatter-2888): `src/lib/paragraph-card.ts` renders the same `renderCard` HTML with Cloudflare Browser Rendering on first request and keeps the PNG in the content bucket at `cards/<report>/<paragraph>.<hash>.png`; that first request still previews with the default card and is not edge-cached. `?h=` links stay on the default card unless a curated quote card exists (they need a rate limit first, bght.2).
 
 ## Links
 
