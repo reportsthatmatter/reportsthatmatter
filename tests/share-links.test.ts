@@ -9,10 +9,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { app } from "../src/index";
+import { queuePosts } from "../src/lib/posts";
 
-const queue = parse(readFileSync(join(import.meta.dirname, "../marketing/queue.yaml"), "utf8")).items as Array<{
-  id: string; link: string; card: string; posted_url: string | null;
-}>;
+// One row per post: a thread's posts each have their own link and card (docs/poster-threads.md).
+const queue: Array<{ id: string; link: string; card: string; posted_url: string | null }> = queuePosts(parse(readFileSync(join(import.meta.dirname, "../marketing/queue.yaml"), "utf8")).items);
 // Every unposted item, whatever its card: the filter used to keep only q-* cards, which is why two items
 // carrying a legacy paragraph card (whose ?h= page served the default card) went unnoticed (ahzb).
 const quoteCarded = queue.filter((item) => !item.posted_url);
