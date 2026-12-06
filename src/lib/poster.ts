@@ -128,17 +128,28 @@ export function selectNext<T extends PosterEntry>(items: readonly T[], today: st
   const begun = items.find((i) => isThread(i) && !i.posted_url && i.scheduled <= today && i.thread.some((p) => p?.posted_url));
   if (begun) return { kind: "item", item: begun };
 
-  const waits = (i: T) => !isThread(i) && awaitsHook(i);
+  const covered = coveredByThread(items);
+  const waits = (i: T) => !isThread(i) && (awaitsHook(i) || covered.has(i.id));
   const due = items
     .map((item, index) => ({ item, index }))
     .filter(({ item }) => !item.posted_url && item.scheduled <= today && !waits(item))
     .sort((a, b) => (a.item.scheduled < b.item.scheduled ? -1 : a.item.scheduled > b.item.scheduled ? 1 : a.index - b.index));
   if (due.length) return { kind: "item", item: due[0].item };
 
-  const skipped = items.filter((i) => !i.posted_url && i.scheduled <= today && waits(i)).map((i) => i.id);
+  const skipped = items.filter((i) => !i.posted_url && i.scheduled <= today && waits(i) && !covered.has(i.id)).map((i) => i.id);
   const waiting = items.filter((i) => !i.posted_url && !waits(i)).map((i) => i.scheduled).sort()[0];
   const why = waiting ? `nothing due until ${waiting}` : "the queue is empty or fully posted";
   return { kind: "none", reason: skipped.length ? `${why} (skipped, waiting for a hook: ${skipped.join(", ")})` : why };
+}
+
+/**
+ * Unposted single items whose card a thread in the queue uses: the thread posts that passage, so the single never does.
+ * `pnpm posts` keeps appending the single (it is still a card: true highlight), so it stays in the queue and is skipped
+ * here, by both posters, like an item waiting for its hook.
+ */
+export function coveredByThread(items: readonly PosterEntry[]): Set<string> {
+  const cards = new Set(items.filter(isThread).flatMap((t) => t.thread.map((p) => p?.card)));
+  return new Set(items.filter((i) => !isThread(i) && !i.posted_url && cards.has(i.card)).map((i) => i.id));
 }
 
 /** Queued only to carry a hook (its quote form is over the limit) and none is written yet: not postable (f9we, irro). */

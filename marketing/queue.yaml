@@ -769,8 +769,8 @@ items:
     posted_url: null
   - id: uk-grenfell-tower-inquiry:2-19-one-very-significant:b8bd0ba7
     hook: Grenfell Tower was refurbished from 2012 to 2016, with new cladding and
-      insulation on its outside walls. Phase 2 of the inquiry asked how it came
-      to be in that condition.
+      insulation on its outer walls. Phase 2 of the inquiry asked how it came to
+      be in that condition.
     report: uk-grenfell-tower-inquiry
     paragraph: 2-19-one-very-significant
     quote: One very significant reason why Grenfell Tower came to be clad in
@@ -778,8 +778,8 @@ items:
       made and sold the rainscreen cladding panels and insulation products.
     text: >-
       Grenfell Tower was refurbished from 2012 to 2016, with new cladding and
-      insulation on its outside walls. Phase 2 of the inquiry asked how it came
-      to be in that condition.
+      insulation on its outer walls. Phase 2 of the inquiry asked how it came to
+      be in that condition.
 
 
       — Grenfell Tower Inquiry Phase 2 Report, Vol. 1, p. 12
@@ -1469,3 +1469,58 @@ items:
     card: assets/cards/us-duelfer-report/q-f3d8bc6d.png
     scheduled: 2027-01-20
     posted_url: null
+  - id: thread:us-duelfer-report:the-bluff
+    report: us-duelfer-report
+    scheduled: 2026-12-09
+    posted_url: null
+    thread:
+      - paragraph: while-appears-iraq-mid-1990s-essentially
+        quote: While it appears that Iraq, by the mid-1990s, was essentially free of
+          militarily significant WMD stocks, Saddam’s perceived requirement to
+          bluff about WMD capabilities made it too dangerous to clearly reveal
+          this to the international community, especially Iran.
+        text: >-
+          Three months before the 2003 war, Saddam Hussein told his generals
+          Iraq had no weapons of mass destruction. It surprised them: his
+          boasting had led many to believe otherwise, a deputy prime minister
+          later told the Iraq Survey Group's investigators.
+
+
+          — Duelfer Report, p. 34
+        link: https://reportsthatmatter.org/reports/us-duelfer-report?p=while-appears-iraq-mid-1990s-essentially&h=|While%20it%20appears%20that%20Iraq%2C%20by%20the%20mid-1990s%2C%20was%20essentially%20free%20of%20militarily%20significant%20WMD%20stocks%2C%20Saddam%E2%80%99s%20perceived%20requirement%20to%20bluff%20about%20WMD%20capabilities%20made%20it%20too%20dangerous%20to%20clearly%20reveal%20this%20to%20the%20international%20community%2C%20especially%20Iran.|%20Barring%20a%20direct&src=bsky&thread=bluff
+        card: assets/cards/us-duelfer-report/q-f39328a6.png
+        posted_url: null
+      - paragraph: president-bush-s-speech-un
+        quote: Saddam told them, “What can they discover, when we have nothing?” But
+          some of the ministers were not as sure.
+        text: >-
+          Iraq's minister of military industrialization began to wonder if
+          Saddam had hidden something. “I knew a lot, but wondered why Bush
+          believed that we had these weapons,” Huwaysh said of the weeks after
+          President Bush's UN speech of 12 September 2002.
+
+
+          — Duelfer Report, p. 62
+        link: https://reportsthatmatter.org/reports/us-duelfer-report?p=president-bush-s-speech-un&h=Evil%E2%80%9D%20speech%20in%20January%202002.%20|Saddam%20told%20them%2C%20%E2%80%9CWhat%20can%20they%20discover%2C%20when%20we%20have%20nothing%3F%E2%80%9D%20But%20some%20of%20the%20ministers%20were%20not%20as%20sure.|%20Huwaysh%20said%20he%20began%20to&src=bsky&thread=bluff
+        card: assets/cards/us-duelfer-report/q-276e9365.png
+        posted_url: null
+      - paragraph: isg-has-not-found-evidence
+        quote: ISG has not found evidence that Saddam Husayn possessed WMD stocks in
+          2003, but the available evidence from its investigation—including
+          detainee interviews and document exploitation—leaves open the
+          possibility that some weapons existed in Iraq although not of a
+          militarily significant capability.
+        text: >-
+          Just before the March 2003 war, Saddam told his generals to hold the
+          coalition for 8 days and leave the rest to him. “They thought he had
+          something but it was all talk,” his minister Huwaysh told the Iraq
+          Survey Group.
+
+
+          — Duelfer Report, p. 64
+
+
+          https://reportsthatmatter.org/reports/us-duelfer-report
+        link: https://reportsthatmatter.org/reports/us-duelfer-report?p=isg-has-not-found-evidence&h=|ISG%20has%20not%20found%20evidence%20that%20Saddam%20Husayn%20possessed%20WMD%20stocks%20in%202003%2C%20but%20the%20available%20evidence%20from%20its%20investigation%E2%80%94including%20detainee%20interviews%20and%20document%20exploitation%E2%80%94leaves%20open%20the%20possibility%20that%20some%20weapons%20existed%20in%20Iraq%20although%20not%20of%20a%20militarily%20significant%20capability.|%20Several%20senior%20officers&src=bsky&thread=bluff
+        card: assets/cards/us-duelfer-report/q-88cc0c08.png
+        posted_url: null

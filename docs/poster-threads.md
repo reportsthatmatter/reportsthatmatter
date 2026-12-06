@@ -57,7 +57,7 @@ Types and checks: `ThreadPost`, `QueueThread`, `threadProblems`, `threadViolatio
 
 ## Queuing a thread
 
-1. Write the entry by hand at the end of `items:`. Take each post's `paragraph`, `quote`, `card` and `link` from the single item already in the queue for that card where there is one, and add `&thread=<name>` to the end of the link.
+1. Write the entry by hand at the end of `items:`. Take each post's `paragraph`, `quote`, `card` and `link` from the single item already in the queue for that card where there is one, and add `&thread=<name>` to the end of the link. Those singles stay in the queue (`pnpm posts` would add them back) but never post: a single whose card a thread uses is skipped by both posters (`coveredByThread`), and does not take the thread's day.
 2. `pnpm prerender && pnpm posts` (it leaves the thread as written and keeps it last), then `pnpm posts --check`. The check fails a thread with: a post over 300 graphemes, a link off the site or without `src=bsky`, a missing card file, a paragraph id that is not in the report, a link or text used twice, a link or text another item has, a report the poster may not thread, or a day shared with another unposted item.
 3. `pnpm post-next` with `POSTER_TODAY=<its date>` shows the whole thread as a dry run.
 4. Commit through a PR, as for any queue change.
@@ -117,7 +117,7 @@ The poster recognises a post on the account by the link in its card. The cards a
 
 The same goes for the words: a thread post whose text is another item's text, word for word, is refused.
 
-This does not settle the editorial question: a passage in a thread and the same passage as a single item are two queue entries, and both will post unless the single is dealt with.
+A passage in a thread is not posted again as a single: the single with the same card is skipped (above).
 
 ## Known limits
 
@@ -128,10 +128,8 @@ This does not settle the editorial question: a passage in a thread and the same 
 
 ## Not done
 
-- **`tests/share-links.test.ts`** reads `items[].link` directly. With a thread in the queue it will throw on the thread entry. It should read the queue through `queuePosts` (one line); left alone here because another branch owns that file. [`scripts/marks-check.mjs`](../scripts/marks-check.mjs) and the `pnpm posts` preview already do.
-- **The Worker is not deployed** with this code.
 - **X and LinkedIn** stay by hand.
-- **No generator.** Nothing builds a thread from editorial files, and nothing removes the single items a thread overlaps.
+- **No generator.** Nothing builds a thread from editorial files.
 - **Rehearsed against a stand-in server only.** No thread has been posted to Bluesky. The feed filter was checked against the public API on another account's threads (read-only): it returns the account's replies in its own threads with `record.reply.root`, and no replies to other people.
 
 ## Tests

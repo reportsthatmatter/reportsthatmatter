@@ -437,7 +437,9 @@ export function threadViolations(
       if (p.card && ctx.cardExists && !ctx.cardExists(p.card)) say(`post ${n + 1}: card image missing: ${p.card}`);
       if (p.paragraph && ctx.hasParagraph && !ctx.hasParagraph(t.report, p.paragraph)) say(`post ${n + 1}: paragraph ${p.paragraph} is not in ${t.report} (moved by a re-ingest?)`);
     });
-    const sameDay = queue.filter((e) => e.id !== t.id && !e.posted_url && e.scheduled === t.scheduled).map((e) => e.id);
+    // A single whose card a thread uses never posts (poster.ts coveredByThread), so it does not take the day.
+    const threadCards = new Set(queue.filter(isThread).flatMap((x) => x.thread.map((p) => p?.card)));
+    const sameDay = queue.filter((e) => e.id !== t.id && !e.posted_url && e.scheduled === t.scheduled && (isThread(e) || !threadCards.has(e.card))).map((e) => e.id);
     if (sameDay.length) say(`shares ${t.scheduled} with ${sameDay.join(", ")}; one unit posts a day, so everything after would run a day late (move the thread's date)`);
   }
   return out;

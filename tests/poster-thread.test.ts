@@ -415,6 +415,24 @@ describe("a post on the account belongs to one queue entry", () => {
   });
 });
 
+describe("a single whose card a thread uses", () => {
+  it("is never posted, by either poster, and does not take the thread's day", async () => {
+    const t = thread("t", "2026-10-15", 2);
+    const twin = item("twin", "2026-10-14", { card: t.thread[0].card });
+    const queue = [twin, t, item("other", "2026-10-16")] as PosterEntry[];
+    expect(selectNext(queue, "2026-10-14")).toEqual({ kind: "none", reason: "nothing due until 2026-10-15" });
+    const a = account();
+    a.at("2026-10-15T13:47:00.000Z");
+    expect(await runPoster({ queue, today: "2026-10-15", mode: LIVE, client: a.client, siteOrigin: ORIGIN })).toMatchObject({ outcome: "posted", item: { id: "t" } });
+    a.at("2026-10-16T13:47:00.000Z");
+    const next = await runPoster({ queue: (await runPoster({ queue, today: "2026-10-15", mode: LIVE, client: a.client, siteOrigin: ORIGIN })).queue, today: "2026-10-16", mode: LIVE, client: a.client, siteOrigin: ORIGIN });
+    expect(next).toMatchObject({ outcome: "posted", item: { id: "other" } });
+    expect(a.posts.map((p) => p.id)).toEqual(["t#1", "t#2", "other"]);
+    const policies = new Map([[REPORT, { affected: false, newsDayOnly: false }]]);
+    expect(threadViolations([{ ...twin, scheduled: "2026-10-15" } as QueueItem, t], { siteOrigin: ORIGIN, policies })).toEqual([]);
+  });
+});
+
 describe("single posts are unchanged beside a thread", () => {
   it("the record sent for a single post has exactly the fields it had before threads: text, langs, embed", async () => {
     const pds = await startPds();
