@@ -11,14 +11,19 @@
  *   whatever it posted on earlier days counts as posted, and today's post counts as today's, however late the
  *   GitHub run that records them;
  * - the workflow's `pnpm posts --check` needs a build, so instead, just before posting, it fetches the item's deep
- *   link and refuses unless the page carries the paragraph id.
+ *   link and refuses unless the page carries the paragraph id. For a thread (docs/poster-threads.md) it does that
+ *   for every post before the first is sent, and reads reports/registry.yaml to refuse a report whose threads are
+ *   posted by a person;
+ * - a thread that stopped part-way is continued by the next cron from what the account shows (it has no queue to
+ *   write), never started again.
  *
  * Every problem throws (the cron invocation is marked failed in the Cloudflare dashboard); the GitHub backup after
  * 15:00 UTC then posts if nothing went out.
  */
 import { parse } from "yaml";
 import { connectBluesky } from "../../src/lib/bluesky-client";
-import { DEFAULT_NOT_BEFORE, SWITCH_PATH, decideMode, readSwitch, runPoster, type PosterClient, type PosterItem, type RunResult } from "../../src/lib/poster";
+import { DEFAULT_NOT_BEFORE, SWITCH_PATH, decideMode, readSwitch, runPoster, type PosterClient, type PosterEntry, type PosterItem, type RunResult } from "../../src/lib/poster";
+import { isThread, reportPolicies, threadRefusal } from "../../src/lib/posts";
 import { SITE_ORIGIN } from "../../src/templates/site";
 
 export type PosterEnv = {
@@ -88,7 +93,7 @@ export async function runWorkerPoster(deps: RunDeps): Promise<WorkerOutcome> {
   const mode = decideMode({ POSTER_LIVE: "true", BLUESKY_HANDLE: env.BLUESKY_HANDLE, BLUESKY_APP_PASSWORD: env.BLUESKY_APP_PASSWORD });
 
   const doc = parse(await getText(f, `${env.REPO_RAW_BASE}/marketing/queue.yaml`));
-  const queue: PosterItem[] = doc?.items ?? [];
+  const queue: PosterEntry[] = doc?.items ?? [];
   if (!Array.isArray(queue)) throw new Error("marketing/queue.yaml has no items list");
 
   const client = await (deps.connect ?? connectBluesky)({
@@ -112,6 +117,8 @@ export async function runWorkerPoster(deps: RunDeps): Promise<WorkerOutcome> {
     siteOrigin: SITE_ORIGIN,
     notBefore: DEFAULT_NOT_BEFORE,
     now: () => now,
+    // Read only when a thread is about to go out: the registry says whose threads the poster may post.
+    refuseThread: async (report) => threadRefusal(report, reportPolicies(parse(await getText(f, `${env.REPO_RAW_BASE}/reports/registry.yaml`)))),
   });
   log(describe(result));
   return result;
@@ -123,8 +130,10 @@ export function describe(r: WorkerOutcome): string {
     case "too-early": return `too early: ${r.item.id} is due, nothing is posted before ${r.notBefore} UTC`;
     case "nothing-due": return `nothing to post: ${r.reason}`;
     case "already-posted-today": return `already posted today: ${r.item.id} -> ${r.item.posted_url}`;
-    case "dry-run": return `dry run: would post ${r.item.id}`;
+    case "dry-run": return `dry run: would post ${r.item.id}${isThread(r.item) ? ` (a thread of ${r.item.thread.length})` : ""}`;
     case "reconciled": return `${r.item.id} was already on the account (${r.post.url}); not posted again`;
-    case "posted": return `posted ${r.item.id}: ${r.post.url}`;
+    case "posted":
+      if (!isThread(r.item)) return `posted ${r.item.id}: ${r.post.url}`;
+      return `posted ${r.item.id}: ${r.resumedAfter ? `posts ${r.resumedAfter + 1} to ${r.item.thread.length} (continuing a thread that stopped after post ${r.resumedAfter})` : `a thread of ${r.item.thread.length}`}: ${r.post.url}`;
   }
 }

@@ -1,0 +1,18 @@
+# The story for this report's card video (pnpm video; scripts/video.mjs).
+# `item` is a queue item's id in marketing/queue.yaml; `line` is narrated before its quote.
+report: us-v-philip-morris
+pronounce:
+  reportsthatmatter.org: reports that matter dot org
+intro: In 2006 a federal judge ruled on 50 years of what America's cigarette makers said about smoking. She quoted their own words.
+scenes:
+  - item: us-v-philip-morris:we-believe-products-we-make:306ad3c1
+    line: "On 4 January 1954 their advertisement ran in 448 newspapers:"
+  - item: us-v-philip-morris:paramount-significance-defendants-internal-documents:ef5dcf30
+    line: "Inside the companies, an undated Brown & Williamson document:"
+  - item: us-v-philip-morris:paramount-significance-defendants-internal-documents:3f90176c
+    line: "In 1968, the Tobacco Institute's vice president of public relations:"
+  - item: us-v-philip-morris:defendants-fraudulent-statements-stem-from:46699358
+    line: "A 1981 Philip Morris research report on young smokers:"
+  - item: us-v-philip-morris:smoking-cause-significant-disease-death:d5cb0766
+    line: "And the judge's finding:"
+outro: Read the opinion at reportsthatmatter.org.

@@ -41,7 +41,8 @@
     "feed": "tsx scripts/feed.mjs",
     "subscribers": "tsx scripts/subscribers.mjs",
     "grade": "tsx scripts/grade.mjs",
-    "audit:launch": "tsx scripts/audit-launch.mjs"
+    "audit:launch": "tsx scripts/audit-launch.mjs",
+    "video": "tsx scripts/video.mjs"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.131.0",

@@ -1,0 +1,22 @@
+# The story for this report's card video (pnpm video; scripts/video.mjs).
+# `item` is a queue item's id in marketing/queue.yaml; `line` is narrated before its quote.
+report: us-psi-financial-crisis
+pronounce:
+  reportsthatmatter.org: reports that matter dot org
+  WaMu: Wah-Moo
+  S&P: S and P
+  JPMorgan: J.P. Morgan
+intro: A 2011 US Senate report on the 2008 financial crisis quotes the banks' and rating agencies' own emails.
+scenes:
+  - item: us-psi-financial-crisis:result-wamu-particularly-its-long:7111c02b
+    line: Washington Mutual, known as WaMu, made subprime loans through a subsidiary, Long Beach.
+  - item: us-psi-financial-crisis:first-chapter-focuses-how-high:5ef18bea
+    line: On 25 September 2008 regulators seized WaMu and sold it to JPMorgan Chase.
+  - item: us-psi-financial-crisis:times-some-cra-analysts-openly:d556d9d7
+    line: "At the rating agency S&P, in December 2006:"
+  - item: us-psi-financial-crisis:one-point-lippmann-asked-buy:9b909e46
+    line: Deutsche Bank's top CDO trader was Greg Lippmann.
+  - item: us-psi-financial-crisis:december-2006-email-lippmann-wrote:6f138fd7
+    line: "And Lippmann to a client, in December 2006:"
+    say: "“Who owns the CDOs? Insurance company and German and Asian banks. And high grade CDOs. Can you say Ponzi scheme?”"
+outro: Read the report at reportsthatmatter.org.
