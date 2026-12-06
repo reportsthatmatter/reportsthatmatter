@@ -7,6 +7,16 @@ Newest first. Keep entries short and concrete — a number beats an adjective.
 
 ---
 
+## 2026-12-06 — Wide tables no longer push a report sideways on phones
+
+A report table wider than a phone now scrolls on its own instead of dragging the whole page sideways: the US intelligence assessment's likelihood scale had made its full text 151 px too wide on an iPhone, and Southport's chronology did the same on small screens. Found by a new launch audit, `pnpm audit:launch`, which checks every link on the site, every queued post's share card, phones and accessibility in one command; it also found the Duelfer entry's "about this edition" link below pointed at a missing page, now fixed. Pull requests now run the type checks and tests automatically.
+
+![Before and after: the intelligence assessment's table on an iPhone](https://raw.githubusercontent.com/reportsthatmatter/visual-changelog/main/2026-12-06-phone-tables/before-after.png)
+
+[All screenshots](https://github.com/reportsthatmatter/visual-changelog/blob/main/CHANGELOG.md#2026-12-06--wide-tables-scroll-on-phones-launch-audit)
+
+---
+
 ## 2026-11-21 — New essay: "A treasure trove of facts that matter: why I built Reports that Matter"
 
 Why Reports that Matter exists, in the words of the inquiries themselves: the Philip Morris memos, the 9/11 air-defence log, the Standard & Poor's emails. Read it at [/blog/why-reports-that-matter](/blog/why-reports-that-matter); the [About](/about) page now links to it. The Grenfell Tower Inquiry's summary line also now says all seven volumes are here, not Volume 1.

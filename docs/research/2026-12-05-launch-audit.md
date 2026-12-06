@@ -11,7 +11,7 @@ The first run exited 1 on one finding, a dead link in the changelog (`/reports/u
 | Links | 2,184 internal links, 1,414 pages read | 0 broken (1 before the fix) |
 | Posting queue | 72 items | 0 wrong |
 | Default cards | 24 | 21 to 161 KB, none over 300 KB |
-| Phones | 17 page types on iPhone 13, Pixel 7, 320 px | 1 page overflows on iPhone; header links 16 px tall |
+| Phones | 17 page types on iPhone 13, Pixel 7, 320 px | 1 page overflows (fixed); header links 16 px tall |
 | Accessibility | 17 page types, desktop and Pixel 7 | 0 failing; 1 serious rule allowed (fd08); 2 lesser rules listed |
 | Bluesky extractor | 29 links | 29 with title and image |
 | External links | 80 of 431 sampled | 32 not 200 |
@@ -19,7 +19,7 @@ The first run exited 1 on one finding, a dead link in the changelog (`/reports/u
 ## Findings
 
 1. **Fixed: the changelog links to a page that does not exist.** The Duelfer entry's "about this edition" pointed at `/reports/us-duelfer-report/about` (404 locally and in production); the page is `/reports/us-duelfer-report/processing`. One-word change in `docs/CHANGELOG.md`; it reaches `/changelog` with the next deploy. The run in report.md is after the fix.
-2. **A wide table pushes `/full` sideways on an iPhone.** `/reports/us-ica-2017-russia-elections/full` is 151 px wider than the screen on iPhone 13 (WebKit); the seven-column likelihood table does not shrink there, though it does in Chromium at 412 px and 320 px. `assets/styles.css` has no rule for tables at all. Not fixed: the usual cure (a scrolling wrapper, or `display: block; overflow-x: auto`) changes how every table in every report is drawn, which wants a look at the Stern and Saville tables first. No bead exists; proposed below.
+2. **Fixed: a wide table pushed `/full` sideways on phones.** `/reports/us-ica-2017-russia-elections/full` was 130 px (Pixel 7), 151 px (iPhone 13) and 217 px (320 px) wider than the screen because of its seven-column likelihood scale; Southport's chronology tables 3 to 90 px. `assets/styles.css` had no rule for tables. Below 52rem a report table now scrolls inside itself (`display: block; overflow-x: auto`, GitHub's pattern for markdown tables); desktop is untouched, and in WebKit and Chromium the table still exposes role `table` with its cells. Both pages joined the no-sideways-scroll routes in `scripts/e2e-mobile.mjs`, which failed before the CSS and pass after. The committed report.md shows 0 for Pixel 7: the first version of the command measured against `innerWidth`, which Chromium's phone emulation widens to fit wide content. It now measures against the screen width, and re-measured gives 130 / 151 / 217 px before the fix and 0 / 0 / 0 after.
 3. **Header links are 16 px tall on phones, and all six still show.** The wordmark is 26 px. Decision 0018 chose a shorter phone header (Reports, Search, Highlights); it is not built yet (reportsthatmatter-f2qx). Report only, as b50s asks.
 4. **Accessibility: nothing new at serious or critical.** The one serious rule is `list`: the renderer puts a list's permalink `<a>` directly inside `<ul>` (reportsthatmatter-fd08, in `@rtm/ingest`). It is the single entry in `tests/fixtures/axe-allow.yaml`. Listed only: `empty-table-header` (minor, the same ICA table, also fd08) and `heading-order` (moderate) on a landing opened on a passage (report headings, out of fd08's scope by design) and on `/press`, which goes from `h1` to `h3` in "Copy and paste". The `/press` one is ours and small, but `.prose h2` and `.prose h3` look different, so it is a design touch, not a safe swap; left.
 5. **External links: 32 of 80 sampled did not answer 200, 22 of them in the Stern Review.** These are the report's own 2006 citations (9 are 404, 5 no longer resolve), not our mistakes. Three things in the sample are ours to look at:
@@ -32,10 +32,9 @@ The first run exited 1 on one finding, a dead link in the changelog (`/reports/u
 
 Lighthouse (October ran it three times by hand; it is not in the command), the editor-label and share-flow checks (those are `scripts/e2e-mobile.mjs`, in `verify.sh`), and a crawl of production. For that: `pnpm audit:launch https://reportsthatmatter.org --out build/audit-launch` (GET only, about 2,300 requests including every `/full`).
 
-## Proposed beads
+## Follow-ups
 
-Not filed (this run was told not to change Beads).
-
-- **Tables overflow the screen on iPhone** (stream:product, level:specced, P3). Goal: no report page scrolls sideways on a phone because of a table. Where: `assets/styles.css` (no table rule today), check with `pnpm audit:launch --only phones` and by eye on `/reports/us-ica-2017-russia-elections/full`, Stern and Saville tables. Acceptance: the phones table shows 0 for "full text (small report)" on iPhone 13; a phone-overflow assertion on that page in `scripts/e2e-mobile.mjs`.
-- **`/press` heading order** (stream:product, level:specced, P4): `h1` then `h3` in "Copy and paste"; make them `h2` with the `h3` look, as `/about` did in October.
-- **ICA source PDF link** (stream:reports, level:specced, P3): confirm whether dni.gov has moved the file; update `source_url` or add an archive link.
+- `/press` heading order: reportsthatmatter-2eqp.
+- The ICA source PDF link: reportsthatmatter-zszu.
+- The Mueller lookalike domains and the torture report's link with a full stop: added to reportsthatmatter-i5s2.
+- Phone header links: added to reportsthatmatter-f2qx.
