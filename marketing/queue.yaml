@@ -426,49 +426,60 @@ items:
     posted_url: https://bsky.app/profile/did:plc:owtfs5pk265ppfmojghzr56t/post/3n274pyadrk2k
     posted_at: 2026-11-13T13:47:38.980Z
   - id: us-lehman-examiner:buy-itself-more-time-maintain:290a1bda
+    hook: Rating agencies were particularly focused on net leverage, Lehman CEO
+      Richard Fuld told the examiner. Lehman reported 12.1 for the second
+      quarter of 2008; with ordinary repos instead of Repo 105, it would have
+      been 13.9.
     report: us-lehman-examiner
     paragraph: buy-itself-more-time-maintain
     quote: But to buy itself more time, to maintain that critical confidence, Lehman
       painted a misleading picture of its financial condition.
     text: >-
-      “But to buy itself more time, to maintain that critical confidence, Lehman
-      painted a misleading picture of its financial condition.”
+      Rating agencies were particularly focused on net leverage, Lehman CEO
+      Richard Fuld told the examiner. Lehman reported 12.1 for the second
+      quarter of 2008; with ordinary repos instead of Repo 105, it would have
+      been 13.9.
 
 
-      — Report of Anton R. Valukas, Examiner, In re Lehman Brothers Holdings
-      Inc., et al. — Volumes 1 and 3, p. 5
+      — Valukas Report (Lehman Brothers Examiner), p. 5
     link: https://reportsthatmatter.org/reports/us-lehman-examiner?p=buy-itself-more-time-maintain&h=|But%20to%20buy%20itself%20more%20time%2C%20to%20maintain%20that%20critical%20confidence%2C%20Lehman%20painted%20a%20misleading%20picture%20of%20its%20financial%20condition.|&src=bsky
     card: assets/cards/us-lehman-examiner/q-0c457e99.png
     scheduled: 2027-01-23
     posted_url: null
   - id: us-lehman-examiner:2006-lehman-made-deliberate-decision:e5c2f57b
+    hook: On 20 March 2007 Lehman management told its board that “virtually all
+      subprime originators” had cut back or closed, yet saw “substantial
+      opportunities” in the “distressed environment,” the examiner records.
     report: us-lehman-examiner
     paragraph: 2006-lehman-made-deliberate-decision
     quote: Rather than pull back, Lehman made the conscious decision to "double
       down," hoping to profit from a counter‐cyclical strategy.
     text: >-
-      “Rather than pull back, Lehman made the conscious decision to ‘double
-      down,’ hoping to profit from a counter‐cyclical strategy.”
+      On 20 March 2007 Lehman management told its board that “virtually all
+      subprime originators” had cut back or closed, yet saw “substantial
+      opportunities” in the “distressed environment,” the examiner records.
 
 
-      — Report of Anton R. Valukas, Examiner, In re Lehman Brothers Holdings
-      Inc., et al. — Volumes 1 and 3, p. 4
+      — Valukas Report (Lehman Brothers Examiner), p. 4
     link: https://reportsthatmatter.org/reports/us-lehman-examiner?p=2006-lehman-made-deliberate-decision&h=and%20other%20business%20lines.%20|Rather%20than%20pull%20back%2C%20Lehman%20made%20the%20conscious%20decision%20to%20%22double%20down%2C%22%20hoping%20to%20profit%20from%20a%20counter%E2%80%90cyclical%20strategy.|%20As%20it%20did%20so%2C%20Lehman&src=bsky
     card: assets/cards/us-lehman-examiner/q-c756f8f7.png
     scheduled: 2027-01-24
     posted_url: null
   - id: us-lehman-examiner:nagioff-also-had-broader-concerns:aa90336b
+    hook: Madelyn Antoncic, Lehman's chief risk officer at the end of 2006, argued
+      for a 2007 firm-wide risk limit of $2.6 or $2.7 billion, the examiner
+      found. Lehman raised it from $2.3 billion to $3.3 billion.
     report: us-lehman-examiner
     paragraph: nagioff-also-had-broader-concerns
     quote: "\"every one saw the train wreck coming. 64k question is why didn't
       anyone get out of the way???\""
     text: >-
-      “‘every one saw the train wreck coming. 64k question is why didn't anyone
-      get out of the way???’”
+      Madelyn Antoncic, Lehman's chief risk officer at the end of 2006, argued
+      for a 2007 firm-wide risk limit of $2.6 or $2.7 billion, the examiner
+      found. Lehman raised it from $2.3 billion to $3.3 billion.
 
 
-      — Report of Anton R. Valukas, Examiner, In re Lehman Brothers Holdings
-      Inc., et al. — Volumes 1 and 3, p. 120
+      — Valukas Report (Lehman Brothers Examiner), p. 120
     link: https://reportsthatmatter.org/reports/us-lehman-examiner?p=nagioff-also-had-broader-concerns&h=markets%20were%20in%20trouble%3A%20|%22every%20one%20saw%20the%20train%20wreck%20coming.%2064k%20question%20is%20why%20didn't%20anyone%20get%20out%20of%20the%20way%3F%3F%3F%22|&src=bsky
     card: assets/cards/us-lehman-examiner/q-acf28452.png
     scheduled: 2027-01-25
@@ -494,17 +505,22 @@ items:
     posted_url: https://bsky.app/profile/did:plc:owtfs5pk265ppfmojghzr56t/post/3n2j6lo2u4u25
     posted_at: 2026-11-17T13:47:38.596Z
   - id: us-senate-cia-torture-report:while-cia-has-represented-public:46298f4f
+    hook: A late-2008 CIA review found at least 112 detainees, possibly more.
+      Director Michael Hayden said to "keep the detainee number at 98," a
+      briefer emailed himself. The Senate committee's review indicates at least
+      119.
     report: us-senate-cia-torture-report
     paragraph: while-cia-has-represented-public
     quote: Internal CIA documents indicate that inadequate record keeping made it
       impossible for the CIA to determine how many individuals it had detained.
     text: >-
-      “Internal CIA documents indicate that inadequate record keeping made it
-      impossible for the CIA to determine how many individuals it had detained.”
+      A late-2008 CIA review found at least 112 detainees, possibly more.
+      Director Michael Hayden said to "keep the detainee number at 98," a
+      briefer emailed himself. The Senate committee's review indicates at least
+      119.
 
 
-      — Committee Study of the Central Intelligence Agency's Detention and
-      Interrogation Program, p. 14
+      — Senate Torture Report, p. 14
     link: https://reportsthatmatter.org/reports/us-senate-cia-torture-report?p=while-cia-has-represented-public&h=detainees%20was%20at%20least%20119.%20|Internal%20CIA%20documents%20indicate%20that%20inadequate%20record%20keeping%20made%20it%20impossible%20for%20the%20CIA%20to%20determine%20how%20many%20individuals%20it%20had%20detained.|%20In%20December%202003%2C%20a%20CIA&src=bsky
     card: assets/cards/us-senate-cia-torture-report/q-1993ad2f.png
     scheduled: 2027-01-26
@@ -529,13 +545,17 @@ items:
     posted_url: https://bsky.app/profile/did:plc:owtfs5pk265ppfmojghzr56t/post/3n2o7jlgp2v27
     posted_at: 2026-11-19T13:47:41.453Z
   - id: columbia-accident:strategies-must-increase-clarity-strength:651df4c0
+    hook: Before both shuttle accidents there were moments when managers' view of
+      risk might have been reversed but for missing signals, the Columbia board
+      found. Columbia broke apart on 1 February 2003, killing its 7 crew.
     report: columbia-accident
     paragraph: strategies-must-increase-clarity-strength
     quote: Twice in NASA history, the agency embarked on a slippery slope that
       resulted in catastrophe.
     text: >-
-      “Twice in NASA history, the agency embarked on a slippery slope that
-      resulted in catastrophe.”
+      Before both shuttle accidents there were moments when managers' view of
+      risk might have been reversed but for missing signals, the Columbia board
+      found. Columbia broke apart on 1 February 2003, killing its 7 crew.
 
 
       — Columbia Accident Investigation Board Report, Volume I, p. 203
@@ -808,7 +828,7 @@ items:
       — Valukas Report (Lehman Brothers Examiner), p. 742
     link: https://reportsthatmatter.org/reports/us-lehman-examiner?p=lehman-dramatically-ramped-up-its&h=Lehman%20officers%20and%20personnel.%20|In%20an%20April%202008%20e%E2%80%90mail%20asking%20if%20he%20was%20familiar%20with%20the%20use%20of%20Repo%20105%20transactions%20to%20reduce%20net%20balance%20sheet%2C%20Bart%20McDade%2C%20Lehman's%20former%20Head%20of%20Equities%20(2005%E2%80%932008)%20and%20President%20and%20Chief%20Operating%20Officer%20(June%E2%80%93September%202008)%2C%20replied%3A%20%22I%20am%20very%20aware%20.%20.%20.%20it%20is%20another%20drug%20we%20r%20on.%22|%20A%20week%20earlier%2C%20McDade&src=bsky
     card: assets/cards/us-lehman-examiner/q-f329dfde.png
-    scheduled: 2026-12-04
+    scheduled: 2027-01-08
     posted_url: null
   - id: us-lehman-examiner:lehman-s-reliance-upon-repo:cacd3982
     hook: Ten days before Lehman's second quarter closed, asked about going “beyond
@@ -896,13 +916,15 @@ items:
     paragraph: 7-8-challenge-goes-too
     quote: I simply do not accept that these provisions will have a chilling effect
       on free speech or press freedom.
-    hook: Lord Justice Leveson said that even if every major publisher joined an
-      independent regulator the industry set up itself, he would still recommend
-      a statute behind it. Some said that went too far.
+    hook: To meet fears of a slippery slope, Lord Justice Leveson recommended in
+      2012 that the law recognizing a press-organized regulator also give the
+      Government an explicit duty to uphold and protect the freedom of the
+      press.
     text: >-
-      Lord Justice Leveson said that even if every major publisher joined an
-      independent regulator the industry set up itself, he would still recommend
-      a statute behind it. Some said that went too far.
+      To meet fears of a slippery slope, Lord Justice Leveson recommended in
+      2012 that the law recognizing a press-organized regulator also give the
+      Government an explicit duty to uphold and protect the freedom of the
+      press.
 
 
       — Leveson Report, p. 1782
@@ -956,13 +978,13 @@ items:
     quote: The President's efforts to influence the investigation were mostly
       unsuccessful, but that is largely because the persons who surrounded the
       President declined to carry out orders or accede to his requests.
-    hook: On 19 June 2017 the President dictated a message for Attorney General
-      Sessions to his former campaign manager, Corey Lewandowski, who wrote it
-      down as fast as possible. The message was not delivered.
+    hook: After the President directed him in June 2017 to have the Special Counsel
+      removed, White House Counsel Donald McGahn, the Special Counsel found,
+      called his lawyer, drove to the White House and packed up his office.
     text: >-
-      On 19 June 2017 the President dictated a message for Attorney General
-      Sessions to his former campaign manager, Corey Lewandowski, who wrote it
-      down as fast as possible. The message was not delivered.
+      After the President directed him in June 2017 to have the Special Counsel
+      removed, White House Counsel Donald McGahn, the Special Counsel found,
+      called his lawyer, drove to the White House and packed up his office.
 
 
       — Mueller Report, Vol. II, p. 158
@@ -1052,15 +1074,15 @@ items:
     quote: Ernst & Young took no steps to question or challenge the non‐disclosure
       by Lehman of its use of $50 billion of temporary, off‐balance sheet
       transactions.
-    hook: Matthew Lee, a Lehman Brothers senior vice president, alleged accounting
-      improprieties in a May 2008 letter to management. On 12 June he told the
-      auditors, Ernst & Young, about Repo 105. Their response is in the
-      examiner's report.
+    hook: On 12 June 2008 Lehman senior vice president Matthew Lee told its
+      auditors, Ernst & Young, about Repo 105. Next day they met the board's
+      Audit Committee, which had asked for all his allegations, and did not
+      raise it.
     text: >-
-      Matthew Lee, a Lehman Brothers senior vice president, alleged accounting
-      improprieties in a May 2008 letter to management. On 12 June he told the
-      auditors, Ernst & Young, about Repo 105. Their response is in the
-      examiner's report.
+      On 12 June 2008 Lehman senior vice president Matthew Lee told its
+      auditors, Ernst & Young, about Repo 105. Next day they met the board's
+      Audit Committee, which had asked for all his allegations, and did not
+      raise it.
 
 
       — Valukas Report (Lehman Brothers Examiner), p. 21
@@ -1095,13 +1117,13 @@ items:
     paragraph: simonyan-claimed-popular-arts-magazine
     quote: It is important to have a channel that people get used to, and then, when
       needed, you show them what you need to show.
-    hook: The Kremlin spends $190 million a year distributing RT, says a December
-      2012 analysis reprinted in the 2017 US intelligence assessment. It quotes
-      RT's editor-in-chief, Margarita Simonyan, on what a channel abroad is for.
+    hook: RT editor-in-chief Margarita Simonyan told Afisha that in some sense not
+      having "our own foreign broadcasting is the same as not having a ministry
+      of defense," per a 2012 analysis in the 2017 US intelligence assessment.
     text: >-
-      The Kremlin spends $190 million a year distributing RT, says a December
-      2012 analysis reprinted in the 2017 US intelligence assessment. It quotes
-      RT's editor-in-chief, Margarita Simonyan, on what a channel abroad is for.
+      RT editor-in-chief Margarita Simonyan told Afisha that in some sense not
+      having "our own foreign broadcasting is the same as not having a ministry
+      of defense," per a 2012 analysis in the 2017 US intelligence assessment.
 
 
       — 2017 Intelligence Community Assessment, p. 8
@@ -1114,15 +1136,13 @@ items:
     paragraph: result-wamu-particularly-its-long
     quote: Inside the bank, WaMu's President Steve Rotella described Long Beach as
       "terrible" and "a mess," with default rates that were "ugly."
-    hook: In 2003 Washington Mutual's CEO, Kerry Killinger, compared his ambitions
-      for the bank to Wal-Mart's. Its subprime securitisations, mostly through
-      its Long Beach arm, grew sixfold by 2006. Its president had words for Long
-      Beach.
+    hook: In April 2006, after Washington Mutual's bank bought its subprime lender
+      Long Beach, WaMu's president emailed the CEO, Senate investigators record,
+      that delinquencies were up 140% and foreclosures close to 70%.
     text: >-
-      In 2003 Washington Mutual's CEO, Kerry Killinger, compared his ambitions
-      for the bank to Wal-Mart's. Its subprime securitisations, mostly through
-      its Long Beach arm, grew sixfold by 2006. Its president had words for Long
-      Beach.
+      In April 2006, after Washington Mutual's bank bought its subprime lender
+      Long Beach, WaMu's president emailed the CEO, Senate investigators record,
+      that delinquencies were up 140% and foreclosures close to 70%.
 
 
       — Levin–Coburn Financial Crisis Report, p. 3
@@ -1136,15 +1156,13 @@ items:
     quote: This was another revealing answer, since by it Mr Desmond revealed what I
       consider to be a very disturbing philosophical approach to the concepts of
       free speech and a free press.
-    hook: Asked about his company's coverage of one story, Richard Desmond,
-      proprietor of Express Newspapers, told the Leveson inquiry "we did do
-      wrong" and apologised. Then he talked about regulation. The judge gave his
-      view of that answer.
+    hook: At the Leveson inquiry Express Newspapers owner Richard Desmond apologized
+      again, with qualifications, and asked if the aim was to kill the country
+      "with every bit of legislation and every bit of nonsense."
     text: >-
-      Asked about his company's coverage of one story, Richard Desmond,
-      proprietor of Express Newspapers, told the Leveson inquiry "we did do
-      wrong" and apologised. Then he talked about regulation. The judge gave his
-      view of that answer.
+      At the Leveson inquiry Express Newspapers owner Richard Desmond apologized
+      again, with qualifications, and asked if the aim was to kill the country
+      "with every bit of legislation and every bit of nonsense."
 
 
       — Leveson Report, p. 552
@@ -1158,13 +1176,13 @@ items:
     quote: Defendants spent many millions of dollars and thousands of scientist
       hours over decades to ensure that smokers of all brands consumed
       sufficient nicotine to establish and maintain addiction.
-    hook: "The tobacco blend, the paper, the filter, the additives: cigarette makers
-      studied how each one affects the nicotine a cigarette delivers. In 2006 a
-      federal judge set out what that work had cost them."
+    hook: On “Face the Nation” on 27 March 1994, a Tobacco Institute senior vice
+      president, Brennan Dawson, said cigarette makers “don't manipulate
+      nicotine.” In 2006 Judge Gladys Kessler found such denials fraudulent.
     text: >-
-      The tobacco blend, the paper, the filter, the additives: cigarette makers
-      studied how each one affects the nicotine a cigarette delivers. In 2006 a
-      federal judge set out what that work had cost them.
+      On “Face the Nation” on 27 March 1994, a Tobacco Institute senior vice
+      president, Brennan Dawson, said cigarette makers “don't manipulate
+      nicotine.” In 2006 Judge Gladys Kessler found such denials fraudulent.
 
 
       — United States v. Philip Morris (Kessler Opinion), p. 1543
@@ -1178,15 +1196,15 @@ items:
     quote: By September 12, two days after it publicly reported a $41 billion
       liquidity pool, the pool actually contained less than $2 billion of
       readily monetizable assets.
-    hook: In March 2008 US regulators posted monitors inside Lehman Brothers to
-      watch its liquidity. All year Lehman said its reserves could weather any
-      foreseeable downturn. Three days before its bankruptcy, its own table
-      counted them.
+    hook: From June 2008 Lehman Brothers kept counting "comfort" deposits it had
+      placed with clearing banks in its reported liquidity. By August, the
+      court-appointed examiner found, substantial amounts had become actual
+      pledges.
     text: >-
-      In March 2008 US regulators posted monitors inside Lehman Brothers to
-      watch its liquidity. All year Lehman said its reserves could weather any
-      foreseeable downturn. Three days before its bankruptcy, its own table
-      counted them.
+      From June 2008 Lehman Brothers kept counting "comfort" deposits it had
+      placed with clearing banks in its reported liquidity. By August, the
+      court-appointed examiner found, substantial amounts had become actual
+      pledges.
 
 
       — Valukas Report (Lehman Brothers Examiner), p. 9
@@ -1200,13 +1218,13 @@ items:
     quote: Further, the evidence was not sufficient to charge that any member of the
       Trump Campaign conspired with representatives of the Russian government to
       interfere in the 2016 election.
-    hook: "Volume I of the Mueller report sums up its charging decisions in three
-      parts. The first: Russia's two principal interference operations violated
-      US criminal law. The second concerned the Trump Campaign."
+    hook: The Special Counsel identified numerous links between people with Russian
+      government ties and Trump Campaign associates. Evidence on the Trump Tower
+      meeting and WikiLeaks releases fell short of a campaign-finance charge.
     text: >-
-      Volume I of the Mueller report sums up its charging decisions in three
-      parts. The first: Russia's two principal interference operations violated
-      US criminal law. The second concerned the Trump Campaign.
+      The Special Counsel identified numerous links between people with Russian
+      government ties and Trump Campaign associates. Evidence on the Trump Tower
+      meeting and WikiLeaks releases fell short of a campaign-finance charge.
 
 
       — Mueller Report, Vol. I, p. 9
@@ -1219,15 +1237,15 @@ items:
     paragraph: first-chapter-focuses-how-high
     quote: Had the sale not gone through, WaMu's failure might have exhausted the
       entire $45 billion Deposit Insurance Fund.
-    hook: Washington Mutual was seized on 25 September 2008, 119 years to the day
-      after its founding, and sold to JPMorgan Chase for $1.9 billion. Nearly
-      $17 billion in deposits had left in 8 days. A Senate subcommittee says
-      what rode on the sale.
+    hook: "Regulators did not wait until Friday: on Thursday 25 September 2008, a
+      Senate subcommittee found, they shut Washington Mutual and sold it to
+      JPMorgan Chase for $1.9 billion. Depositors had pulled $17 billion in 8
+      days."
     text: >-
-      Washington Mutual was seized on 25 September 2008, 119 years to the day
-      after its founding, and sold to JPMorgan Chase for $1.9 billion. Nearly
-      $17 billion in deposits had left in 8 days. A Senate subcommittee says
-      what rode on the sale.
+      Regulators did not wait until Friday: on Thursday 25 September 2008, a
+      Senate subcommittee found, they shut Washington Mutual and sold it to
+      JPMorgan Chase for $1.9 billion. Depositors had pulled $17 billion in 8
+      days.
 
 
       — Levin–Coburn Financial Crisis Report, p. 2
@@ -1438,18 +1456,16 @@ items:
   - id: us-duelfer-report:regime-s-strategy-successful-point:eaa51de1
     report: us-duelfer-report
     paragraph: regime-s-strategy-successful-point
-    hook: From 1996 Iraq could sell oil under UN control to pay for food and
-      medicine. Saddam Hussein handed out allocations of that oil to people he
-      judged helpful in eroding sanctions. The Iraq Survey Group traced the
-      result through Iraq's own oil records.
+    hook: Iraqi oil under Oil-for-Food was priced well below market, so the right to
+      lift a tanker was worth real money. Saddam, the Iraq Survey Group found,
+      gave such allocations to vocal supporters and willing UN officials.
     quote: The Regime’s strategy was successful to the point where sitting members
       of the Security Council were actively violating the resolutions passed by
       the Security Council.
     text: >-
-      From 1996 Iraq could sell oil under UN control to pay for food and
-      medicine. Saddam Hussein handed out allocations of that oil to people he
-      judged helpful in eroding sanctions. The Iraq Survey Group traced the
-      result through Iraq's own oil records.
+      Iraqi oil under Oil-for-Food was priced well below market, so the right to
+      lift a tanker was worth real money. Saddam, the Iraq Survey Group found,
+      gave such allocations to vocal supporters and willing UN officials.
 
 
       — Duelfer Report, p. 10
