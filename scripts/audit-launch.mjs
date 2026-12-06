@@ -334,10 +334,12 @@ async function browsers() {
         if (response?.status() !== expected) throw new Error(`answered ${response?.status() ?? "nothing"}, expected ${expected}`);
         await page.waitForTimeout(250);
         if (profile.phone) {
-          const m = await page.evaluate(() => ({
-            overflow: Math.max(0, Math.round(document.documentElement.scrollWidth - window.innerWidth)),
+          // The screen's width, not innerWidth: Chromium's phone emulation widens the layout viewport to fit
+          // wide content, so innerWidth hid a 130 px overflow on Pixel 7 (scripts/e2e-mobile.mjs measures it this way).
+          const m = await page.evaluate((vw) => ({
+            overflow: Math.max(0, Math.round(document.documentElement.scrollWidth - vw)),
             nav: [...document.querySelectorAll(".site-header .wordmark, .site-nav a")].map((a) => Math.round(a.getBoundingClientRect().height)).filter((h) => h > 0),
-          }));
+          }), page.viewportSize().width);
           phoneResults.push({ page: p.name, path: p.path, profile: profile.name, overflow: m.overflow, navHeights: m.nav, navMinHeight: m.nav.length ? Math.min(...m.nav) : null });
         }
         if (profile.axe) {
