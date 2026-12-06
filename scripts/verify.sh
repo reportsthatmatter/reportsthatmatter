@@ -431,6 +431,8 @@ for id in $IDS; do
   check_contains "/reports/${id}/full" 'class="permalink"'
   check_contains "/reports/${id}/full" 'id="share-pop"'
   check_contains "/reports/${id}/full" '/assets/social-proof.js'
+  # A wide table scrolls on a phone and must then take keyboard focus (assets/tables.js).
+  check_contains "/reports/${id}/full" '/assets/tables.js'
   check_status "/reports/${id}/not-a-real-section" 404
 
   # Social proof (#96): a D1 hiccup must never cost a reader the document, so
