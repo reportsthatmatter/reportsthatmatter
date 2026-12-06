@@ -7,6 +7,16 @@ Newest first. Keep entries short and concrete — a number beats an adjective.
 
 ---
 
+## 2026-12-06 — Every paragraph link now previews with its own words
+
+Share a link to any paragraph and the preview on Bluesky, WhatsApp or Slack now shows that paragraph as a card (its words, the page number and the report's plate) instead of the report's title card. Until now only the 147 excerpts an editor had picked had their own card, and making one for every paragraph ahead of time would have meant about 47,000 images. Instead each card is made the first time its link is asked for, so the very first preview of a new link still shows the title card and the next one shows the paragraph.
+
+![The share card for a 9/11 Commission recommendation, rendered on Cloudflare](https://raw.githubusercontent.com/reportsthatmatter/visual-changelog/main/2026-12-06-paragraph-cards/911-intelligence-director.png)
+
+[All screenshots](https://github.com/reportsthatmatter/visual-changelog/blob/main/CHANGELOG.md#2026-12-06--paragraph-share-cards)
+
+---
+
 ## 2026-12-06 — Wide tables no longer push a report sideways on phones
 
 A report table wider than a phone now scrolls on its own instead of dragging the whole page sideways: the US intelligence assessment's likelihood scale had made its full text 151 px too wide on an iPhone, and Southport's chronology did the same on small screens. Found by a new launch audit, `pnpm audit:launch`, which checks every link on the site, every queued post's share card, phones and accessibility in one command; it also found the Duelfer entry's "about this edition" link below pointed at a missing page, now fixed. Pull requests now run the type checks and tests automatically.

@@ -72,6 +72,12 @@ name = "SIGNUP_LIMITER"
 namespace_id = "4619001"
 simple = { limit = 5, period = 60 }
 
+# Share cards for any paragraph (reportsthatmatter-2888, src/lib/paragraph-card.ts): a `?p=` link without a
+# curated card gets one rendered here on first request and kept in CONTENT under cards/. Workers Paid includes
+# 10 browser hours a month; a card is a few seconds of one. Without this binding the default card stays.
+[browser]
+binding = "BROWSER"
+
 # The running version's id, which changes on every deploy: the edge cache of ?p=/?h= pages is keyed on it, so
 # a deploy retires them (reportsthatmatter-h3iu). Free, and needs no read of D1.
 [version_metadata]
