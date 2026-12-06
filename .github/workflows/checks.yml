@@ -1,0 +1,47 @@
+# Checks on every pull request (reportsthatmatter-ucl5): typecheck and the unit tests.
+#
+# NO SECRETS. Nothing here reads a secret, posts, deploys or pushes, so it is safe on a pull request from a fork.
+# It is the fast half of the done condition: ./scripts/verify.sh also needs the report repos, a local worker and
+# browsers, and stays a local step (AGENTS.md, "The done condition").
+#
+# `pnpm prerender` comes first because typecheck and the tests refuse to run against a missing or stale
+# assets/generated/ ("Run: pnpm prerender"). It reads only this repository's reports/*/full.md.
+name: Checks
+
+on:
+  pull_request:
+  # By hand, for any branch: "does main pass?" without opening a pull request.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to the same pull request replaces the run in flight.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Typecheck and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm prerender
+
+      - run: pnpm typecheck
+
+      - run: pnpm test

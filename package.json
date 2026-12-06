@@ -41,12 +41,14 @@
     "feed": "tsx scripts/feed.mjs",
     "subscribers": "tsx scripts/subscribers.mjs",
     "grade": "tsx scripts/grade.mjs",
+    "audit:launch": "tsx scripts/audit-launch.mjs",
     "video": "tsx scripts/video.mjs"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
     "@types/markdown-it": "^14.1.2",
     "@types/node": "^22.10.2",
+    "axe-core": "^4.14.1",
     "playwright": "^1.49.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",

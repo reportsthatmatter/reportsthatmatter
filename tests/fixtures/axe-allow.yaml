@@ -1,0 +1,13 @@
+# Accessibility rules the launch audit (`pnpm audit:launch`) and verify.sh's axe step tolerate, for now
+# (reportsthatmatter-9fn5, -b50s). A serious or critical WCAG rule that axe-core finds and this file does not list
+# fails both.
+#
+# One entry per rule: the pages it may fire on (`*` is one path segment; the query string is ignored) and `why`,
+# the bead that owns the fix. An entry without a bead is refused. When the fix ships, delete the entry: the audit
+# report names entries no page needed any more.
+allow:
+  # The ingest renderer puts a list's permalink <a> directly inside <ul>/<ol>. Report text and the changelog are
+  # rendered by it: /full, section pages, a landing opened on a passage (?p=), and /changelog.
+  - rule: list
+    pages: ["/changelog", "/reports/*", "/reports/*/*"]
+    why: reportsthatmatter-fd08
