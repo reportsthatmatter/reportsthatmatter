@@ -407,6 +407,9 @@ for (const profile of profiles) {
     "/reports/us-911-commission",
     `/reports/${REPORT}/${SECTION}`,
     `/reports/${REPORT}/full`,
+    // A seven-column table: WebKit would not shrink it and the page scrolled 151 px sideways (audit 2026-12-05).
+    "/reports/us-ica-2017-russia-elections/full",
+    "/reports/uk-southport-inquiry/full",
     PLAIN_LINK,
     EDITOR_LINK,
     "/no-such-page-076k",

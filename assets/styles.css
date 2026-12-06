@@ -934,6 +934,17 @@ hr {
   color: var(--body);
 }
 
+/* A report's table wider than a phone scrolls inside itself, not the page: the ICA's seven-column scale pushed
+   /full 151 px sideways on an iPhone (launch audit 2026-12-05). Phones only, so desktop tables are untouched.
+   The block display is GitHub's pattern for markdown tables; WebKit still exposes it as a table (checked). */
+@media (max-width: 52rem) {
+  .prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
 .prose a {
   /* A long URL in a footnote or citation must wrap, not widen the page (076k). */
   overflow-wrap: anywhere;
