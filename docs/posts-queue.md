@@ -51,7 +51,7 @@ Appendix C of [`docs/plans/2026-08-02-launch-and-seo.md`](plans/2026-08-02-launc
 — [Report title], p. [n]
 ```
 
-**With a hook** (Rufus, 24 Oct 2026: the first post repeated the quote already on its card and was "not at all compelling"). A person, following the `post-writing` skill, writes the item's `hook:` field in `marketing/queue.yaml`: one to three sentences of context ending on the gap the card fills. `pnpm posts` then builds `text` as
+**With a hook** (Rufus, 24 Oct 2026: the first post repeated the quote already on its card and was "not at all compelling"). A person, following the `post-writing` skill, writes the item's `hook:` field in `marketing/queue.yaml`: one to three sentences, at most 220 characters, that stand on their own and end on a fact, never on a pointer to the card. `pnpm posts` then builds `text` as
 
 ```
 [hook]
