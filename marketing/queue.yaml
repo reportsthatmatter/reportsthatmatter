@@ -701,20 +701,18 @@ items:
     posted_url: https://bsky.app/profile/did:plc:owtfs5pk265ppfmojghzr56t/post/3n3he6ovvwi2v
     posted_at: 2026-11-29T13:47:38.231Z
   - id: us-lehman-examiner:contemporaneous-lehman-e-mails-describe:cc75122e
-    hook: Lehman Brothers filed for bankruptcy on 15 September 2008, the largest
-      filing ever. Its court-appointed examiner found it had moved about $50
-      billion off its balance sheet with a device called Repo 105, and asked its
-      financial controller why.
+    hook: In a Repo 105, Lehman sold assets worth 105% or more of the cash it got,
+      bought them back within days and counted it a sale. The examiner found
+      about $50 billion temporarily left its books at two 2008 quarter-ends.
     report: us-lehman-examiner
     paragraph: contemporaneous-lehman-e-mails-describe
     quote: Lehman's Global Financial Controller confirmed that "the only purpose or
       motive for [Repo 105] transactions was reduction in the balance sheet" and
       that "there was no substance to the transactions."
     text: >-
-      Lehman Brothers filed for bankruptcy on 15 September 2008, the largest
-      filing ever. Its court-appointed examiner found it had moved about $50
-      billion off its balance sheet with a device called Repo 105, and asked its
-      financial controller why.
+      In a Repo 105, Lehman sold assets worth 105% or more of the cash it got,
+      bought them back within days and counted it a sale. The examiner found
+      about $50 billion temporarily left its books at two 2008 quarter-ends.
 
 
       — Valukas Report (Lehman Brothers Examiner), p. 7
@@ -745,10 +743,10 @@ items:
     scheduled: 2026-12-01
     posted_url: null
   - id: uk-leveson-inquiry:2-16-remains-worthwhile-underline:44a0416a
-    hook: On 4 July 2011 the Guardian reported that News of the World journalists
-      had hacked a missing schoolgirl's voicemail in 2002. It later corrected
-      one claim in the story. Lord Justice Leveson's inquiry into the press
-      ruled on the rest.
+    hook: Shortly before 13 April 2002, News of the World reporters heard at least 4
+      voicemails on a missing schoolgirl's phone, Surrey Police told Lord
+      Justice Leveson's inquiry. From one, they apparently deduced she was
+      alive.
     report: uk-leveson-inquiry
     paragraph: 2-16-remains-worthwhile-underline
     quote: the essential gravamen of the Guardian's original story of 4 July 2011,
@@ -756,10 +754,10 @@ items:
       journalists employed by the NoTW, was correct, and is now the subject of
       criminal charges.
     text: >-
-      On 4 July 2011 the Guardian reported that News of the World journalists
-      had hacked a missing schoolgirl's voicemail in 2002. It later corrected
-      one claim in the story. Lord Justice Leveson's inquiry into the press
-      ruled on the rest.
+      Shortly before 13 April 2002, News of the World reporters heard at least 4
+      voicemails on a missing schoolgirl's phone, Surrey Police told Lord
+      Justice Leveson's inquiry. From one, they apparently deduced she was
+      alive.
 
 
       — Leveson Report, p. 546
@@ -791,10 +789,9 @@ items:
     scheduled: 2026-12-03
     posted_url: null
   - id: us-lehman-examiner:lehman-dramatically-ramped-up-its:7ec184a3
-    hook: Repo 105 was Lehman Brothers' way of moving assets off its balance sheet
-      for about a week at quarter-end. In late March 2008 Bart McDade, its head
-      of equities, asked for a cap on it. A week later a colleague e-mailed to
-      ask if he knew of it.
+    hook: Lehman Brothers traders stuck with hard-to-sell assets could "rent the
+      balance sheet" through Repo 105, Bart McDade told the court examiner. On
+      28 March 2008 he had recommended a cap to the Executive Committee.
     report: us-lehman-examiner
     paragraph: lehman-dramatically-ramped-up-its
     quote: "In an April 2008 e‐mail asking if he was familiar with the use of Repo
@@ -803,10 +800,9 @@ items:
       (June–September 2008), replied: \"I am very aware . . . it is another drug
       we r on.\""
     text: >-
-      Repo 105 was Lehman Brothers' way of moving assets off its balance sheet
-      for about a week at quarter-end. In late March 2008 Bart McDade, its head
-      of equities, asked for a cap on it. A week later a colleague e-mailed to
-      ask if he knew of it.
+      Lehman Brothers traders stuck with hard-to-sell assets could "rent the
+      balance sheet" through Repo 105, Bart McDade told the court examiner. On
+      28 March 2008 he had recommended a cap to the Executive Committee.
 
 
       — Valukas Report (Lehman Brothers Examiner), p. 742
@@ -815,20 +811,18 @@ items:
     scheduled: 2026-12-04
     posted_url: null
   - id: us-lehman-examiner:lehman-s-reliance-upon-repo:cacd3982
-    hook: Ten days before its quarter closed in May 2008, Lehman Brothers' fixed
-      income division was working to a balance sheet target set by senior
-      management. The bankruptcy examiner quotes an e-mail exchange from that
-      day.
+    hook: Ten days before Lehman's second quarter closed, asked about going “beyond
+      $3bn in 105”, its Liquid Markets head wrote “Do as much as you can,” the
+      examiner quotes. That quarter Repo 105 removed as much as $50.38 billion.
     report: us-lehman-examiner
     paragraph: lehman-s-reliance-upon-repo
     quote: "In another May 21, 2008 e‐mail, the head of Liquid Markets asked: \"Are
       we going to make the FID Europe [balance sheet] target,\" which elicited
       the response: \"V close . . . anything that moves is getting 105'd.\""
     text: >-
-      Ten days before its quarter closed in May 2008, Lehman Brothers' fixed
-      income division was working to a balance sheet target set by senior
-      management. The bankruptcy examiner quotes an e-mail exchange from that
-      day.
+      Ten days before Lehman's second quarter closed, asked about going “beyond
+      $3bn in 105”, its Liquid Markets head wrote “Do as much as you can,” the
+      examiner quotes. That quarter Repo 105 removed as much as $50.38 billion.
 
 
       — Valukas Report (Lehman Brothers Examiner), p. 745
@@ -864,13 +858,13 @@ items:
       without disclosing its own net short position against the subprime market
       or its purchase of CDS contracts to gain from the loss in value of some of
       the very securities it was selling to its clients.
-    hook: Goldman Sachs designed and underwrote about $100 billion of mortgage
-      securities in 2006 and 2007. In 2007 its bets on a falling market peaked
-      at $13.9 billion. The Senate report turns to its clients.
+    hook: Goldman Sachs took 100% of the short side of Hudson 1, a $2 billion CDO it
+      sold to investors, the Senate Permanent Subcommittee on Investigations
+      found. When the securities lost value, Goldman made a $1.7 billion gain.
     text: >-
-      Goldman Sachs designed and underwrote about $100 billion of mortgage
-      securities in 2006 and 2007. In 2007 its bets on a falling market peaked
-      at $13.9 billion. The Senate report turns to its clients.
+      Goldman Sachs took 100% of the short side of Hudson 1, a $2 billion CDO it
+      sold to investors, the Senate Permanent Subcommittee on Investigations
+      found. When the securities lost value, Goldman made a $1.7 billion gain.
 
 
       — Levin–Coburn Financial Crisis Report, p. 9
@@ -883,15 +877,13 @@ items:
     paragraph: information-flaws-joint-design-problems
     quote: NASA chose to continue to fly with a flawed design and to follow a
       measured, 27-month, corrective program.
-    hook: Challenger was lost at launch on 28 January 1986, killing its 7 crew.
-      Problems with its booster joints had been briefed at NASA Headquarters,
-      the House Science Committee found. Its report records what NASA did about
-      them.
+    hook: Challenger broke apart on 28 January 1986, killing its 7 crew. Before the
+      flight, NASA Headquarters had at least one detailed O-ring briefing, a
+      House committee found. No one suggested grounding the fleet.
     text: >-
-      Challenger was lost at launch on 28 January 1986, killing its 7 crew.
-      Problems with its booster joints had been briefed at NASA Headquarters,
-      the House Science Committee found. Its report records what NASA did about
-      them.
+      Challenger broke apart on 28 January 1986, killing its 7 crew. Before the
+      flight, NASA Headquarters had at least one detailed O-ring briefing, a
+      House committee found. No one suggested grounding the fleet.
 
 
       — Challenger Accident Report (House Science Committee), p. 5
@@ -923,15 +915,15 @@ items:
     paragraph: april-20-bp-macondo-well
     quote: As of April 20, BP and the Macondo well were almost six weeks behind
       schedule and more than $58 million over budget.
-    hook: Six days before the Macondo well blew out under the Deepwater Horizon,
-      killing 11 workers, a BP engineer who helped design it called it a
-      "nightmare well" in an email. BP and its partners had budgeted $96.2
-      million and 51 days.
+    hook: Hurricane Ida so battered the Marianas, the first rig on BP's Macondo,
+      that it was towed in for repair, a presidential commission found.
+      Deepwater Horizon took over; on 20 April 2010 the well blew out, killing
+      11 men.
     text: >-
-      Six days before the Macondo well blew out under the Deepwater Horizon,
-      killing 11 workers, a BP engineer who helped design it called it a
-      "nightmare well" in an email. BP and its partners had budgeted $96.2
-      million and 51 days.
+      Hurricane Ida so battered the Marianas, the first rig on BP's Macondo,
+      that it was towed in for repair, a presidential commission found.
+      Deepwater Horizon took over; on 20 April 2010 the well blew out, killing
+      11 men.
 
 
       — Deepwater Horizon Oil Spill Commission Report, p. 2
@@ -944,15 +936,13 @@ items:
     paragraph: what-sad-disquieting-chapter-history
     quote: What a sad and disquieting chapter in the history of an honorable and
       often courageous profession.
-    hook: Judge Gladys Kessler's 2006 ruling against the cigarette companies turns
-      to their lawyers, who, she found, told scientists what research to do and
-      devised policies for destroying documents. Her next sentence is about the
-      legal profession.
+    hook: Cigarette makers' lawyers identified "friendly" scientific witnesses,
+      Judge Gladys Kessler found in her 2006 ruling, funded them with grants,
+      paid them fees and often hid their ties to the industry.
     text: >-
-      Judge Gladys Kessler's 2006 ruling against the cigarette companies turns
-      to their lawyers, who, she found, told scientists what research to do and
-      devised policies for destroying documents. Her next sentence is about the
-      legal profession.
+      Cigarette makers' lawyers identified "friendly" scientific witnesses,
+      Judge Gladys Kessler found in her 2006 ruling, funded them with grants,
+      paid them fees and often hid their ties to the industry.
 
 
       — United States v. Philip Morris (Kessler Opinion), p. 35
@@ -984,15 +974,13 @@ items:
     report: us-ica-2017-russia-elections
     paragraph: we-assess-high-confidence-gru
     quote: Disclosures through WikiLeaks did not contain any evident forgeries.
-    hook: Putin said publicly it was important the DNC data was exposed to
-      WikiLeaks, while denying Russian "state-level" involvement. The 2017 US
-      intelligence assessment says Russian military intelligence relayed it, and
-      adds one sentence on the releases.
+    hook: Guccifer 2.0 claimed to be an independent Romanian hacker. The CIA, FBI
+      and NSA judged with high confidence that Russia's GRU used that persona,
+      DCLeaks.com and WikiLeaks to release data obtained in cyber operations.
     text: >-
-      Putin said publicly it was important the DNC data was exposed to
-      WikiLeaks, while denying Russian "state-level" involvement. The 2017 US
-      intelligence assessment says Russian military intelligence relayed it, and
-      adds one sentence on the releases.
+      Guccifer 2.0 claimed to be an independent Romanian hacker. The CIA, FBI
+      and NSA judged with high confidence that Russia's GRU used that persona,
+      DCLeaks.com and WikiLeaks to release data obtained in cyber operations.
 
 
       — 2017 Intelligence Community Assessment, p. 3
@@ -1005,15 +993,13 @@ items:
     paragraph: december-2006-email-lippmann-wrote
     quote: '"[W]ho owns the cdos…insurance company and german and asian banks…and
       high grade cdos (can you say ponzi scheme)[?]"'
-    hook: Greg Lippmann, who ran CDO trading at Deutsche Bank, expected the
-      securities to lose value. He considered it "shady" when, in 2006,
-      hard-to-sell CDO slices began going into new CDOs. In December 2006 he
-      emailed about where the CDOs were ending up.
+    hook: A June 2007 email to Greg Lippmann, Deutsche Bank's top CDO trader, called
+      putting unsold slices in new CDOs a “CDO2 balance sheet dump,” a Senate
+      panel found. Lippmann called some mortgage securities “crap” and “pigs.”
     text: >-
-      Greg Lippmann, who ran CDO trading at Deutsche Bank, expected the
-      securities to lose value. He considered it "shady" when, in 2006,
-      hard-to-sell CDO slices began going into new CDOs. In December 2006 he
-      emailed about where the CDOs were ending up.
+      A June 2007 email to Greg Lippmann, Deutsche Bank's top CDO trader, called
+      putting unsold slices in new CDOs a “CDO2 balance sheet dump,” a Senate
+      panel found. Lippmann called some mortgage securities “crap” and “pigs.”
 
 
       — Levin–Coburn Financial Crisis Report, p. 349
@@ -1026,13 +1012,13 @@ items:
     paragraph: nasa-s-management-waived-its
     quote: NASA's management waived its own launch commit criteria on January 28,
       1986, without a valid technical reason for doing so.
-    hook: The launch team's intercom was recorded during Challenger's last
-      countdown. The shuttle was lost at launch in January 1986; its 7 crew
-      died. A House committee later went through the tapes and transcripts.
+    hook: "Challenger's 7 crew died on 28 January 1986 after a booster seal failed.
+      That morning, Kennedy's engineering director discussed waiving External
+      Tank nose cone temperature limits: \"we'll probably wanna go below 10.\""
     text: >-
-      The launch team's intercom was recorded during Challenger's last
-      countdown. The shuttle was lost at launch in January 1986; its 7 crew
-      died. A House committee later went through the tapes and transcripts.
+      Challenger's 7 crew died on 28 January 1986 after a booster seal failed.
+      That morning, Kennedy's engineering director discussed waiving External
+      Tank nose cone temperature limits: "we'll probably wanna go below 10."
 
 
       — Challenger Accident Report (House Science Committee), p. 11
@@ -1046,13 +1032,13 @@ items:
     quote: during live testimony in January 2005, more than forty years after the
       1964 Surgeon General's Report, Reynolds American Executive Chairman Andrew
       Schindler refused to admit that smoking causes disease.
-    hook: In a post-trial filing the cigarette companies told the court that
-      "Reynolds Concedes That Cigarette Smoking Causes Disease." The judge set
-      that claim against what was said on the witness stand.
+    hook: "On smoking and disease, RJR chairman Andrew Schindler was asked at trial
+      in January 2005: “So you say it's possible, it's likely, but you don't say
+      it does, do I have that right?” He answered “Yes.”"
     text: >-
-      In a post-trial filing the cigarette companies told the court that
-      "Reynolds Concedes That Cigarette Smoking Causes Disease." The judge set
-      that claim against what was said on the witness stand.
+      On smoking and disease, RJR chairman Andrew Schindler was asked at trial
+      in January 2005: “So you say it's possible, it's likely, but you don't say
+      it does, do I have that right?” He answered “Yes.”
 
 
       — United States v. Philip Morris (Kessler Opinion), p. 1634
@@ -1088,13 +1074,15 @@ items:
     quote: In March 2016, the GRU began hacking the email accounts of Clinton
       Campaign volunteers and employees, including campaign chairman John
       Podesta.
-    hook: The Mueller report says the GRU, the Russian Army's intelligence service,
-      stole hundreds of thousands of documents in 2016. Its summary names the
-      first targets.
+    hook: WikiLeaks released over 50,000 documents stolen from John Podesta's
+      personal email. The most recent was dated 21 March 2016, the Special
+      Counsel found, two days after he received a spearphishing email from
+      Russia's GRU.
     text: >-
-      The Mueller report says the GRU, the Russian Army's intelligence service,
-      stole hundreds of thousands of documents in 2016. Its summary names the
-      first targets.
+      WikiLeaks released over 50,000 documents stolen from John Podesta's
+      personal email. The most recent was dated 21 March 2016, the Special
+      Counsel found, two days after he received a spearphishing email from
+      Russia's GRU.
 
 
       — Mueller Report, Vol. I, p. 4
@@ -1253,15 +1241,15 @@ items:
     quote: Gelband was removed from the position for several reasons, including that
       he was not aggressive enough in growing the business in accordance with
       Fuld's longterm revenue targets.
-    hook: In March 2007 Michael Gelband, head of Lehman Brothers' fixed income
-      division, emailed chief executive Richard Fuld that he was trying to cut
-      illiquid risk. In May Lehman said he had "decided to leave". The examiner
-      gives other reasons.
+    hook: Roger Nagioff, who replaced Michael Gelband as head of Lehman's fixed
+      income division in 2007, had no direct fixed income experience, the
+      bankruptcy examiner found. He lived in London and commuted part of each
+      month.
     text: >-
-      In March 2007 Michael Gelband, head of Lehman Brothers' fixed income
-      division, emailed chief executive Richard Fuld that he was trying to cut
-      illiquid risk. In May Lehman said he had "decided to leave". The examiner
-      gives other reasons.
+      Roger Nagioff, who replaced Michael Gelband as head of Lehman's fixed
+      income division in 2007, had no direct fixed income experience, the
+      bankruptcy examiner found. He lived in London and commuted part of each
+      month.
 
 
       — Valukas Report (Lehman Brothers Examiner), p. 114
