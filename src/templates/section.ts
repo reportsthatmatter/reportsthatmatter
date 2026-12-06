@@ -261,7 +261,7 @@ export function renderSection(
 
   return renderLayout(title, body, {
     description,
-    scripts: ["/assets/share.js", "/assets/highlight.js", "/assets/social-proof.js", SIGNUP_SCRIPT],
+    scripts: ["/assets/share.js", "/assets/highlight.js", "/assets/social-proof.js", "/assets/tables.js", SIGNUP_SCRIPT],
     image,
     imageAlt: preview.imageAlt,
     url: preview.url,

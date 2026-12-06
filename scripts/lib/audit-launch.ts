@@ -21,7 +21,7 @@ export type Options = {
   network: boolean;
   out: string;
   checks: Check[];
-  /** Only the nine pages of 9fn5, desktop only: the form verify.sh runs. */
+  /** Only the nine pages of 9fn5, desktop and Pixel 7: the form verify.sh runs. */
   quick: boolean;
   port: number | null;
 };
@@ -319,7 +319,7 @@ export function renderReport(a: Audit): string {
   const fails = failures(a);
   const L: string[] = [];
   L.push(`# Launch audit, ${a.date}`, "");
-  L.push(`\`pnpm audit:launch\` against ${a.base}${a.local ? " (a local worker)" : ""} at commit ${a.commit}, in ${a.seconds} s. Checks run: ${a.checks.join(", ")}${a.quick ? " (quick: nine pages, desktop only)" : ""}. Read-only: GET requests, nothing posted.`, "");
+  L.push(`\`pnpm audit:launch\` against ${a.base}${a.local ? " (a local worker)" : ""} at commit ${a.commit}, in ${a.seconds} s. Checks run: ${a.checks.join(", ")}${a.quick ? " (quick: nine pages, desktop and Pixel 7)" : ""}. Read-only: GET requests, nothing posted.`, "");
   const held = [a.crawl && "no broken internal link", a.queue && "no queue item with a dead link or the wrong card", a.axe && "no serious or critical accessibility rule outside the allowlist"].filter(Boolean);
   L.push(fails.length ? `**Fails:** ${fails.join("; ")}.` : `**Passes:** ${held.length ? held.join(", ") : "the checks run only report; none of them can fail the audit"}.`, "");
 
