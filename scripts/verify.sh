@@ -530,9 +530,10 @@ else
   tail -40 "${RUN_DIR}/e2e-mobile.log"
 fi
 
-step "Accessibility (axe-core, nine page types)"
+step "Accessibility (axe-core, nine page types, desktop and Pixel 7)"
 # An accessibility regression (contrast, landmarks, list structure) fails here the way a layout regression does
-# (reportsthatmatter-9fn5). This is the launch audit's axe check on nine pages, desktop only, about 5 s: a serious
+# (reportsthatmatter-9fn5). This is the launch audit's axe check on nine pages, desktop and Pixel 7 (a report table
+# scrolls only on a phone, and desktop alone missed that it was not keyboard-reachable), about 10 s: a serious
 # or critical WCAG A/AA rule fails unless tests/fixtures/axe-allow.yaml lists it with the bead that owns the fix.
 # `pnpm audit:launch` runs the full set (more pages, a phone profile, links, cards). GET requests only.
 if pnpm exec tsx scripts/audit-launch.mjs "$BASE" --only axe --quick --no-network --out "${RUN_DIR}/axe" >"${RUN_DIR}/axe.log" 2>&1; then

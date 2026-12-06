@@ -9,7 +9,8 @@
  *   --no-network   Skip the two checks that leave the site: Bluesky's card extractor and the external-link sample.
  *   --out <dir>    Where report.md and report.json go (default build/audit-launch).
  *   --only <list>  Comma-separated checks to run: crawl,queue,cards,phones,axe,network (default: all).
- *   --quick        The nine pages verify.sh checks, on desktop only (with --only axe this is verify's step).
+ *   --quick        The nine pages verify.sh checks, on desktop and Pixel 7 (with --only axe this is verify's step).
+ *                  The phone matters: a table scrolls only on a phone, and scrolling regions have rules of their own.
  *
  * What it checks:
  *   crawl    Every internal link on every page of the site (home, the archive, the sitemap, every landing, /full
@@ -304,7 +305,7 @@ async function browsers() {
     { name: "320 px", engine: chromium, context: { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, axe: false, phone: true },
   ]
     .map((p) => ({ ...p, axe: p.axe && has("axe"), phone: p.phone && has("phones") && !options.quick }))
-    .filter((p) => (p.axe || p.phone) && (!options.quick || p.name === "desktop"));
+    .filter((p) => (p.axe || p.phone) && (!options.quick || p.name === "desktop" || p.name === "Pixel 7"));
   const axeSource = has("axe") ? readFileSync(join(root, "node_modules/axe-core/axe.min.js"), "utf8") : "";
   const allow = has("axe") ? parseAllowlist(readFileSync(join(root, "tests/fixtures/axe-allow.yaml"), "utf8")) : [];
   const phoneResults = [];

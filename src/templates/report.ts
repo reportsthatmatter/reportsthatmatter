@@ -313,7 +313,7 @@ export function renderReport(
 
   return renderLayout(title, body, {
     description,
-    scripts: ["/assets/share.js", "/assets/highlight.js", "/assets/social-proof.js"],
+    scripts: ["/assets/share.js", "/assets/highlight.js", "/assets/social-proof.js", "/assets/tables.js"],
     image,
     imageAlt,
     url: sharedUrl(`/reports/${meta.id ?? ""}/full`, highlighted, anchor),
