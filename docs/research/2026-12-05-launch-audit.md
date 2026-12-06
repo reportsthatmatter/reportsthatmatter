@@ -28,6 +28,10 @@ The first run exited 1 on one finding, a dead link in the changelog (`/reports/u
    - **A citation's full stop is inside its link:** `…testimony.cfm?id=38428wit_id=7906.` in the Senate torture report. Same family as the autolink fixes of y960 (closed); a small renderer case.
 6. **Two things the first runs taught the command.** A local build with no dataset reported the three `/data` downloads as 404, so the command's local build now runs `pnpm dataset`, as the deploy script does. And one run lost its local worker part-way (wrangler exited under load while other sessions were running checks on this machine) and reported 86 refused connections as broken links; the command now stops with "the local worker stopped" and writes no report. Neither run is kept.
 
+## After the merge (2026-12-06)
+
+The fixes shipped in #501, and `pnpm audit:launch https://reportsthatmatter.org` ran against production as b50s asks. Links, queue, cards, phones and the Bluesky extractor were all clean (2,188 internal links, 0 broken; 0 px overflow on every page type), but axe found one serious rule the table fix had introduced: a table that scrolls must take keyboard focus (`scrollable-region-focusable`, ICA `/full` on Pixel 7). `verify.sh` had missed it because its axe step ran on desktop only. #503 gives an overflowing table `tabindex="0"` (`assets/tables.js`) and runs verify's axe step on Pixel 7 too. The production run after #503 is on #501.
+
 ## Not covered
 
 Lighthouse (October ran it three times by hand; it is not in the command), the editor-label and share-flow checks (those are `scripts/e2e-mobile.mjs`, in `verify.sh`), and a crawl of production. For that: `pnpm audit:launch https://reportsthatmatter.org --out build/audit-launch` (GET only, about 2,300 requests including every `/full`).
