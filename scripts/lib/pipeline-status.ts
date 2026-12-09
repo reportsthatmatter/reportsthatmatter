@@ -474,7 +474,7 @@ export async function readyChecklist(opts: Options & { beads?: OpenBead[] | { er
     const missing = mine.filter((b) => !limits.includes(b.id) && !limits.includes(b.id.replace(/^[a-z0-9]+-/, "")));
     lines.push(
       missing.length
-        ? { id: "evaluate.limitations", state: "advisory", detail: `${missing.length} of ${mine.length} open bead(s) naming the report not named by id under Known limitations (check each is there by subject): ${missing.map((b) => `${b.id} "${b.title}"`).join("; ")}` }
+        ? { id: "evaluate.limitations", state: "advisory", detail: `${missing.length} of ${mine.length} open bead(s) naming the report not named by id under Known limitations (check each is there by subject):${missing.map((b) => `\n${b.id} "${b.title}"`).join("")}` }
         : { id: "evaluate.limitations", state: "met", detail: `${mine.length} open bead(s) naming the report, each named under Known limitations` },
     );
   }
@@ -490,7 +490,8 @@ export async function readyChecklist(opts: Options & { beads?: OpenBead[] | { er
 export function formatReady(r: Ready): string {
   const mark: Record<ReadyLine["state"], string> = { met: "[x]", waived: "[w]", manual: "[ ] manual", advisory: "[!] advisory", unmet: "[ ] MISSING", unknown: "[?] unknown" };
   const out = [`Stage 4 exit gate (report-evaluate) for ${r.id}`, ""];
-  for (const l of r.lines) out.push(`  ${mark[l.state].padEnd(13)} ${l.id.replace(/^evaluate\./, "").padEnd(16)} ${l.detail}`);
+  // A detail of several lines (the limitations list) continues under its first line.
+  for (const l of r.lines) out.push(`  ${mark[l.state].padEnd(13)} ${l.id.replace(/^evaluate\./, "").padEnd(16)} ${l.detail.replace(/\n/g, `\n${" ".repeat(34)}- `)}`);
   out.push("", r.ok ? "READY: every item code can check is met; do the manual ones." : "NOT READY: fix the MISSING (or unknown) items above. Unknown: is RTM_REPORT_DIRS set to where the report repo is?");
   return out.join("\n");
 }

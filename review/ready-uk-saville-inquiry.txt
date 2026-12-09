@@ -1,0 +1,24 @@
+$ pnpm pipeline ready uk-saville-inquiry
+Stage 4 exit gate (report-evaluate) for uk-saville-inquiry
+
+  [x]           registered       registry entry, ingested: true
+  [x]           corpus-baseline  reports/corpus-baseline/<id>.json
+  [x]           quality-budget   entry in reports/quality-budget.yaml
+  [x]           oracle-budget    entry in reports/oracle-budget.yaml
+  [x]           processing       PROCESSING.md
+  [x]           golden           golden.yaml has 5 page(s), the gate wants 5 or more
+  [x]           golden-max       golden.yaml has 5 page(s), the gate wants 8 or fewer
+  [x]           golden-status    0 xfail page(s), each naming a bead
+  [x]           adjudicated      reference/adjudicated.yaml
+  [x]           record           reports/pipeline.yaml row (Volume I) reached: announce, state: waiting; the gate wants evaluate or later, or parked
+  [!] advisory  limitations      3 of 3 open bead(s) naming the report not named by id under Known limitations (check each is there by subject):
+                                  - reportsthatmatter-nm83 "Review plates of affected-community reports against 'no inquiry logos, crests or images of the place': site pages still show the Post Office wordmark and Hillsborough plan; check 9/11 stairwell, Saville APC, Grenfell, Columbia"
+                                  - reportsthatmatter-699.1 "Pilot: show the photograph and map after Saville paragraph 1.7"
+                                  - reportsthatmatter-wdt "Decide scope for Saville Inquiry Volumes II-X"
+  [ ] manual    verify           ./scripts/verify.sh exits 0 with the report registered (it runs pnpm quality check: quality within budget)
+  [ ] manual    ingest-verify    pnpm ingest verify uk-saville-inquiry exits 0: every golden page passes or is xfail, oracle within budget
+  [ ] manual    score            pnpm score uk-saville-inquiry headline quoted in the PR
+  [ ] manual    rendered         rendered pages read (/reports/uk-saville-inquiry/full); the URLs looked at listed in the PR
+
+READY: every item code can check is met; do the manual ones.
+exit=0

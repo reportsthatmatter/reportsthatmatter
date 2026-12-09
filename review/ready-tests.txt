@@ -1,0 +1,8 @@
+ ✓ tests/pipeline-status.test.ts > ready: stage 4's exit gate for one report (ifb5.12) > is ok on a report whose artefacts meet the gate, with the manual items listed
+ ✓ tests/pipeline-status.test.ts > ready: stage 4's exit gate for one report (ifb5.12) > names what is missing and is not ok: no golden.yaml, no PROCESSING.md, no budgets, record behind
+ ✓ tests/pipeline-status.test.ts > ready: stage 4's exit gate for one report (ifb5.12) > fails more than 8 golden pages, and an xfail without a bead id
+ ✓ tests/pipeline-status.test.ts > ready: stage 4's exit gate for one report (ifb5.12) > fails a report with no quality budget entry, and honours the row's waiver
+ ✓ tests/pipeline-status.test.ts > ready: stage 4's exit gate for one report (ifb5.12) > is unknown, and not ok, when the report repo is not checked out
+ ✓ tests/pipeline-status.test.ts > ready: stage 4's exit gate for one report (ifb5.12) > checks open beads naming the report against Known limitations, advisory only
+ ✓ tests/pipeline-status.test.ts > ready: stage 4's exit gate for one report (ifb5.12) > is not ok for an id with no row
+      Tests  7 passed | 27 skipped (34)
