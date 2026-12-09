@@ -13,7 +13,7 @@ Design: `docs/design/2026-10-03-report-preparation-pipeline.md` §2-3. The tools
 
 ## Procedure
 
-0. **Setup.** Your site worktree with `RTM_REPORT_DIRS` exported for the report you own (`pnpm ingest worktrees <id>`, as in stage 3). `pnpm pipeline status --check` checks the parts of this gate it can derive (golden pages, reference, PROCESSING.md, registry) for the report's row.
+0. **Setup.** Your site worktree with `RTM_REPORT_DIRS` exported for the report you own (`pnpm ingest worktrees <id>`, as in stage 3). `pnpm pipeline status --check` checks the parts of this gate it can derive (golden pages, reference, PROCESSING.md, registry) for the report's row; `pnpm pipeline ready <id>` checks the whole gate for one report (Exit gate).
 1. **Read the output.** The report-preparation.md §3 list: page-break splits, footnotes, headings, stray characters, facing-page margins, tables and figures leaking. `pnpm quality report <id>` gives the counts; `pnpm quality check` prints excerpts only for signals over budget; read each against the rendered page (`pnpm dev`, `/reports/<id>/full`).
 2. **Golden pages.** `pnpm ingest outline <id>`, choose 5-8 hard pages, `pnpm ingest page <id> <vol> <pdfPage> --draft`, then look at the page image (`pdftoppm -f N -l N -r 100 -png ../<repo>/archive/<file>.pdf /tmp/p`) and correct the draft. A page the pipeline gets wrong is `xfail: <bead>`.
 3. **Score** (where `reference/manifest.json` exists; `reference/raw/` alone needs `python3 scripts/score/reference.py build <id>` first, stage 2). `pnpm score <id> --adjudicate-draft`, decide the 30 breaks against the PDF, commit `reference/adjudicated.yaml`; `pnpm score <id>`, read `score-out/<id>/errors.md`. Held-out: score once and do not tune passes on what you read. Hybrid (`cleanEdition`): `pnpm score <id> --shadow` scores the PDF shadow against the served edition. No reference possible: a `waive:` entry in `reports/pipeline.yaml` naming the bead that owns it.
@@ -26,6 +26,8 @@ Design: `docs/design/2026-10-03-report-preparation-pipeline.md` §2-3. The tools
 
 ## Exit gate
 
+Run `pnpm pipeline ready <id>` (with `RTM_REPORT_DIRS` exported, as in step 0). It prints this checklist for the report's first row in `reports/pipeline.yaml` and exits 1 on any item code can check that is unmet or unknown: registry, corpus baseline, quality and oracle budget entries, PROCESSING.md, golden.yaml at 5-8 pages with each xfail naming a bead, `adjudicated.yaml` where `reference/` exists, and the row's `reached`. It lists open beads that name the report but are not named under Known limitations (advisory), and prints the items below that need a person as `manual`.
+
 - [ ] `./scripts/verify.sh` exits 0 with the report registered
 - [ ] `golden.yaml` has 5-8 pages; each passes or is `xfail: <bead>`
 - [ ] Reference reports: `adjudicated.yaml` committed, `pnpm score` headline in the PR
@@ -34,4 +36,4 @@ Design: `docs/design/2026-10-03-report-preparation-pipeline.md` §2-3. The tools
 - [ ] Rendered pages read; the URLs looked at are listed in the PR
 - [ ] your PR sets the unit's `reports/pipeline.yaml` row to `reached: evaluate` (if it is already at a later stage, leave it) (or `state: parked`)
 
-**Hands on:** site PR, report-repo PR, ingest PR if any. **Gap:** `pnpm report ready <id>` (this gate as one command) does not exist yet (ifb5.12). Uncaught defect classes: agent protocol R8. Retro and lessons: agent protocol R13-R14.
+**Hands on:** site PR, report-repo PR, ingest PR if any. Uncaught defect classes: agent protocol R8. Retro and lessons: agent protocol R13-R14.

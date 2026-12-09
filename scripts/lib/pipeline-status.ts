@@ -239,17 +239,27 @@ function evaluateItems(root: string, id: string, repo: string | null): Item[] {
   const entry = (registry?.reports ?? []).find((r: any) => r.id === id);
   const out: Item[] = [check("evaluate", "registered", entry?.ingested === true, entry ? `registry entry, ingested: ${entry.ingested}` : "no registry entry")];
   out.push(check("evaluate", "corpus-baseline", existsSync(join(root, "reports/corpus-baseline", `${id}.json`)), "reports/corpus-baseline/<id>.json"));
+  const quality = readYaml(join(root, "reports/quality-budget.yaml"));
+  out.push(check("evaluate", "quality-budget", !!quality?.reports?.[id], "entry in reports/quality-budget.yaml"));
   const oracle = readYaml(join(root, "reports/oracle-budget.yaml"));
   out.push(check("evaluate", "oracle-budget", !!oracle?.reports?.[id], "entry in reports/oracle-budget.yaml"));
   out.push(check("evaluate", "processing", existsSync(join(root, "reports", id, "PROCESSING.md")) || (!!repo && existsSync(join(repo, "PROCESSING.md"))), "PROCESSING.md"));
   if (repo && existsSync(repo)) {
     const golden = readYaml(join(repo, "golden.yaml"));
-    const pages = Array.isArray(golden?.pages) ? golden.pages.length : 0;
-    out.push(check("evaluate", "golden", pages >= 5, `golden.yaml has ${pages} page(s), the gate wants 5 or more`));
+    const list: any[] = Array.isArray(golden?.pages) ? golden.pages : [];
+    out.push(check("evaluate", "golden", list.length >= 5, `golden.yaml has ${list.length} page(s), the gate wants 5 or more`));
+    // Whether a page passes is `pnpm ingest verify`'s answer; what the file can say is that each xfail names its bead.
+    const bad = list.filter((p) => p?.xfail !== undefined && !xfailBeads(p.xfail)).map((p) => p?.pdf ?? "?");
+    const xfails = list.filter((p) => p?.xfail !== undefined).length;
+    out.push(check("evaluate", "golden-status", !bad.length, bad.length ? `xfail without a bead id on pdf page(s) ${bad.join(", ")}` : `${xfails} xfail page(s), each naming a bead`));
     if (existsSync(join(repo, "reference"))) out.push(check("evaluate", "adjudicated", existsSync(join(repo, "reference/adjudicated.yaml")), "reference/adjudicated.yaml"));
   } else if (repo) out.push(item("evaluate", "golden", "unknown", "report repo not checked out"));
   return out;
 }
+
+const BEAD_ID = /^[a-z0-9]+-[a-z0-9]+(\.[a-z0-9]+)*$/;
+/** An xfail value is one bead id or several, comma-separated ("reportsthatmatter-17v, reportsthatmatter-htt"). */
+const xfailBeads = (v: unknown) => typeof v === "string" && v.split(",").every((s) => BEAD_ID.test(s.trim()));
 
 function editorialItems(root: string, id: string): Item[] {
   const editorial = readYaml(join(root, "editorial", `${id}.yaml`));
@@ -405,6 +415,84 @@ export async function pipelineStatus(opts: Options): Promise<{ statuses: UnitSta
   const registry = readYaml(join(opts.root, "reports/registry.yaml"));
   for (const r of registry?.reports ?? []) if (!seen.has(r.id)) problems.push(`${r.id} is in reports/registry.yaml but has no row in reports/pipeline.yaml`);
   return { statuses, problems };
+}
+
+// ---------- one report's stage 4 exit gate: `pnpm pipeline ready <id>` (reportsthatmatter-ifb5.12) ----------
+
+export type OpenBead = { id: string; title: string };
+/** One line of the checklist. Manual lines need a person; advisory lines are worth reading but do not fail. */
+export type ReadyLine = { id: string; state: ItemState | "waived" | "manual" | "advisory"; detail: string };
+export type Ready = { id: string; lines: ReadyLine[]; ok: boolean };
+
+/** The bullets under `## Known limitations`, or null when the heading is missing. */
+function knownLimitations(text: string): string | null {
+  const m = text.match(/^##\s+Known limitations\s*$([\s\S]*?)(?=^##\s|(?![\s\S]))/m);
+  return m ? m[1] : null;
+}
+
+/** How a bead title names the report: its id, the row's `match` words, and the common name's first word ("Saville"). */
+function reportNames(root: string, unit: Unit): string[] {
+  const entry = (readYaml(join(root, "reports/registry.yaml"))?.reports ?? []).find((r: any) => r.id === unit.id);
+  const first = String(entry?.common_name ?? "").replace(/^the\s+/i, "").split(/[\s,(]/)[0];
+  const generic = /^(united|states|january|post|senate|report|inquiry|review|independent|national|\d+)$/i;
+  return [unit.id, ...(unit.match ?? []), ...(first.length >= 4 && !generic.test(first) ? [first] : [])].map((n) => n.toLowerCase());
+}
+
+/**
+ * The exit gate in .claude/skills/report-evaluate/SKILL.md for the first row of `id` in reports/pipeline.yaml:
+ * the evaluate items `pnpm pipeline status` derives (a waiver in the row is honoured), the row's own claim, the
+ * open beads that name the report against PROCESSING.md's Known limitations (advisory: `beads` is what `bd` gave,
+ * or its error), and the items only a person can check. Not ok on any unmet or unknown item.
+ */
+export async function readyChecklist(opts: Options & { beads?: OpenBead[] | { error: string } }, id: string): Promise<Ready> {
+  const { units } = readRecord(opts.root);
+  const unit = units.find((u) => u.id === id);
+  if (!unit) return { id, ok: false, lines: [{ id: "evaluate.record", state: "unmet", detail: `no row for ${id} in reports/pipeline.yaml` }] };
+  const status = await deriveUnit(unit, opts, false);
+  const lines: ReadyLine[] = status.items
+    .filter((i) => i.stage === "evaluate")
+    .map((i) => ({ id: i.id, state: i.waived ? "waived" : i.state, detail: i.waived ? `${i.detail} [waived: ${i.waived}]` : i.detail }));
+  const repo = manifestDir(opts.root, id, opts.env) ?? resolveReportDir(opts.root, id, null, opts.env).dir;
+  // Only here, not in `pnpm pipeline status`: several live reports were given more pages before the gate set a maximum.
+  const golden = existsSync(join(repo, "golden.yaml")) ? readYaml(join(repo, "golden.yaml")) : null;
+  if (golden) {
+    const n = Array.isArray(golden.pages) ? golden.pages.length : 0;
+    lines.splice(lines.findIndex((l) => l.id === "evaluate.golden") + 1, 0, { id: "evaluate.golden-max", state: n <= 8 ? "met" : "unmet", detail: `golden.yaml has ${n} page(s), the gate wants 8 or fewer` });
+  }
+  if (!lines.some((l) => l.id === "evaluate.golden")) lines.push({ id: "evaluate.golden", state: "unknown", detail: "report repo not found: golden.yaml and reference/ not checked" });
+  const row = `reports/pipeline.yaml row (${unit.scope ?? "first"}) reached: ${unit.reached}, state: ${unit.state}`;
+  lines.push({ id: "evaluate.record", state: rank(unit.reached) >= rank("evaluate") || unit.state === "parked" ? "met" : "unmet", detail: `${row}; the gate wants evaluate or later, or parked` });
+
+  const processing = [join(opts.root, "reports", id, "PROCESSING.md"), join(repo, "PROCESSING.md")].find((p) => existsSync(p));
+  const limits = processing ? knownLimitations(readText(processing)) : null;
+  const beads = opts.beads;
+  if (!beads || "error" in beads) lines.push({ id: "evaluate.limitations", state: "advisory", detail: `open beads not read (${beads ? beads.error : "bd not run"}): check each defect is under Known limitations` });
+  else if (limits === null) lines.push({ id: "evaluate.limitations", state: "advisory", detail: processing ? "PROCESSING.md has no ## Known limitations section" : "no PROCESSING.md to hold Known limitations" });
+  else {
+    const mine = beads.filter((b) => reportNames(opts.root, unit).some((n) => b.title.toLowerCase().includes(n)));
+    // Named by full id or by its short form ("ivg.4.3"); naming by subject is a person's call, so a miss is advisory.
+    const missing = mine.filter((b) => !limits.includes(b.id) && !limits.includes(b.id.replace(/^[a-z0-9]+-/, "")));
+    lines.push(
+      missing.length
+        ? { id: "evaluate.limitations", state: "advisory", detail: `${missing.length} of ${mine.length} open bead(s) naming the report not named by id under Known limitations (check each is there by subject): ${missing.map((b) => `${b.id} "${b.title}"`).join("; ")}` }
+        : { id: "evaluate.limitations", state: "met", detail: `${mine.length} open bead(s) naming the report, each named under Known limitations` },
+    );
+  }
+
+  const manual = (name: string, detail: string) => lines.push({ id: `evaluate.${name}`, state: "manual", detail });
+  manual("verify", "./scripts/verify.sh exits 0 with the report registered (it runs pnpm quality check: quality within budget)");
+  manual("ingest-verify", `pnpm ingest verify ${id} exits 0: every golden page passes or is xfail, oracle within budget`);
+  if (existsSync(join(repo, "reference"))) manual("score", `pnpm score ${id} headline quoted in the PR`);
+  manual("rendered", `rendered pages read (/reports/${id}/full); the URLs looked at listed in the PR`);
+  return { id, lines, ok: lines.every((l) => !["unmet", "unknown"].includes(l.state)) };
+}
+
+export function formatReady(r: Ready): string {
+  const mark: Record<ReadyLine["state"], string> = { met: "[x]", waived: "[w]", manual: "[ ] manual", advisory: "[!] advisory", unmet: "[ ] MISSING", unknown: "[?] unknown" };
+  const out = [`Stage 4 exit gate (report-evaluate) for ${r.id}`, ""];
+  for (const l of r.lines) out.push(`  ${mark[l.state].padEnd(13)} ${l.id.replace(/^evaluate\./, "").padEnd(16)} ${l.detail}`);
+  out.push("", r.ok ? "READY: every item code can check is met; do the manual ones." : "NOT READY: fix the MISSING (or unknown) items above. Unknown: is RTM_REPORT_DIRS set to where the report repo is?");
+  return out.join("\n");
 }
 
 export const hasDrift = (r: { statuses: UnitStatus[]; problems: string[] }) =>
