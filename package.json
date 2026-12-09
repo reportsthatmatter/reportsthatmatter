@@ -12,6 +12,7 @@
     "editorial": "tsx scripts/editorial.mjs",
     "blog": "tsx scripts/blog.mjs",
     "posts": "tsx scripts/posts.mjs",
+    "posts:export": "tsx scripts/posts-export.mjs",
     "post-next": "tsx scripts/post-next.mjs",
     "pipeline": "tsx scripts/pipeline.mjs",
     "seed-highlights": "tsx scripts/seed-highlights.mjs",

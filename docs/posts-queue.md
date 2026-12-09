@@ -12,6 +12,8 @@ Flags, all explicit (a plain run does none of this): `--check` writes nothing an
 
 A hand-built thread can sit in the queue as one item with a `thread:` list ([poster-threads.md](poster-threads.md)). `pnpm posts` never dates, rewrites or drops one; it keeps it at the end of the list and `--check` checks it.
 
+**For X and LinkedIn, by hand:** `pnpm posts export` (also `pnpm posts:export`) writes every unposted post, in posting order, to `out/posts-export/` (git-ignored, replaced each run): a folder per post with `x.txt`, `linkedin.txt` and `card.png`, plus `posts.csv`. Each text is the queue's `text` and the deep link with `src=x` or `src=linkedin`. Over X's 280 (counted as X counts: an address 23, an emoji 2) the source line is left out first, since the card shows the report and page, and only then is the opening cut at a word with "…"; the CSV's `x_fit` / `linkedin_fit` column says which. It reads `marketing/queue.yaml` only and posts nothing (y2y8.17; `scripts/lib/posts-export.ts`).
+
 ## Sources
 
 Two, both read directly, never re-verified a second way:
