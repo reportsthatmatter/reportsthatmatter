@@ -27,6 +27,7 @@
 #   score: {interest, source, size, licence, hook}   each 1-5, null where unchecked (out of 25); licence is noted, never a reason to park or reject (Rufus, 2026-11-22)
 #   hook: "YYYY-MM-DD: why now"      why now, starting with its date where there is one
 #   issue: N                         the GitHub issue an older idea came from (before 2026-11-22)
+#   why: "..."                       one public line on why the report matters, shown on /progress (as31; pnpm progress after editing)
 # Ideas not yet triaged are open beads labelled report-idea (bd q "Report idea: <name>" -l report-idea), not rows here. Beads hold work on a
 # unit (the `bead:` key), never the backlog or a status. Promote is shown from marketing/queue.yaml.
 
@@ -397,7 +398,7 @@ units:
     evidence: "https://portal.cops.usdoj.gov/resourcecenter/content.ashx/cops-r1141-pub.pdf; tagged PDF (born-digital, Tagged: yes); 610 pp; US federal government work, public domain (17 U.S.C. 105)"
     notes: "DOJ's definitive account of the 77-minute failed police response that killed 19 children and 2 teachers; the reference text for every policing and accountability argument since. Affected community: check the open decisions (0026) first."
   - id: us-ntsb-dca-midair-collision
-    title: "Aviation Investigation Report AIR-26-02: Midair Collision over the Potomac River, PSA Airlines Flight 5342 and US Army PAT25 (UH-60), near R"
+    title: "Aviation Investigation Report AIR-26-02: Midair Collision over the Potomac River, PSA Airlines Flight 5342 and US Army PAT25 (UH-60), near Ronald Reagan Washington National Airport"
     scope: "Executive summary, findings, probable cause and recommendations (~40 pp) then factual chapters"
     reached: candidate
     state: active
@@ -424,7 +425,7 @@ units:
     evidence: "https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf; tagged PDF (born-digital, Tagged: yes); 118 pp; US federal government work, public domain (17 U.S.C. 105)"
     notes: "A regulator's unusually candid self-criticism of why supervisors missed the second-largest bank failure in US history; small and clean."
   - id: us-doj-oig-epstein-mcc
-    title: "Investigation and Review of the Federal Bureau of Prisons' Custody, Care, and Supervision of Jeffrey Epstein at the Metropolitan Correctiona"
+    title: "Investigation and Review of the Federal Bureau of Prisons' Custody, Care, and Supervision of Jeffrey Epstein at the Metropolitan Correctional Center in New York, New York"
     scope: "Whole report"
     reached: candidate
     state: active
@@ -508,7 +509,7 @@ units:
     evidence: "https://www.gov.uk/government/publications/al-sweady-inquiry-report ; executive summary https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/388321/44542_00_Al_Sweady_Exec_Summ_Accessible.pdf; executive summary: tagged accessible PDF (InDesign); Volume 1: born-digital untagged PDF, 591 pp, text layer good; 96 pp; Crown copyright under OGL v3.0 (stated in "
     notes: "An official UK inquiry into alleged killing and mistreatment of Iraqi detainees, with a tagged OGL executive summary; small first unit. Affected community: check the open decisions (0026) first."
   - id: un-hrc-gaza-2014-coi
-    title: "Report of the Independent Commission of Inquiry established pursuant to Human Rights Council resolution S-21/1 (A/HRC/29/52), with detailed "
+    title: "Report of the Independent Commission of Inquiry established pursuant to Human Rights Council resolution S-21/1 (A/HRC/29/52), with detailed findings (A/HRC/29/CRP.4)"
     scope: "A/HRC/29/52 main report (35 pp); CRP.4 detailed findings (184 pp) later"
     reached: candidate
     state: active

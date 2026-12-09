@@ -11,6 +11,7 @@
     "cards": "tsx scripts/cards.mjs",
     "editorial": "tsx scripts/editorial.mjs",
     "blog": "tsx scripts/blog.mjs",
+    "progress": "tsx scripts/progress.mjs",
     "posts": "tsx scripts/posts.mjs",
     "post-next": "tsx scripts/post-next.mjs",
     "pipeline": "tsx scripts/pipeline.mjs",
