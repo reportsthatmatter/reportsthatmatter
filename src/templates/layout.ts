@@ -143,6 +143,7 @@ ${body}
       <a href="/press">Press</a>
       <a href="/blog">Blog</a>
       <a href="/changelog">Changelog</a>
+      <a href="/progress">Progress</a>
       <a href="${CONTACT_PATH}">Contact</a>
     </nav>
   </div>

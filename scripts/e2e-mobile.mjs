@@ -408,6 +408,7 @@ for (const profile of profiles) {
         links: links.map((el) => (el.querySelector("span") ?? el).textContent.trim()),
         small: links.map((el) => Math.round(el.getBoundingClientRect().height)).filter((h) => h < 44),
         footer: [...document.querySelectorAll('.site-footer nav[aria-label="Footer"] a')].map((el) => el.textContent.trim()),
+        footerSmall: [...document.querySelectorAll('.site-footer nav[aria-label="Footer"] a')].map((el) => Math.round(el.getBoundingClientRect().height)).filter((h) => h < 24),
         overflow: document.documentElement.scrollWidth - window.innerWidth,
       };
     });
@@ -419,6 +420,7 @@ for (const profile of profiles) {
     );
     check(header.links.length > 0 && header.small.length === 0, `${tag} header tap targets are at least 44px tall${at}`, JSON.stringify(header.small));
     check(["About", "Press", "Changelog"].every((label) => header.footer.includes(label)), `${tag} About, Press and Changelog are in the footer${at}`, header.footer.join("|"));
+    check(header.footer.includes("Progress") && header.footerSmall.length === 0, `${tag} footer links include Progress and are at least 24px tall${at}`, JSON.stringify(header.footerSmall));
     check(header.overflow <= 1, `${tag} the header page does not scroll sideways${at}`, String(header.overflow));
     if (width === headerWidth) check(header.height <= 120, `${tag} the header is at most 120px tall at ${width}px`, String(header.height));
     if (shots) await page.screenshot({ path: join(shots, `${slug(profile.name)}-header${width === 320 ? "-320" : ""}.png`) });

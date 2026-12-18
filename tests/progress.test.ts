@@ -52,6 +52,15 @@ const PIPELINE = `units:
     reached: source
     state: parked
     notes: "NOTES-TEXT"
+  - id: zeta
+    title: "Zeta Report"
+    reached: candidate
+    state: active
+  - id: eta
+    title: "Eta Report, Volume 1"
+    scope: "Volume 1"
+    reached: repo
+    state: active
 `;
 
 const REGISTRY = `reports:
@@ -78,14 +87,17 @@ describe("buildProgress", () => {
 
   it("groups rows into live, in preparation and planned", () => {
     expect(p.live.map((r) => r.id)).toEqual(["alpha", "epsilon"]);
-    expect(p.preparing.map((r) => r.id)).toEqual(["beta"]);
-    expect(p.planned.map((r) => [r.id, r.paused])).toEqual([["alpha", false], ["gamma", false], ["delta", true]]);
+    expect(p.preparing.map((r) => r.id)).toEqual(["beta", "eta"]);
+    // Record order, paused rows last.
+    expect(p.planned.map((r) => [r.id, r.paused])).toEqual([["alpha", false], ["gamma", false], ["zeta", false], ["delta", true]]);
   });
 
   it("takes titles from the row or the registry, and dates as month and year", () => {
     expect(p.live[0]).toMatchObject({ title: "The Alpha Report, Volume I", href: "/reports/alpha", published: "April 2011", scopes: ["The whole report"], toCome: ["Volume II"] });
     expect(p.live[1]).toMatchObject({ published: "October 1986", scopes: ["Volume I"] });
     expect(p.preparing[0]).toMatchObject({ title: "Beta Report", scope: "Volume 1", reached: "ingest", href: undefined });
+    // A scope the title already names is not repeated.
+    expect(p.preparing[1]).toMatchObject({ title: "Eta Report, Volume 1", scope: undefined });
   });
 
   it("names a further volume after its report, and shows a candidate's why but not its planned first unit", () => {
