@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { backlogOrder, buildBoard, formatBoard, formatStatus, hasDrift, pinnedFiles, pipelineStatus, readRecord, STAGE_LABEL, type Unit } from "../scripts/lib/pipeline-status";
+import { backlogOrder, buildBoard, formatBoard, formatReady, formatStatus, hasDrift, pinnedFiles, pipelineStatus, readRecord, readyChecklist, STAGE_LABEL, type Unit } from "../scripts/lib/pipeline-status";
 
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 const put = (file: string, text: string) => {
@@ -30,6 +30,7 @@ function fixture(upTo: Stage | null, unit: Record<string, unknown> = {}, extra: 
   put(join(root, "reports/registry.yaml"), yaml({ reports: has("evaluate") ? [{ id: "r1", title: "The R1 Report", ingested: true }] : [] }));
   if (has("evaluate")) put(join(root, "reports/corpus-baseline/r1.json"), "{}");
   put(join(root, "reports/oracle-budget.yaml"), yaml({ reports: has("evaluate") ? { r1: {} } : {} }));
+  put(join(root, "reports/quality-budget.yaml"), yaml({ reports: has("evaluate") ? { r1: {} } : {} }));
   if (has("repo")) {
     put(join(repo, "archive/a.pdf"), pdf);
     put(join(repo, "ingest.ts"), `volumes: [{ path: "archive/a.pdf", sha256: "${sha(pdf)}" }]`);
@@ -291,5 +292,73 @@ describe("the seeded record", () => {
     const r = readRecord(root);
     expect(r.problems).toEqual([]);
     expect(r.units.length).toBeGreaterThan(10);
+  });
+});
+
+describe("ready: stage 4's exit gate for one report (ifb5.12)", () => {
+  const state = (r: { lines: { id: string; state: string }[] }, id: string) => r.lines.find((l) => l.id === `evaluate.${id}`)?.state;
+  const limits = "# Processing\n\n## Known limitations\n\n- Boxes out of place (rtm-7).\n\n## Reporting a problem\n\nrtm-8\n";
+
+  it("is ok on a report whose artefacts meet the gate, with the manual items listed", async () => {
+    const r = await readyChecklist({ root: fixture("evaluate", { reached: "evaluate" }) }, "r1");
+    expect(r.ok).toBe(true);
+    for (const id of ["registered", "quality-budget", "oracle-budget", "processing", "golden", "golden-max", "golden-status", "record"]) expect(state(r, id)).toBe("met");
+    expect(state(r, "verify")).toBe("manual");
+    expect(state(r, "rendered")).toBe("manual");
+    expect(state(r, "limitations")).toBe("advisory");
+    expect(formatReady(r)).toContain("READY");
+  });
+
+  it("names what is missing and is not ok: no golden.yaml, no PROCESSING.md, no budgets, record behind", async () => {
+    const r = await readyChecklist({ root: fixture("ingest", { reached: "ingest" }) }, "r1");
+    expect(r.ok).toBe(false);
+    for (const id of ["registered", "quality-budget", "oracle-budget", "processing", "golden", "record"]) expect(state(r, id)).toBe("unmet");
+    expect(formatReady(r)).toMatch(/MISSING\s+golden\s+golden.yaml has 0 page/);
+    expect(formatReady(r)).toContain("NOT READY");
+  });
+
+  it("fails more than 8 golden pages, and an xfail without a bead id", async () => {
+    const root = fixture("evaluate", { reached: "evaluate" });
+    put(join(root, "../r1-repo/golden.yaml"), yaml({ pages: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((pdf) => ({ pdf, ...(pdf === 3 ? { xfail: true } : pdf === 4 ? { xfail: "rtm-1, rtm-2.3" } : {}) })) }));
+    const r = await readyChecklist({ root }, "r1");
+    expect(state(r, "golden-max")).toBe("unmet");
+    expect(state(r, "golden-status")).toBe("unmet");
+    expect(r.lines.find((l) => l.id === "evaluate.golden-status")?.detail).toBe("xfail without a bead id on pdf page(s) 3");
+    expect(r.ok).toBe(false);
+  });
+
+  it("fails a report with no quality budget entry, and honours the row's waiver", async () => {
+    const root = fixture("evaluate", { reached: "evaluate", waive: { "evaluate.quality-budget": "rtm-5" } });
+    put(join(root, "reports/quality-budget.yaml"), yaml({ reports: {} }));
+    const r = await readyChecklist({ root }, "r1");
+    expect(state(r, "quality-budget")).toBe("waived");
+    expect(r.ok).toBe(true);
+  });
+
+  it("is unknown, and not ok, when the report repo is not checked out", async () => {
+    const root = fixture("evaluate", { reached: "evaluate" });
+    rmSync(join(root, "../r1-repo"), { recursive: true });
+    const r = await readyChecklist({ root }, "r1");
+    expect(state(r, "golden")).toBe("unknown");
+    expect(r.ok).toBe(false);
+  });
+
+  it("checks open beads naming the report against Known limitations, advisory only", async () => {
+    const root = fixture("evaluate", { reached: "evaluate", match: ["Bloody Sunday"] });
+    put(join(root, "reports/r1/PROCESSING.md"), limits);
+    const named = [{ id: "rtm-7", title: "r1: boxes out of place" }, { id: "rtm-9", title: "Another report's bug" }];
+    expect(state(await readyChecklist({ root, beads: named }, "r1"), "limitations")).toBe("met");
+    // rtm-8 is named only outside the section; matched by the row's match words.
+    const r = await readyChecklist({ root, beads: [...named, { id: "rtm-8", title: "Bloody Sunday: notes lost" }] }, "r1");
+    expect(state(r, "limitations")).toBe("advisory");
+    expect(r.lines.find((l) => l.id === "evaluate.limitations")?.detail).toContain('rtm-8 "Bloody Sunday: notes lost"');
+    expect(r.ok).toBe(true);
+    expect(state(await readyChecklist({ root, beads: { error: "bd: not found" } }, "r1"), "limitations")).toBe("advisory");
+  });
+
+  it("is not ok for an id with no row", async () => {
+    const r = await readyChecklist({ root: fixture("evaluate") }, "nope");
+    expect(r.ok).toBe(false);
+    expect(r.lines[0].detail).toContain("no row for nope");
   });
 });

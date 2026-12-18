@@ -1,4 +1,5 @@
 /* `pnpm pipeline status [--board] [--check] [--network] [--base <url>] [--deep] [--verbose] [--json]`
+ * `pnpm pipeline ready <id> [--json]`
  *
  * For each unit in reports/pipeline.yaml: the stage its artefacts show it has reached, checked against
  * the stage recorded, and the next action. See scripts/lib/pipeline-status.ts for what is derived and
@@ -15,11 +16,15 @@
  *
  * Without --network, and for a sibling report repo that is not checked out, the items that need them are
  * "unknown", which is never drift.
+ *
+ * `ready <id>`: stage 4's exit gate (.claude/skills/report-evaluate/SKILL.md) as a checklist for one report: the
+ * evaluate items, the row's claim, open beads against PROCESSING.md's Known limitations (advisory; skipped
+ * quietly when bd is missing), and the manual items. Exits 1 on an unmet or unknown item (reportsthatmatter-ifb5.12).
  */
 import "./lib/help.mjs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { buildBoard, formatBoard, formatStatus, hasDrift, pipelineStatus } from "./lib/pipeline-status.ts";
+import { buildBoard, formatBoard, formatReady, formatStatus, hasDrift, pipelineStatus, readyChecklist } from "./lib/pipeline-status.ts";
 
 const root = join(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -28,8 +33,28 @@ const flag = (name) => {
   return i === -1 ? null : args[i + 1] ?? true;
 };
 
+const bdJson = (bdArgs) => JSON.parse(execFileSync("bd", bdArgs, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })) ?? [];
+const bdError = (error) => String(error.stderr || error.message).split("\n")[0];
+
+if (args[0] === "ready") {
+  const id = args[1];
+  if (!id || id.startsWith("--")) {
+    console.error("Usage: pnpm pipeline ready <report-id> [--json]");
+    process.exit(2);
+  }
+  let beads;
+  try {
+    beads = bdJson(["list", "--status", "open", "--limit", "0", "--json"]).map((i) => ({ id: i.id, title: i.title }));
+  } catch (error) {
+    beads = { error: bdError(error) };
+  }
+  const ready = await readyChecklist({ root, env: process.env, beads }, id);
+  console.log(args.includes("--json") ? JSON.stringify(ready, null, 2) : formatReady(ready));
+  process.exit(ready.ok ? 0 : 1);
+}
+
 if (args[0] !== "status") {
-  console.error("Usage: pnpm pipeline status [--board] [--check] [--network] [--base <url>] [--deep] [--verbose] [--json]");
+  console.error("Usage: pnpm pipeline status [--board] [--check] [--network] [--base <url>] [--deep] [--verbose] [--json]\n       pnpm pipeline ready <report-id> [--json]");
   process.exit(2);
 }
 
@@ -61,10 +86,9 @@ const result = await pipelineStatus({ root, deep: args.includes("--deep"), publi
 if (args.includes("--board")) {
   let inbox;
   try {
-    const out = execFileSync("bd", ["list", "--label", "report-idea", "--status", "open", "--limit", "0", "--json"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-    inbox = (JSON.parse(out) ?? []).map((i) => ({ id: i.id, title: i.title }));
+    inbox = bdJson(["list", "--label", "report-idea", "--status", "open", "--limit", "0", "--json"]).map((i) => ({ id: i.id, title: i.title }));
   } catch (error) {
-    inbox = { error: String(error.stderr || error.message).split("\n")[0] };
+    inbox = { error: bdError(error) };
   }
   const board = buildBoard(result, { root, inbox });
   console.log(args.includes("--json") ? JSON.stringify(board, null, 2) : formatBoard(board));
