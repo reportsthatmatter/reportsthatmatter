@@ -15,7 +15,7 @@ Design: `docs/design/2026-10-03-report-preparation-pipeline.md` §2-3. The tools
 
 0. **Setup.** Your site worktree with `RTM_REPORT_DIRS` exported for the report you own (`pnpm ingest worktrees <id>`, as in stage 3). `pnpm pipeline status --check` checks the parts of this gate it can derive (golden pages, reference, PROCESSING.md, registry) for the report's row; `pnpm pipeline ready <id>` checks the whole gate for one report (Exit gate).
 1. **Read the output.** The report-preparation.md §3 list: page-break splits, footnotes, headings, stray characters, facing-page margins, tables and figures leaking. `pnpm quality report <id>` gives the counts; `pnpm quality check` prints excerpts only for signals over budget; read each against the rendered page (`pnpm dev`, `/reports/<id>/full`).
-2. **Golden pages.** `pnpm ingest outline <id>`, choose 5-8 hard pages, `pnpm ingest page <id> <vol> <pdfPage> --draft`, then look at the page image (`pdftoppm -f N -l N -r 100 -png ../<repo>/archive/<file>.pdf /tmp/p`) and correct the draft. A page the pipeline gets wrong is `xfail: <bead>`.
+2. **Golden pages.** `pnpm ingest outline <id>`, choose 5 or more hard pages (no maximum: more pages only add run time; Rufus, 2026-12-18, eg0u), `pnpm ingest page <id> <vol> <pdfPage> --draft`, then look at the page image (`pdftoppm -f N -l N -r 100 -png ../<repo>/archive/<file>.pdf /tmp/p`) and correct the draft. A page the pipeline gets wrong is `xfail: <bead>`.
 3. **Score** (where `reference/manifest.json` exists; `reference/raw/` alone needs `python3 scripts/score/reference.py build <id>` first, stage 2). `pnpm score <id> --adjudicate-draft`, decide the 30 breaks against the PDF, commit `reference/adjudicated.yaml`; `pnpm score <id>`, read `score-out/<id>/errors.md`. Held-out: score once and do not tune passes on what you read. Hybrid (`cleanEdition`): `pnpm score <id> --shadow` scores the PDF shadow against the served edition. No reference possible: a `waive:` entry in `reports/pipeline.yaml` naming the bead that owns it.
 4. **Oracle.** `pnpm ingest verify <id>` (`--findings` to read them) fails only when a signal budgeted in `reports/oracle-budget.yaml` exceeds its budget or a golden page fails; unbudgeted oracle counts are information. Its first line names the `@rtm/ingest` version: check it is the one you meant.
 5. **Fix.** A source property: a pass declared in `ingest.ts`. A corpus rule: an opt-in pass in an ingest PR (`pnpm ingest try`). A judgement about the text: `corrections.yaml` from `fidelity.md`. Never edit `full.md`.
@@ -26,10 +26,10 @@ Design: `docs/design/2026-10-03-report-preparation-pipeline.md` §2-3. The tools
 
 ## Exit gate
 
-Run `pnpm pipeline ready <id>` (with `RTM_REPORT_DIRS` exported, as in step 0). It prints this checklist for the report's first row in `reports/pipeline.yaml` and exits 1 on any item code can check that is unmet or unknown: registry, corpus baseline, quality and oracle budget entries, PROCESSING.md, golden.yaml at 5-8 pages with each xfail naming a bead, `adjudicated.yaml` where `reference/` exists, and the row's `reached`. It lists open beads that name the report but are not named under Known limitations (advisory), and prints the items below that need a person as `manual`.
+Run `pnpm pipeline ready <id>` (with `RTM_REPORT_DIRS` exported, as in step 0). It prints this checklist for the report's first row in `reports/pipeline.yaml` and exits 1 on any item code can check that is unmet or unknown: registry, corpus baseline, quality and oracle budget entries, PROCESSING.md, golden.yaml at 5 or more pages with each xfail naming a bead, `adjudicated.yaml` where `reference/` exists, and the row's `reached`. It lists open beads that name the report but are not named under Known limitations (advisory), and prints the items below that need a person as `manual`.
 
 - [ ] `./scripts/verify.sh` exits 0 with the report registered
-- [ ] `golden.yaml` has 5-8 pages; each passes or is `xfail: <bead>`
+- [ ] `golden.yaml` has 5 or more pages; each passes or is `xfail: <bead>`
 - [ ] Reference reports: `adjudicated.yaml` committed, `pnpm score` headline in the PR
 - [ ] Quality within budget (or the median rate); oracle within budget
 - [ ] `PROCESSING.md` written; every known defect beaded and listed under Known limitations

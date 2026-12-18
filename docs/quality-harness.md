@@ -26,7 +26,7 @@ A signal is a pure function in `src/lib/quality/signals.ts` over one report's `f
 
 ## Golden pages
 
-A signal says "this looks wrong"; a golden page says "this page is right" (plan §3.2, bead b78.4). Each report repo carries `golden.yaml`: 5 to 8 PDF pages whose true structure was read off the page image (`pdftoppm -f N -l N -png`, then looked at) and recorded with who and when. `pnpm ingest verify` regenerates the report and checks every entry; a mismatch fails the run. The library half (`parseGolden`, `checkGoldenPage`, `scoreOracle`, `finalBlocks`) and the entry format are in `@rtm/ingest` (`src/golden.ts`; its README has a section).
+A signal says "this looks wrong"; a golden page says "this page is right" (plan §3.2, bead b78.4). Each report repo carries `golden.yaml`: 5 or more PDF pages whose true structure was read off the page image (`pdftoppm -f N -l N -png`, then looked at) and recorded with who and when. `pnpm ingest verify` regenerates the report and checks every entry; a mismatch fails the run. The library half (`parseGolden`, `checkGoldenPage`, `scoreOracle`, `finalBlocks`) and the entry format are in `@rtm/ingest` (`src/golden.ts`; its README has a section).
 
 ```yaml
 pages:
