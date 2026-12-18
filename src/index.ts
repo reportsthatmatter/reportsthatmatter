@@ -13,6 +13,8 @@ import { renderAbout } from "./templates/about";
 import { renderData, DATASET_FILES, type DatasetManifest } from "./templates/data";
 import { renderProcessing } from "./templates/processing";
 import { renderPress } from "./templates/press";
+import { renderProgress } from "./templates/progress";
+import { PROGRESS } from "./generated/pipeline-bundle";
 import { renderNotFound } from "./templates/not-found";
 import { renderChangelog } from "./templates/changelog";
 import { renderReadersHighlights, renderYourHighlights } from "./templates/highlights";
@@ -356,6 +358,8 @@ async function buildSearchResults(
 
 app.get("/about", (c) => c.html(renderAbout()));
 app.get("/press", (c) => c.html(renderPress()));
+// Live, in preparation and planned, from reports/pipeline.yaml via the generated bundle (as31; pnpm progress).
+app.get("/progress", (c) => c.html(renderProgress(PROGRESS)));
 
 /**
  * The per-paragraph dataset (decision 0029, reportsthatmatter-9uog): /data is the one stable download page, and
@@ -462,6 +466,7 @@ app.get("/sitemap.xml", async (c) => {
     // What readers are highlighting (bght.10.3): public and indexed. /highlights/yours is per-browser and noindex.
     { loc: "/highlights", priority: "0.6" },
     { loc: "/press", priority: "0.3" },
+    { loc: "/progress", priority: "0.4" },
     { loc: "/data", priority: "0.5" },
     { loc: "/changelog", priority: "0.4" },
     { loc: "/blog", priority: "0.5" },

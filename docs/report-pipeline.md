@@ -21,6 +21,8 @@ pnpm pipeline status [--check]          # each unit's recorded stage against its
 
 Posts queued for a report are read from `marketing/queue.yaml`; they are shown on the board, not recorded as a stage. A row is a report id plus a scope (a set of volumes); a further volume of a live report is its own row. A row is never one per PR or batch.
 
+The public [`/progress`](https://reportsthatmatter.org/progress) page shows the same record grouped into live, in preparation and planned (reportsthatmatter-as31). It reads only a row's id, title, scope, stage, state and an optional public `why:` (one line on why the report matters, shown for a candidate); bead, evidence, notes, waive, score, hook and issue never reach it, and a scope's bracketed asides are dropped. After changing a row's stage, state, scope, title or `why`, or adding a row, run `pnpm progress` and commit `src/generated/pipeline-bundle.ts` (`tests/progress.test.ts` fails when it is stale). The page changes on the next deploy.
+
 ## A new idea: one step
 
 From a terminal in the site repo: `bd q "Report idea: <report name>" -l report-idea` (with a link or note: `bd create "Report idea: <name>" --labels report-idea -d "<link, why now>"`). From anywhere else, including a phone: tell any Claude session on the repo "log a report idea: <name>", and it runs that command. Only the name is needed. Report ideas are not GitHub issues (Rufus, 2026-11-22); the 19 older idea issues were moved into beads and closed.
