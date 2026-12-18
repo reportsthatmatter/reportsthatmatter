@@ -19,6 +19,9 @@ const DEFAULT_NAV: NavLink[] = [
   { label: "Changelog", href: "/changelog" },
 ];
 
+/** The header links a phone keeps (decision 0018); the rest are in the footer, which carries them all. */
+const PHONE_NAV = new Set(["/reports", "/search", "/highlights"]);
+
 export const DEFAULT_DESCRIPTION =
   "Reports that Matter turns hard-to-access public reports into searchable, readable, linkable web pages.";
 
@@ -111,7 +114,7 @@ export function renderLayout(
 
   const nav = navLinks.length
     ? `<nav class="site-nav mono" aria-label="Main">${navLinks
-        .map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`)
+        .map((link) => `<a href="${escapeHtml(link.href)}"${PHONE_NAV.has(link.href) ? "" : ' class="nav-more"'}>${escapeHtml(link.label)}</a>`)
         .join("")}</nav>`
     : "";
 
