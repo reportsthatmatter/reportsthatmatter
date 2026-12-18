@@ -261,178 +261,213 @@ export const PROGRESS: Progress = {
       "id": "us-lehman-examiner",
       "title": "Report of Anton R. Valukas, Examiner, In re Lehman Brothers Holdings Inc., et al.",
       "scope": "Volumes 2, 4, 5 and 6-9",
+      "why": "The remaining volumes of the examiner's report in the Lehman Brothers case, covering valuation and survival, with Volume 5 in its unredacted form.",
       "paused": false
     },
     {
       "id": "uk-chilcot-inquiry",
       "title": "The Report of the Iraq Inquiry",
       "scope": "Volumes I-XII",
+      "why": "The 12 volumes of the Iraq Inquiry's report, including its section on the legal advice for military action from November 2002 to March 2003.",
       "paused": false
     },
     {
       "id": "uk-saville-inquiry",
       "title": "The Report of the Bloody Sunday Inquiry",
       "scope": "Volumes II-X",
+      "why": "The detailed volumes of the Bloody Sunday Inquiry's report, which carry on the account of the day's events from Volume I.",
       "paused": false
     },
     {
       "id": "uk-infected-blood-inquiry",
       "title": "Infected Blood Inquiry: The Report (May 2024, 7 volumes)",
+      "why": "The 7-volume report of the public inquiry into infected blood, the NHS treatment disaster for which compensation is still being paid.",
       "paused": false
     },
     {
       "id": "uk-iicsa-final-report",
       "title": "Independent Inquiry into Child Sexual Abuse: final report (Oct 2022)",
+      "why": "The final report of the 7-year national inquiry into child sexual abuse, with the recommendations that have since become law.",
       "paused": false
     },
     {
       "id": "uk-mid-staffordshire-inquiry",
       "title": "Mid Staffordshire NHS Foundation Trust Public Inquiry (Francis Report, Feb 2013)",
+      "why": "The Francis Report, the public inquiry into Mid Staffordshire NHS Foundation Trust, with the 290 recommendations behind the NHS duty of candour.",
       "paused": false
     },
     {
       "id": "uk-stephen-lawrence-inquiry",
       "title": "The Stephen Lawrence Inquiry (Macpherson Report, Feb 1999)",
+      "why": "The Macpherson Report, the inquiry that named institutional racism in the Metropolitan Police, still cited in debates on policing and race.",
       "paused": false
     },
     {
       "id": "us-katrina-house-committee",
       "title": "A Failure of Initiative: House select committee on Hurricane Katrina (Feb 2006)",
+      "why": "The House select committee's report on Hurricane Katrina, the congressional verdict that its title sums up as 'a failure of initiative'.",
       "paused": false
     },
     {
       "id": "uk-grenfell-tower-inquiry-phase-1",
       "title": "Grenfell Tower Inquiry: Phase 1 Report (Oct 2019, 4 volumes)",
+      "why": "The Grenfell Tower Inquiry's findings on the night of the fire, the stay-put policy and the cladding it found to be the principal cause.",
       "paused": false
     },
     {
       "id": "us-ccr-voting-rights-2018",
       "title": "US Commission on Civil Rights: An Assessment of Minority Voting Rights Access (2018)",
+      "why": "The US Commission on Civil Rights' assessment of minority voting rights access, the main federal fact-finding on the subject since the Shelby County decision.",
       "paused": true
     },
     {
       "id": "za-truth-reconciliation-commission",
       "title": "Truth and Reconciliation Commission of South Africa Report (1998-2003, 7 volumes)",
+      "why": "The 7-volume report of South Africa's Truth and Reconciliation Commission, from its historical context and mandate to its findings, recommendations and minority position.",
       "paused": false
     },
     {
       "id": "us-dobbs-v-jackson",
       "title": "Dobbs v. Jackson Women's Health Organization, 597 U.S. 215 (opinion of the Court, concurrences and dissent)",
+      "why": "The Supreme Court's opinion in Dobbs, the ruling that overturned Roe v. Wade, together with the concurrences and the dissent.",
       "paused": false
     },
     {
       "id": "us-uvalde-critical-incident-review",
       "title": "Critical Incident Review: Active Shooter at Robb Elementary School",
+      "why": "The US Department of Justice's 610-page review of the 77-minute police response to the shooting at Robb Elementary School in Uvalde.",
       "paused": false
     },
     {
       "id": "us-ntsb-dca-midair-collision",
       "title": "Aviation Investigation Report AIR-26-02: Midair Collision over the Potomac River, PSA Airlines Flight 5342 and US Army PAT25 (UH-60), near Ronald Reagan Washington National Airport",
+      "why": "The NTSB's investigation of the midair collision over the Potomac River, with its findings on FAA airspace design near the airport and 50 recommendations.",
       "paused": false
     },
     {
       "id": "uk-manchester-arena-inquiry",
       "title": "Manchester Arena Inquiry (Volumes 1-3: security; emergency response; radicalisation and preventability)",
+      "why": "The inquiry into the 2017 Manchester Arena attack, in 3 volumes on security, the emergency response, and radicalisation and preventability, which led to Martyn's Law.",
       "paused": false
     },
     {
       "id": "us-fed-svb-review",
       "title": "Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank (the Barr report)",
+      "why": "The Federal Reserve's own 118-page review of how it supervised and regulated Silicon Valley Bank before the bank's failure, the second-largest in US history.",
       "paused": false
     },
     {
       "id": "us-doj-oig-epstein-mcc",
       "title": "Investigation and Review of the Federal Bureau of Prisons' Custody, Care, and Supervision of Jeffrey Epstein at the Metropolitan Correctional Center in New York, New York",
+      "why": "The Justice Department inspector general's 128-page account of the Bureau of Prisons' custody, care and supervision of Jeffrey Epstein, and of how he died.",
       "paused": false
     },
     {
       "id": "uk-hillsborough-bishop-report",
       "title": "The patronising disposition of unaccountable power: a report to ensure the pain and suffering of the Hillsborough families is not repeated",
+      "why": "The report on what the Hillsborough families went through, which coined the phrase behind the Hillsborough Law and the duty of candour.",
       "paused": false
     },
     {
       "id": "uk-covid-inquiry-module-1",
       "title": "UK Covid-19 Inquiry, Module 1 Report: The resilience and preparedness of the United Kingdom",
+      "why": "The UK Covid-19 Inquiry's first report, on the country's resilience and preparedness, which found that the UK had prepared for the wrong pandemic.",
       "paused": false
     },
     {
       "id": "us-camp-fire-butte-da",
       "title": "The Camp Fire Public Report: A Summary of the Camp Fire Investigation",
+      "why": "The Butte County District Attorney's 92-page summary of the criminal investigation into the Camp Fire in California, and its findings against the utility PG&E.",
       "paused": false
     },
     {
       "id": "int-icj-gambia-v-myanmar-judgment",
       "title": "Application of the Genocide Convention (The Gambia v. Myanmar): Judgment on the merits",
+      "why": "The International Court of Justice's judgment in The Gambia v. Myanmar, the first time the court found that a state committed genocide, concerning the Rohingya.",
       "paused": false
     },
     {
       "id": "uk-casey-grooming-gangs-audit",
       "title": "National Audit on Group-based Child Sexual Exploitation and Abuse",
+      "why": "The UK government's national audit of group-based child sexual exploitation and abuse, which led to the statutory national inquiry into grooming gangs.",
       "paused": false
     },
     {
       "id": "us-enron-powers-report",
       "title": "Report of Investigation by the Special Investigative Committee of the Board of Directors of Enron Corp. (Powers Report)",
+      "why": "The Powers Report, the investigation of Enron's corporate fraud by a special committee of the company's own board of directors, filed with the SEC.",
       "paused": false
     },
     {
       "id": "uk-hutton-inquiry",
       "title": "Report of the Inquiry into the Circumstances Surrounding the Death of Dr David Kelly CMG (Hutton Report), HC 247",
+      "why": "The Hutton Report, the inquiry into Dr David Kelly's death that examined the Iraq dossier and the BBC, cited whenever the BBC is in crisis.",
       "paused": false
     },
     {
       "id": "uk-al-sweady-inquiry",
       "title": "The Report of the Al Sweady Inquiry, HC 818",
+      "why": "The UK public inquiry into allegations of the killing and mistreatment of Iraqi detainees, with a 96-page executive summary and a 591-page first volume.",
       "paused": false
     },
     {
       "id": "un-hrc-gaza-2014-coi",
       "title": "Report of the Independent Commission of Inquiry established pursuant to Human Rights Council resolution S-21/1 (A/HRC/29/52), with detailed findings (A/HRC/29/CRP.4)",
+      "why": "The UN Human Rights Council's independent commission of inquiry on Gaza in 2014, with its detailed findings, cited in the later ICJ and ICC proceedings.",
       "paused": false
     },
     {
       "id": "us-psi-enron-board",
       "title": "The Role of the Board of Directors in Enron's Collapse (S. Prt. 107-70)",
+      "why": "The Senate Permanent Subcommittee on Investigations' bipartisan 2002 report on Enron's board, which found the directors had failed to safeguard shareholders.",
       "paused": false
     },
     {
       "id": "us-psi-backpage",
       "title": "Backpage.com's Knowing Facilitation of Online Sex Trafficking",
+      "why": "The Senate Permanent Subcommittee on Investigations' 2017 report, which found Backpage.com edited ads to conceal sex trafficking, and led to FOSTA-SESTA and the site's seizure.",
       "paused": false
     },
     {
       "id": "us-psi-medicare-advantage-denials",
       "title": "Refusal of Recovery: How Medicare Advantage Companies Have Intentionally Denied Patients Access to Post-Acute Care",
+      "why": "The Senate Permanent Subcommittee on Investigations' 2024 report on Medicare Advantage insurers, which found their denial rates for post-acute care had soared, driven by automation.",
       "paused": false
     },
     {
       "id": "us-psi-russia-chips",
       "title": "The U.S. Technology Fueling Russia's War in Ukraine: Examining Semiconductor Manufacturers' Compliance with Export Controls",
+      "why": "The Senate Permanent Subcommittee on Investigations' 2024 report on US-made chips found in Russian missiles and drones, and semiconductor makers' compliance with export controls.",
       "paused": false
     },
     {
       "id": "us-psi-ice-detention-women",
       "title": "Medical Mistreatment of Women in ICE Detention",
+      "why": "The Senate Permanent Subcommittee on Investigations' bipartisan 2022 report, which found women held at an ICE facility in Georgia were subjected to unnecessary gynecological procedures.",
       "paused": false
     },
     {
       "id": "us-psi-enron-four-transactions",
       "title": "Fishtail, Bacchus, Sundance, and Slapshot: Four Enron Transactions Funded and Facilitated by U.S. Financial Institutions (S. Prt. 107-82)",
+      "why": "The Senate Permanent Subcommittee on Investigations' bipartisan 2003 report on 4 Enron transactions, which found major banks built sham deals that inflated Enron's books.",
       "paused": false
     },
     {
       "id": "us-psi-citizen-detentions",
       "title": "Examining the Trump Administration's Extrajudicial Immigration Detentions of U.S. Citizens (minority report)",
+      "why": "The Senate Permanent Subcommittee on Investigations' 2025 minority staff report, which documents cases of US citizens detained by immigration agents.",
       "paused": false
     },
     {
       "id": "us-psi-butler-secret-service",
       "title": "Examination of U.S. Secret Service Planning and Security Failures Related to the July 13, 2024 Assassination Attempt (interim report, S. Prt.)",
+      "why": "The Senate Homeland Security committee's interim report, with its investigations subcommittee, on Secret Service failures at the July 2024 assassination attempt in Butler.",
       "paused": false
     },
     {
       "id": "us-psi-jpmorgan-whale",
       "title": "JPMorgan Chase Whale Trades: A Case History of Derivatives Risks and Abuses",
+      "why": "The Senate Permanent Subcommittee on Investigations' 2013 case history of JPMorgan Chase's $6.2 billion London Whale derivatives loss, key evidence in the Volcker Rule debates.",
       "paused": false
     }
   ]
