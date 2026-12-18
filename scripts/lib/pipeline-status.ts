@@ -454,12 +454,6 @@ export async function readyChecklist(opts: Options & { beads?: OpenBead[] | { er
     .filter((i) => i.stage === "evaluate")
     .map((i) => ({ id: i.id, state: i.waived ? "waived" : i.state, detail: i.waived ? `${i.detail} [waived: ${i.waived}]` : i.detail }));
   const repo = manifestDir(opts.root, id, opts.env) ?? resolveReportDir(opts.root, id, null, opts.env).dir;
-  // Only here, not in `pnpm pipeline status`: several live reports were given more pages before the gate set a maximum.
-  const golden = existsSync(join(repo, "golden.yaml")) ? readYaml(join(repo, "golden.yaml")) : null;
-  if (golden) {
-    const n = Array.isArray(golden.pages) ? golden.pages.length : 0;
-    lines.splice(lines.findIndex((l) => l.id === "evaluate.golden") + 1, 0, { id: "evaluate.golden-max", state: n <= 8 ? "met" : "unmet", detail: `golden.yaml has ${n} page(s), the gate wants 8 or fewer` });
-  }
   if (!lines.some((l) => l.id === "evaluate.golden")) lines.push({ id: "evaluate.golden", state: "unknown", detail: "report repo not found: golden.yaml and reference/ not checked" });
   const row = `reports/pipeline.yaml row (${unit.scope ?? "first"}) reached: ${unit.reached}, state: ${unit.state}`;
   lines.push({ id: "evaluate.record", state: rank(unit.reached) >= rank("evaluate") || unit.state === "parked" ? "met" : "unmet", detail: `${row}; the gate wants evaluate or later, or parked` });
