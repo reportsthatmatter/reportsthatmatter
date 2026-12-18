@@ -18,7 +18,7 @@
  * "unknown", which is never drift.
  *
  * `ready <id>`: stage 4's exit gate (.claude/skills/report-evaluate/SKILL.md) as a checklist for one report: the
- * evaluate items, the row's claim, open beads against PROCESSING.md's Known limitations (advisory; skipped
+ * evaluate items, the row's claim, open bugs against PROCESSING.md's Known limitations (advisory; skipped
  * quietly when bd is missing), and the manual items. Exits 1 on an unmet or unknown item (reportsthatmatter-ifb5.12).
  */
 import "./lib/help.mjs";

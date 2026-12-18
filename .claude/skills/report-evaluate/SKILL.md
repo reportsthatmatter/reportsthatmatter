@@ -26,7 +26,7 @@ Design: `docs/design/2026-10-03-report-preparation-pipeline.md` §2-3. The tools
 
 ## Exit gate
 
-Run `pnpm pipeline ready <id>` (with `RTM_REPORT_DIRS` exported, as in step 0). It prints this checklist for the report's first row in `reports/pipeline.yaml` and exits 1 on any item code can check that is unmet or unknown: registry, corpus baseline, quality and oracle budget entries, PROCESSING.md, golden.yaml at 5 or more pages with each xfail naming a bead, `adjudicated.yaml` where `reference/` exists, and the row's `reached`. It lists open beads that name the report but are not named under Known limitations (advisory), and prints the items below that need a person as `manual`.
+Run `pnpm pipeline ready <id>` (with `RTM_REPORT_DIRS` exported, as in step 0). It prints this checklist for the report's first row in `reports/pipeline.yaml` and exits 1 on any item code can check that is unmet or unknown: registry, corpus baseline, quality and oracle budget entries, PROCESSING.md, golden.yaml at 5 or more pages with each xfail naming a bead, `adjudicated.yaml` where `reference/` exists, and the row's `reached`. It lists open bugs (bead type `bug`) that name the report but are not named under Known limitations (advisory), and prints the items below that need a person as `manual`.
 
 - [ ] `./scripts/verify.sh` exits 0 with the report registered
 - [ ] `golden.yaml` has 5 or more pages; each passes or is `xfail: <bead>`
