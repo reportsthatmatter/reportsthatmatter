@@ -21,7 +21,7 @@ Newest first. Keep entries short and concrete — a number beats an adjective.
 
 The header on a phone used to squeeze all six links into one cramped block, each 16 px tall. It now shows Reports, Search and Highlights, each 44 px tall, the size phone guidelines recommend for a thumb; About, Press, Changelog and the rest are in the footer, which lists every page.
 
-![The phone header before and after, on an iPhone 13](https://raw.githubusercontent.com/reportsthatmatter/visual-changelog/main/2026-12-18-phone-header/after-iphone13.png)
+![The new phone header on an iPhone 13](https://raw.githubusercontent.com/reportsthatmatter/visual-changelog/main/2026-12-18-phone-header/after-iphone13.png)
 
 [All screenshots](https://github.com/reportsthatmatter/visual-changelog/blob/main/CHANGELOG.md#2026-12-18--phone-header-three-links-at-full-tap-size)
 
