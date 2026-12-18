@@ -748,6 +748,15 @@ describe("scripts/post-next.mjs: a five-post thread against a local fake PDS", {
 });
 
 describe("the Worker (workers/poster/run.ts) with the real Bluesky adapter against the fake PDS", { timeout: 30_000 }, () => {
+  // The adapter stamps posts with the real clock, so the runs below happen "today". Pin today to an ordinary
+  // October day: on the real date these tests went red from 18 December, a kept-clear date that posts nothing
+  // (posts.ts BLACKOUT, reportsthatmatter-smgs). Only Date is faked; the fake PDS still needs real timers.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-10-20T12:00:00Z") });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
   const RAW = "https://raw.example/repo/main";
   // The adapter stamps posts with the system clock, so the clock is pinned to the queue's October dates: on a real
   // date in a kept-clear stretch (18 Dec to 2 Jan) the poster rightly posts nothing and these failed (smgs).
