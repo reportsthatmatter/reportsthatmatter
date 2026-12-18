@@ -14,7 +14,7 @@ import { promisify } from "node:util";
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { parse, stringify } from "yaml";
 import { buildQueue, graphemeLength, queuePosts, reportPolicies, threadProblems, threadRefusal, threadViolations, isThread, type QueueEntry, type QueueItem, type ThreadPost } from "../src/lib/posts";
 import { linkFacets } from "../src/lib/bluesky-client";
@@ -682,7 +682,7 @@ describe("scripts/post-next.mjs: a five-post thread against a local fake PDS", {
       expect(live.after[1].posted_url).toBeNull();
 
       // A second live run: the thread is done, and nothing is sent.
-      const again = await run(path, { POSTER_SERVICE: pds.base, POSTER_LIVE: "true", POSTER_TODAY: new Date().toISOString().slice(0, 10) });
+      const again = await run(path, { POSTER_SERVICE: pds.base, POSTER_LIVE: "true", POSTER_TODAY: String(written.posted_at).slice(0, 10) }); // the day the child stamped, not this process's clock
       expect(again.status).toBe(0);
       expect(pds.creates).toHaveLength(5);
     } finally {
@@ -749,6 +749,13 @@ describe("scripts/post-next.mjs: a five-post thread against a local fake PDS", {
 
 describe("the Worker (workers/poster/run.ts) with the real Bluesky adapter against the fake PDS", { timeout: 30_000 }, () => {
   const RAW = "https://raw.example/repo/main";
+  // The adapter stamps posts with the system clock, so the clock is pinned to the queue's October dates: on a real
+  // date in a kept-clear stretch (18 Dec to 2 Jan) the poster rightly posts nothing and these failed (smgs).
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"], shouldAdvanceTime: true });
+    vi.setSystemTime(new Date("2026-10-14T12:00:00Z"));
+  });
+  afterEach(() => vi.useRealTimers());
   function world(queue: PosterEntry[], pds: Pds, opts: { deadParagraph?: string } = {}) {
     const fetched: string[] = [];
     const fetchFn = (async (input: RequestInfo | URL) => {
