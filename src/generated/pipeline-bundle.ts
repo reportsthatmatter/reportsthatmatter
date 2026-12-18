@@ -261,7 +261,7 @@ export const PROGRESS: Progress = {
       "id": "us-lehman-examiner",
       "title": "Report of Anton R. Valukas, Examiner, In re Lehman Brothers Holdings Inc., et al.",
       "scope": "Volumes 2, 4, 5 and 6-9",
-      "why": "The remaining volumes of the examiner's report in the Lehman Brothers case, covering valuation and survival, with Volume 5 in its unredacted form.",
+      "why": "The remaining volumes of the bankruptcy examiner's report on Lehman Brothers, including Volume 5 in its unredacted form.",
       "paused": false
     },
     {
@@ -281,13 +281,13 @@ export const PROGRESS: Progress = {
     {
       "id": "uk-infected-blood-inquiry",
       "title": "Infected Blood Inquiry: The Report (May 2024, 7 volumes)",
-      "why": "The 7-volume report of the public inquiry into infected blood, the NHS treatment disaster for which compensation is still being paid.",
+      "why": "The 7-volume report of the public inquiry into infected blood and blood products given by the NHS, for which compensation is still being paid.",
       "paused": false
     },
     {
       "id": "uk-iicsa-final-report",
       "title": "Independent Inquiry into Child Sexual Abuse: final report (Oct 2022)",
-      "why": "The final report of the 7-year national inquiry into child sexual abuse, with the recommendations that have since become law.",
+      "why": "The final report of the 7-year national inquiry into child sexual abuse in England and Wales, with its recommendations.",
       "paused": false
     },
     {
@@ -347,7 +347,7 @@ export const PROGRESS: Progress = {
     {
       "id": "uk-manchester-arena-inquiry",
       "title": "Manchester Arena Inquiry (Volumes 1-3: security; emergency response; radicalisation and preventability)",
-      "why": "The inquiry into the 2017 Manchester Arena attack, in 3 volumes on security, the emergency response, and radicalisation and preventability, which led to Martyn's Law.",
+      "why": "The inquiry into the 2017 Manchester Arena attack, in 3 volumes: security, the emergency response, and radicalisation and preventability.",
       "paused": false
     },
     {
@@ -383,7 +383,7 @@ export const PROGRESS: Progress = {
     {
       "id": "int-icj-gambia-v-myanmar-judgment",
       "title": "Application of the Genocide Convention (The Gambia v. Myanmar): Judgment on the merits",
-      "why": "The International Court of Justice's judgment in The Gambia v. Myanmar, the first time the court found that a state committed genocide, concerning the Rohingya.",
+      "why": "The International Court of Justice's judgment on the merits in The Gambia v. Myanmar, on whether Myanmar breached the Genocide Convention in its treatment of the Rohingya.",
       "paused": false
     },
     {
@@ -395,13 +395,13 @@ export const PROGRESS: Progress = {
     {
       "id": "us-enron-powers-report",
       "title": "Report of Investigation by the Special Investigative Committee of the Board of Directors of Enron Corp. (Powers Report)",
-      "why": "The Powers Report, the investigation of Enron's corporate fraud by a special committee of the company's own board of directors, filed with the SEC.",
+      "why": "The Powers Report, the investigation of Enron by a special committee of the company's own board of directors, filed with the SEC.",
       "paused": false
     },
     {
       "id": "uk-hutton-inquiry",
       "title": "Report of the Inquiry into the Circumstances Surrounding the Death of Dr David Kelly CMG (Hutton Report), HC 247",
-      "why": "The Hutton Report, the inquiry into Dr David Kelly's death that examined the Iraq dossier and the BBC, cited whenever the BBC is in crisis.",
+      "why": "The Hutton Report, the inquiry into the death of Dr David Kelly, which examined the government's Iraq dossier and the BBC's reporting of it.",
       "paused": false
     },
     {
@@ -413,7 +413,7 @@ export const PROGRESS: Progress = {
     {
       "id": "un-hrc-gaza-2014-coi",
       "title": "Report of the Independent Commission of Inquiry established pursuant to Human Rights Council resolution S-21/1 (A/HRC/29/52), with detailed findings (A/HRC/29/CRP.4)",
-      "why": "The UN Human Rights Council's independent commission of inquiry on Gaza in 2014, with its detailed findings, cited in the later ICJ and ICC proceedings.",
+      "why": "The UN Human Rights Council's independent commission of inquiry into the 2014 conflict in Gaza, with its report and its detailed findings.",
       "paused": false
     },
     {
@@ -425,7 +425,7 @@ export const PROGRESS: Progress = {
     {
       "id": "us-psi-backpage",
       "title": "Backpage.com's Knowing Facilitation of Online Sex Trafficking",
-      "why": "The Senate Permanent Subcommittee on Investigations' 2017 report, which found Backpage.com edited ads to conceal sex trafficking, and led to FOSTA-SESTA and the site's seizure.",
+      "why": "The Senate Permanent Subcommittee on Investigations' 2017 report, which found Backpage.com edited ads to conceal sex trafficking; FOSTA-SESTA and the site's seizure followed.",
       "paused": false
     },
     {
