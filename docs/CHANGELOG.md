@@ -17,6 +17,16 @@ Newest first. Keep entries short and concrete — a number beats an adjective.
 
 ---
 
+## 2026-12-18 — On phones, the header keeps three links at full tap size
+
+The header on a phone used to squeeze all six links into one cramped block, each 16 px tall. It now shows Reports, Search and Highlights, each 44 px tall, the size phone guidelines recommend for a thumb; About, Press, Changelog and the rest are in the footer, which lists every page.
+
+![The new phone header on an iPhone 13](https://raw.githubusercontent.com/reportsthatmatter/visual-changelog/main/2026-12-18-phone-header/after-iphone13.png)
+
+[All screenshots](https://github.com/reportsthatmatter/visual-changelog/blob/main/CHANGELOG.md#2026-12-18--phone-header-three-links-at-full-tap-size)
+
+---
+
 ## 2026-12-06 — Every paragraph link now previews with its own words
 
 Share a link to any paragraph and the preview on Bluesky, WhatsApp or Slack now shows that paragraph as a card (its words, the page number and the report's plate) instead of the report's title card. Until now only the 147 excerpts an editor had picked had their own card, and making one for every paragraph ahead of time would have meant about 47,000 images. Instead each card is made the first time its link is asked for, so the very first preview of a new link still shows the title card and the next one shows the paragraph.
