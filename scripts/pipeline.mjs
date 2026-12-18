@@ -44,7 +44,7 @@ if (args[0] === "ready") {
   }
   let beads;
   try {
-    beads = bdJson(["list", "--status", "open", "--limit", "0", "--json"]).map((i) => ({ id: i.id, title: i.title }));
+    beads = bdJson(["list", "--status", "open", "--limit", "0", "--json"]).map((i) => ({ id: i.id, title: i.title, type: i.issue_type }));
   } catch (error) {
     beads = { error: bdError(error) };
   }

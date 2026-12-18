@@ -419,7 +419,8 @@ export async function pipelineStatus(opts: Options): Promise<{ statuses: UnitSta
 
 // ---------- one report's stage 4 exit gate: `pnpm pipeline ready <id>` (reportsthatmatter-ifb5.12) ----------
 
-export type OpenBead = { id: string; title: string };
+/** An open bead from `bd list --json`; `type` is its issue_type (a bead without one is treated as a bug). */
+export type OpenBead = { id: string; title: string; type?: string };
 /** One line of the checklist. Manual lines need a person; advisory lines are worth reading but do not fail. */
 export type ReadyLine = { id: string; state: ItemState | "waived" | "manual" | "advisory"; detail: string };
 export type Ready = { id: string; lines: ReadyLine[]; ok: boolean };
@@ -469,13 +470,14 @@ export async function readyChecklist(opts: Options & { beads?: OpenBead[] | { er
   if (!beads || "error" in beads) lines.push({ id: "evaluate.limitations", state: "advisory", detail: `open beads not read (${beads ? beads.error : "bd not run"}): check each defect is under Known limitations` });
   else if (limits === null) lines.push({ id: "evaluate.limitations", state: "advisory", detail: processing ? "PROCESSING.md has no ## Known limitations section" : "no PROCESSING.md to hold Known limitations" });
   else {
-    const mine = beads.filter((b) => reportNames(opts.root, unit).some((n) => b.title.toLowerCase().includes(n)));
+    // Bugs only: tasks, features and epics that name a report (hero images, adapters, scope) are not limitations a reader meets.
+    const mine = beads.filter((b) => (b.type ?? "bug") === "bug" && reportNames(opts.root, unit).some((n) => b.title.toLowerCase().includes(n)));
     // Named by full id or by its short form ("ivg.4.3"); naming by subject is a person's call, so a miss is advisory.
     const missing = mine.filter((b) => !limits.includes(b.id) && !limits.includes(b.id.replace(/^[a-z0-9]+-/, "")));
     lines.push(
       missing.length
-        ? { id: "evaluate.limitations", state: "advisory", detail: `${missing.length} of ${mine.length} open bead(s) naming the report not named by id under Known limitations (check each is there by subject):${missing.map((b) => `\n${b.id} "${b.title}"`).join("")}` }
-        : { id: "evaluate.limitations", state: "met", detail: `${mine.length} open bead(s) naming the report, each named under Known limitations` },
+        ? { id: "evaluate.limitations", state: "advisory", detail: `${missing.length} of ${mine.length} open bug(s) naming the report not named by id under Known limitations (check each is there by subject):${missing.map((b) => `\n${b.id} "${b.title}"`).join("")}` }
+        : { id: "evaluate.limitations", state: "met", detail: `${mine.length} open bug(s) naming the report, each named under Known limitations` },
     );
   }
 
