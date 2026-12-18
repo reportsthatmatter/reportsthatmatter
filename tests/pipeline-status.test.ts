@@ -302,7 +302,7 @@ describe("ready: stage 4's exit gate for one report (ifb5.12)", () => {
   it("is ok on a report whose artefacts meet the gate, with the manual items listed", async () => {
     const r = await readyChecklist({ root: fixture("evaluate", { reached: "evaluate" }) }, "r1");
     expect(r.ok).toBe(true);
-    for (const id of ["registered", "quality-budget", "oracle-budget", "processing", "golden", "golden-max", "golden-status", "record"]) expect(state(r, id)).toBe("met");
+    for (const id of ["registered", "quality-budget", "oracle-budget", "processing", "golden", "golden-status", "record"]) expect(state(r, id)).toBe("met");
     expect(state(r, "verify")).toBe("manual");
     expect(state(r, "rendered")).toBe("manual");
     expect(state(r, "limitations")).toBe("advisory");
@@ -317,11 +317,12 @@ describe("ready: stage 4's exit gate for one report (ifb5.12)", () => {
     expect(formatReady(r)).toContain("NOT READY");
   });
 
-  it("fails more than 8 golden pages, and an xfail without a bead id", async () => {
+  it("fails an xfail without a bead id, and sets no maximum on golden pages (eg0u)", async () => {
     const root = fixture("evaluate", { reached: "evaluate" });
     put(join(root, "../r1-repo/golden.yaml"), yaml({ pages: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((pdf) => ({ pdf, ...(pdf === 3 ? { xfail: true } : pdf === 4 ? { xfail: "rtm-1, rtm-2.3" } : {}) })) }));
     const r = await readyChecklist({ root }, "r1");
-    expect(state(r, "golden-max")).toBe("unmet");
+    expect(state(r, "golden")).toBe("met");
+    expect(state(r, "golden-max")).toBeUndefined();
     expect(state(r, "golden-status")).toBe("unmet");
     expect(r.lines.find((l) => l.id === "evaluate.golden-status")?.detail).toBe("xfail without a bead id on pdf page(s) 3");
     expect(r.ok).toBe(false);
@@ -343,7 +344,7 @@ describe("ready: stage 4's exit gate for one report (ifb5.12)", () => {
     expect(r.ok).toBe(false);
   });
 
-  it("checks open beads naming the report against Known limitations, advisory only", async () => {
+  it("checks open bugs naming the report against Known limitations, advisory only", async () => {
     const root = fixture("evaluate", { reached: "evaluate", match: ["Bloody Sunday"] });
     put(join(root, "reports/r1/PROCESSING.md"), limits);
     const named = [{ id: "rtm-7", title: "r1: boxes out of place" }, { id: "rtm-9", title: "Another report's bug" }];
@@ -353,6 +354,8 @@ describe("ready: stage 4's exit gate for one report (ifb5.12)", () => {
     expect(state(r, "limitations")).toBe("advisory");
     expect(r.lines.find((l) => l.id === "evaluate.limitations")?.detail).toContain('rtm-8 "Bloody Sunday: notes lost"');
     expect(r.ok).toBe(true);
+    // A task naming the report (an adapter, a hero image) is not a limitation.
+    expect(state(await readyChecklist({ root, beads: [...named, { id: "rtm-10", title: "r1: hero image", type: "task" }] }, "r1"), "limitations")).toBe("met");
     expect(state(await readyChecklist({ root, beads: { error: "bd: not found" } }, "r1"), "limitations")).toBe("advisory");
   });
 

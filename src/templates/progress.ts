@@ -79,13 +79,14 @@ export function renderProgress(p: Progress): string {
 <main>
   <section class="report-header wrap">
     <p class="kicker mono">Progress</p>
-    <h1>What is live, and what is coming.</h1>
+    <h1>Where each report stands</h1>
   </section>
 
   <div class="prose wrap measure">
-    <p>Each report goes through the same steps before it goes live: find the best official source, archive it,
-    extract the text, check it against the original, and write an introduction. This page is built from our
-    working record of those steps, so it shows where each report stands as of the last update to the site.</p>
+    <p>${count(p.live.length, "report is", "reports are")} live, ${count(p.preparing.length, "is", "are")} being prepared and ${count(p.planned.length, "is", "are")} planned.
+    Each goes through the same steps before it goes live: the official source is found and archived, the text
+    extracted and checked against the original, and an introduction written. This page is built from our working
+    record of those steps and is current to the last update of the site.</p>
   </div>
 
   <section class="section wrap" id="live">

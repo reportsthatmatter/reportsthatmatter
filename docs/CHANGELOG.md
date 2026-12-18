@@ -7,6 +7,16 @@ Newest first. Keep entries short and concrete — a number beats an adjective.
 
 ---
 
+## 2026-12-18 — A progress page: what is live and what is coming
+
+[/progress](/progress) lists the 21 reports that are live, the 4 being prepared and how far each has got, and the 35 we plan to add, each with one line on what it is. It is built from the same working record we use to run the pipeline, so it is current to the last update of the site. The footer links to it, and footer links on phones are now easier to tap.
+
+![The progress page on an iPhone 13](https://raw.githubusercontent.com/reportsthatmatter/visual-changelog/main/2026-12-18-progress/iphone13-top.png)
+
+[All screenshots](https://github.com/reportsthatmatter/visual-changelog/blob/main/CHANGELOG.md#2026-12-18--a-public-progress-page)
+
+---
+
 ## 2026-12-06 — Every paragraph link now previews with its own words
 
 Share a link to any paragraph and the preview on Bluesky, WhatsApp or Slack now shows that paragraph as a card (its words, the page number and the report's plate) instead of the report's title card. Until now only the 147 excerpts an editor had picked had their own card, and making one for every paragraph ahead of time would have meant about 47,000 images. Instead each card is made the first time its link is asked for, so the very first preview of a new link still shows the title card and the next one shows the paragraph.

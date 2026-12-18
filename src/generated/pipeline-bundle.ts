@@ -230,7 +230,6 @@ export const PROGRESS: Progress = {
     {
       "id": "uk-southport-inquiry",
       "title": "The Southport Inquiry Report, Volume 1",
-      "scope": "Volume 1",
       "reached": "editorial",
       "href": "/reports/uk-southport-inquiry"
     },
@@ -244,7 +243,6 @@ export const PROGRESS: Progress = {
     {
       "id": "uk-post-office-horizon-inquiry",
       "title": "Post Office Horizon IT Inquiry Report, Volume 1",
-      "scope": "Volume 1",
       "reached": "editorial",
       "href": "/reports/uk-post-office-horizon-inquiry"
     },
@@ -313,12 +311,6 @@ export const PROGRESS: Progress = {
       "title": "Grenfell Tower Inquiry: Phase 1 Report (Oct 2019, 4 volumes)",
       "why": "The Grenfell Tower Inquiry's findings on the night of the fire, the stay-put policy and the cladding it found to be the principal cause.",
       "paused": false
-    },
-    {
-      "id": "us-ccr-voting-rights-2018",
-      "title": "US Commission on Civil Rights: An Assessment of Minority Voting Rights Access (2018)",
-      "why": "The US Commission on Civil Rights' assessment of minority voting rights access, the main federal fact-finding on the subject since the Shelby County decision.",
-      "paused": true
     },
     {
       "id": "za-truth-reconciliation-commission",
@@ -469,6 +461,12 @@ export const PROGRESS: Progress = {
       "title": "JPMorgan Chase Whale Trades: A Case History of Derivatives Risks and Abuses",
       "why": "The Senate Permanent Subcommittee on Investigations' 2013 case history of JPMorgan Chase's $6.2 billion London Whale derivatives loss, key evidence in the Volcker Rule debates.",
       "paused": false
+    },
+    {
+      "id": "us-ccr-voting-rights-2018",
+      "title": "US Commission on Civil Rights: An Assessment of Minority Voting Rights Access (2018)",
+      "why": "The US Commission on Civil Rights' assessment of minority voting rights access, the main federal fact-finding on the subject since the Shelby County decision.",
+      "paused": true
     }
   ]
 };

@@ -11,7 +11,7 @@ description: Use when you are the one integrator on Reports that Matter taking r
 
 ## Procedure
 
-You work in the shared checkouts on `main` (`~/src/reportsthatmatter/reportsthatmatter`, `../ingest`, the report repos): the one role that does. Before starting: `git -C <each> pull --ff-only` and `git -C <each> status` clean (`git checkout .beads/issues.jsonl` if `bd dolt pull` rewrote it); `unset RTM_REPORT_DIRS RTM_REPO_ROOT`.
+You work in the shared checkouts on `main` (`~/src/reportsthatmatter/reportsthatmatter`, `../ingest`, the report repos): the one role that does. Before starting: `git -C <each> pull --ff-only` and `git -C <each> status` clean; `unset RTM_REPORT_DIRS RTM_REPO_ROOT`.
 
 **Fast path:** no ingest PR and the pin already at the target (`pnpm bump-pin X.Y.Z --dry-run` says "already at the pin" for every repo): skip steps 2-3.
 

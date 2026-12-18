@@ -419,7 +419,8 @@ export async function pipelineStatus(opts: Options): Promise<{ statuses: UnitSta
 
 // ---------- one report's stage 4 exit gate: `pnpm pipeline ready <id>` (reportsthatmatter-ifb5.12) ----------
 
-export type OpenBead = { id: string; title: string };
+/** An open bead from `bd list --json`; `type` is its issue_type (a bead without one is treated as a bug). */
+export type OpenBead = { id: string; title: string; type?: string };
 /** One line of the checklist. Manual lines need a person; advisory lines are worth reading but do not fail. */
 export type ReadyLine = { id: string; state: ItemState | "waived" | "manual" | "advisory"; detail: string };
 export type Ready = { id: string; lines: ReadyLine[]; ok: boolean };
@@ -453,12 +454,6 @@ export async function readyChecklist(opts: Options & { beads?: OpenBead[] | { er
     .filter((i) => i.stage === "evaluate")
     .map((i) => ({ id: i.id, state: i.waived ? "waived" : i.state, detail: i.waived ? `${i.detail} [waived: ${i.waived}]` : i.detail }));
   const repo = manifestDir(opts.root, id, opts.env) ?? resolveReportDir(opts.root, id, null, opts.env).dir;
-  // Only here, not in `pnpm pipeline status`: several live reports were given more pages before the gate set a maximum.
-  const golden = existsSync(join(repo, "golden.yaml")) ? readYaml(join(repo, "golden.yaml")) : null;
-  if (golden) {
-    const n = Array.isArray(golden.pages) ? golden.pages.length : 0;
-    lines.splice(lines.findIndex((l) => l.id === "evaluate.golden") + 1, 0, { id: "evaluate.golden-max", state: n <= 8 ? "met" : "unmet", detail: `golden.yaml has ${n} page(s), the gate wants 8 or fewer` });
-  }
   if (!lines.some((l) => l.id === "evaluate.golden")) lines.push({ id: "evaluate.golden", state: "unknown", detail: "report repo not found: golden.yaml and reference/ not checked" });
   const row = `reports/pipeline.yaml row (${unit.scope ?? "first"}) reached: ${unit.reached}, state: ${unit.state}`;
   lines.push({ id: "evaluate.record", state: rank(unit.reached) >= rank("evaluate") || unit.state === "parked" ? "met" : "unmet", detail: `${row}; the gate wants evaluate or later, or parked` });
@@ -469,13 +464,14 @@ export async function readyChecklist(opts: Options & { beads?: OpenBead[] | { er
   if (!beads || "error" in beads) lines.push({ id: "evaluate.limitations", state: "advisory", detail: `open beads not read (${beads ? beads.error : "bd not run"}): check each defect is under Known limitations` });
   else if (limits === null) lines.push({ id: "evaluate.limitations", state: "advisory", detail: processing ? "PROCESSING.md has no ## Known limitations section" : "no PROCESSING.md to hold Known limitations" });
   else {
-    const mine = beads.filter((b) => reportNames(opts.root, unit).some((n) => b.title.toLowerCase().includes(n)));
+    // Bugs only: tasks, features and epics that name a report (hero images, adapters, scope) are not limitations a reader meets.
+    const mine = beads.filter((b) => (b.type ?? "bug") === "bug" && reportNames(opts.root, unit).some((n) => b.title.toLowerCase().includes(n)));
     // Named by full id or by its short form ("ivg.4.3"); naming by subject is a person's call, so a miss is advisory.
     const missing = mine.filter((b) => !limits.includes(b.id) && !limits.includes(b.id.replace(/^[a-z0-9]+-/, "")));
     lines.push(
       missing.length
-        ? { id: "evaluate.limitations", state: "advisory", detail: `${missing.length} of ${mine.length} open bead(s) naming the report not named by id under Known limitations (check each is there by subject):${missing.map((b) => `\n${b.id} "${b.title}"`).join("")}` }
-        : { id: "evaluate.limitations", state: "met", detail: `${mine.length} open bead(s) naming the report, each named under Known limitations` },
+        ? { id: "evaluate.limitations", state: "advisory", detail: `${missing.length} of ${mine.length} open bug(s) naming the report not named by id under Known limitations (check each is there by subject):${missing.map((b) => `\n${b.id} "${b.title}"`).join("")}` }
+        : { id: "evaluate.limitations", state: "met", detail: `${mine.length} open bug(s) naming the report, each named under Known limitations` },
     );
   }
 

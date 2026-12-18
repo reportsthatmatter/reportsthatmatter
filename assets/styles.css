@@ -1924,6 +1924,12 @@ html.passage-landing body {
   gap: 1.5rem;
 }
 
+/* A tap target of at least 24px (WCAG 2.5.8) on phones; the gap keeps neighbours apart (f3tp). */
+.site-footer nav a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
 .site-footer a {
   text-decoration: none;
   color: var(--ink);

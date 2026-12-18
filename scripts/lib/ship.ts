@@ -114,15 +114,11 @@ export interface Runtime {
 }
 
 /**
- * The one path ship's clean-tree checks ignore (reportsthatmatter-xb83): bd re-exports `.beads/issues.jsonl` after every
- * bead write, so it is dirty again within seconds of any checkout or commit. It is ignored, not checked out: ship leaves
- * the file as it is. Any other `.beads/` path still counts.
+ * `git status --porcelain` lines, without ship's own build output when `buildOutput`. Every other path counts:
+ * `.beads/issues.jsonl` used to be skipped here (xb83), but bd's JSONL export is off and the file is git-ignored.
  */
-export const IGNORED_DIRTY_PATH = ".beads/issues.jsonl";
-
-/** `git status --porcelain` lines without bd's auto-exported JSONL (and ship's own build output when `buildOutput`). */
 export function treeLines(lines: string[] | null, buildOutput = false): string[] {
-  return (lines ?? []).filter((l) => l.slice(3) !== IGNORED_DIRTY_PATH && !(buildOutput && / (build|assets\/generated)\//.test(l)));
+  return (lines ?? []).filter((l) => !(buildOutput && / (build|assets\/generated)\//.test(l)));
 }
 
 export interface Probe {
@@ -648,7 +644,7 @@ export function buildSteps(): Step[] {
       title: "Everything that will be served is committed on main (gate, automatic)",
       kind: "read",
       describe: (ctx) => [
-        `site ${ctx.root}: on main, clean except bd's auto-exported ${IGNORED_DIRTY_PATH}, which is ignored (derived files, aliases, budgets, editorial, generated/ merged by a PR), HEAD not ahead of origin/main`,
+        `site ${ctx.root}: on main, clean (derived files, aliases, budgets, editorial, generated/ merged by a PR), HEAD not ahead of origin/main`,
         `every report repo: on main, clean (the pin bump and the re-ingest committed), nothing unpushed (their full.md is what gets published)`,
         ctx.allowDirty ? "--allow-dirty given: skipped" : "`--allow-dirty` skips this; do not, unless you will commit afterwards",
       ],
