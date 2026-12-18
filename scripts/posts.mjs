@@ -43,6 +43,9 @@
  *                      Challenger excerpt first (on that date), no two Post Office or two Grenfell
  *                      items within 14 days, nothing 18 Dec to 2 Jan. Posted items never move.
  *
+ *   export             hand off to scripts/posts-export.mjs: the unposted queue as text for X and LinkedIn plus
+ *                      cards, under out/posts-export/ (y2y8.17). Its own help: pnpm posts:export --help.
+ *
  * Bluesky only (X dropped 2026-09-25: API credits; Rufus posts to X by hand).
  * Makes no network request of any kind — this only ever writes local files.
  */
@@ -58,6 +61,10 @@ import { affectedCommunityIds, tierCMatch, TIER_C_IS_FAILURE } from "../src/lib/
 
 const root = join(import.meta.dirname, "..");
 const args = process.argv.slice(2);
+if (args[0] === "export") {
+  await import("./posts-export.mjs");
+  process.exit(process.exitCode ?? 0);
+}
 const flagCheck = args.includes("--check");
 const flagVerify = args.includes("--verify");
 const scope = reportScope(args);
