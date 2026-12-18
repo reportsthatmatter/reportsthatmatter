@@ -344,7 +344,7 @@ describe("ready: stage 4's exit gate for one report (ifb5.12)", () => {
     expect(r.ok).toBe(false);
   });
 
-  it("checks open beads naming the report against Known limitations, advisory only", async () => {
+  it("checks open bugs naming the report against Known limitations, advisory only", async () => {
     const root = fixture("evaluate", { reached: "evaluate", match: ["Bloody Sunday"] });
     put(join(root, "reports/r1/PROCESSING.md"), limits);
     const named = [{ id: "rtm-7", title: "r1: boxes out of place" }, { id: "rtm-9", title: "Another report's bug" }];
@@ -354,6 +354,8 @@ describe("ready: stage 4's exit gate for one report (ifb5.12)", () => {
     expect(state(r, "limitations")).toBe("advisory");
     expect(r.lines.find((l) => l.id === "evaluate.limitations")?.detail).toContain('rtm-8 "Bloody Sunday: notes lost"');
     expect(r.ok).toBe(true);
+    // A task naming the report (an adapter, a hero image) is not a limitation.
+    expect(state(await readyChecklist({ root, beads: [...named, { id: "rtm-10", title: "r1: hero image", type: "task" }] }, "r1"), "limitations")).toBe("met");
     expect(state(await readyChecklist({ root, beads: { error: "bd: not found" } }, "r1"), "limitations")).toBe("advisory");
   });
 
