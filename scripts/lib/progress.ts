@@ -79,12 +79,16 @@ export function buildProgress(root: string): Progress {
     const further = liveIds.includes(u.id);
     const name = further ? reportName(title(u) ?? "") : title(u);
     if (!name) continue;
-    const scope = further || u.reached !== "candidate" ? scopeText(u.scope) : undefined;
+    const shown = further || u.reached !== "candidate" ? scopeText(u.scope) : undefined;
+    // "Southport Inquiry Report, Volume 1" needs no "Volume 1" under it.
+    const scope = shown && !name.toLowerCase().includes(shown.toLowerCase()) ? shown : undefined;
     if (u.reached === "candidate" || u.state === "parked") {
       progress.planned.push({ id: u.id, title: name, scope, why: why(u), paused: u.state === "parked" });
     } else {
       progress.preparing.push({ id: u.id, title: name, scope, reached: u.reached as PublicStage, href: href(u.id) });
     }
   }
+  // Paused rows after the active ones; otherwise the record's order, so the bundle does not change from day to day.
+  progress.planned = [...progress.planned.filter((r) => !r.paused), ...progress.planned.filter((r) => r.paused)];
   return progress;
 }

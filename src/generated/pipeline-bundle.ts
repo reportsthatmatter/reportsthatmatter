@@ -230,7 +230,6 @@ export const PROGRESS: Progress = {
     {
       "id": "uk-southport-inquiry",
       "title": "The Southport Inquiry Report, Volume 1",
-      "scope": "Volume 1",
       "reached": "editorial",
       "href": "/reports/uk-southport-inquiry"
     },
@@ -244,7 +243,6 @@ export const PROGRESS: Progress = {
     {
       "id": "uk-post-office-horizon-inquiry",
       "title": "Post Office Horizon IT Inquiry Report, Volume 1",
-      "scope": "Volume 1",
       "reached": "editorial",
       "href": "/reports/uk-post-office-horizon-inquiry"
     },
@@ -304,11 +302,6 @@ export const PROGRESS: Progress = {
       "id": "uk-grenfell-tower-inquiry-phase-1",
       "title": "Grenfell Tower Inquiry: Phase 1 Report (Oct 2019, 4 volumes)",
       "paused": false
-    },
-    {
-      "id": "us-ccr-voting-rights-2018",
-      "title": "US Commission on Civil Rights: An Assessment of Minority Voting Rights Access (2018)",
-      "paused": true
     },
     {
       "id": "za-truth-reconciliation-commission",
@@ -434,6 +427,11 @@ export const PROGRESS: Progress = {
       "id": "us-psi-jpmorgan-whale",
       "title": "JPMorgan Chase Whale Trades: A Case History of Derivatives Risks and Abuses",
       "paused": false
+    },
+    {
+      "id": "us-ccr-voting-rights-2018",
+      "title": "US Commission on Civil Rights: An Assessment of Minority Voting Rights Access (2018)",
+      "paused": true
     }
   ]
 };
