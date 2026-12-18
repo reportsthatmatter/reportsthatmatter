@@ -302,7 +302,7 @@ describe("ready: stage 4's exit gate for one report (ifb5.12)", () => {
   it("is ok on a report whose artefacts meet the gate, with the manual items listed", async () => {
     const r = await readyChecklist({ root: fixture("evaluate", { reached: "evaluate" }) }, "r1");
     expect(r.ok).toBe(true);
-    for (const id of ["registered", "quality-budget", "oracle-budget", "processing", "golden", "golden-max", "golden-status", "record"]) expect(state(r, id)).toBe("met");
+    for (const id of ["registered", "quality-budget", "oracle-budget", "processing", "golden", "golden-status", "record"]) expect(state(r, id)).toBe("met");
     expect(state(r, "verify")).toBe("manual");
     expect(state(r, "rendered")).toBe("manual");
     expect(state(r, "limitations")).toBe("advisory");
@@ -317,11 +317,12 @@ describe("ready: stage 4's exit gate for one report (ifb5.12)", () => {
     expect(formatReady(r)).toContain("NOT READY");
   });
 
-  it("fails more than 8 golden pages, and an xfail without a bead id", async () => {
+  it("fails an xfail without a bead id, and sets no maximum on golden pages (eg0u)", async () => {
     const root = fixture("evaluate", { reached: "evaluate" });
     put(join(root, "../r1-repo/golden.yaml"), yaml({ pages: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((pdf) => ({ pdf, ...(pdf === 3 ? { xfail: true } : pdf === 4 ? { xfail: "rtm-1, rtm-2.3" } : {}) })) }));
     const r = await readyChecklist({ root }, "r1");
-    expect(state(r, "golden-max")).toBe("unmet");
+    expect(state(r, "golden")).toBe("met");
+    expect(state(r, "golden-max")).toBeUndefined();
     expect(state(r, "golden-status")).toBe("unmet");
     expect(r.lines.find((l) => l.id === "evaluate.golden-status")?.detail).toBe("xfail without a bead id on pdf page(s) 3");
     expect(r.ok).toBe(false);
