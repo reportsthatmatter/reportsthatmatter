@@ -391,6 +391,40 @@ for (const profile of profiles) {
     if (shots) await page.screenshot({ path: join(shots, `${slug(profile.name)}${path.replace(/\//g, "-")}.png`), fullPage: true });
   }
 
+  // ---------- the header on a phone (decision 0018, f2qx) ----------
+
+  // Three links at a full tap height, the rest in the footer, and a header no
+  // taller than 120px at the profile's width; at 320 px the targets hold too.
+  const headerWidth = page.viewportSize().width;
+  for (const width of [headerWidth, 320]) {
+    await page.setViewportSize({ width, height: page.viewportSize().height });
+    await page.goto(base + "/", { waitUntil: "load" });
+    await fontsSettled(page);
+    const header = await page.evaluate(() => {
+      const shown = (el) => el.getBoundingClientRect().height > 0;
+      const links = [...document.querySelectorAll(".site-header .wordmark, .site-header .site-nav a")].filter(shown);
+      return {
+        height: Math.round(document.querySelector(".site-header").getBoundingClientRect().height),
+        links: links.map((el) => (el.querySelector("span") ?? el).textContent.trim()),
+        small: links.map((el) => Math.round(el.getBoundingClientRect().height)).filter((h) => h < 44),
+        footer: [...document.querySelectorAll('.site-footer nav[aria-label="Footer"] a')].map((el) => el.textContent.trim()),
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+    const at = width === 320 ? ", 320px" : "";
+    check(
+      header.links.join("|") === "Reports that Matter|Reports|Search|Highlights",
+      `${tag} the header shows the wordmark, Reports, Search and Highlights${at}`,
+      header.links.join("|")
+    );
+    check(header.links.length > 0 && header.small.length === 0, `${tag} header tap targets are at least 44px tall${at}`, JSON.stringify(header.small));
+    check(["About", "Press", "Changelog"].every((label) => header.footer.includes(label)), `${tag} About, Press and Changelog are in the footer${at}`, header.footer.join("|"));
+    check(header.overflow <= 1, `${tag} the header page does not scroll sideways${at}`, String(header.overflow));
+    if (width === headerWidth) check(header.height <= 120, `${tag} the header is at most 120px tall at ${width}px`, String(header.height));
+    if (shots) await page.screenshot({ path: join(shots, `${slug(profile.name)}-header${width === 320 ? "-320" : ""}.png`) });
+  }
+  await page.setViewportSize({ width: headerWidth, height: page.viewportSize().height });
+
   // ---------- no page scrolls sideways (076k) ----------
 
   // Every kind of route, at the profile's own width and at 320 px (an iPhone SE, 1st generation).
